@@ -1,0 +1,58 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> roofstep-the-walking-bridge@2.1.0 test
+> node --test tests/*.test.mjs
+
+✔ first delivery with exactly one quarter-turn and no mutation (3.281309ms)
+✔ four independent entry restrictions and permitted direction (0.862088ms)
+✔ two seats; drop before pickup; switch is permanent (1.339157ms)
+✔ asynchronous solver, cancellation, bounded exhaustion, unreachable goal (5.404407ms)
+✔ identity of pivot, geometry, capacity and delivery monotonicity across a reachable graph (30.70293ms)
+✔ controller: campaign win, record, resume journal, undo, restart, locale, layered pause, daily, endless (mock UI/clock) (68.463185ms)
+✔ controller: requested ad blocks input; completed reward survives reload and restarts of the same route (32.03762ms)
+✔ controller: ad no-fill grants nothing and navigation stays available (14.855029ms)
+✔ every frozen campaign geometry and ruleset is distinct, all states can finish, all fittings actually change a legal decision (972.225624ms)
+✔ legacy 36: a legal continuation does not imply a path to victory (9.445893ms)
+✔ legacy 40: a legal continuation does not imply a path to victory (12.55414ms)
+✔ toggle releases a complementary latch; second activation returns to its former setting (1.167166ms)
+✔ exhausted or cancelled work is unknown and never cached as a negative proof (4.438717ms)
+✔ 108 distinct campaign contracts, balanced chapters, stable monotone legacy migration and exact pars (363.14305ms)
+✔ Daily reproducibility, independent seeds, certified optimum on sampled dates (384.580685ms)
+✔ Endless seeds, scaling bands, independently replayable per-leg saves (1177.66742ms)
+✔ advanced fittings block a genuine alternative; capacity and shortest-path audit (127.156089ms)
+✔ first meaningful fork and third-route decision cannot be solved by an equivalent tap (2.99216ms)
+✔ district finales, assignment briefs and migration aliases remain unique (0.855184ms)
+✔ every reachable campaign position can finish and every mechanic family changes play (684.185628ms)
+✔ 2.1 balance overlay changes exactly the intended contracts while retaining stable route identities (7.677426ms)
+✔ route 8 capacity decision: taking the nearby waiting courier immediately costs five extra swings (1.761314ms)
+✔ 2.1 side-mode generator matches the frozen v2.0 normal and actual relief corpora (4232.17911ms)
+✔ CG: transient cloud read failure never replaces cloud save with fresh or empty local data (5.289133ms)
+✔ CG: account swap invalidates outgoing memory, fires listener; platform locale before app chooses fallback (0.80449ms)
+✔ CG: saving without preceding read cannot replace nonempty store; oversize blocked on byte length (7.694849ms)
+✔ blocked/pending Poki promise cannot unlock on duplicate call; SDK rejection returns no reward (9.868652ms)
+✔ blocked script load does not use a stray SDK (0.642809ms)
+✔ GD: promise alone does not grant, SDK START while request unresolved does not unlock, preroll once (4.165408ms)
+✔ GD: complete signal required within outstanding reward; prior SDK_PAUSE replayed, no false duplicate reward (3.009301ms)
+✔ analytics is local-only without user IDs or added network calls; ignores unknown input (2.357596ms)
+✔ standalone never initializes foreign SDK; memory fallback if storage is forbidden (5.480109ms)
+✔ Poki: deduplicated init/load/start/stop; rejection resumes without granting reward (2.994694ms)
+✔ Poki: reward only on explicit true; localStorage round-trips across instances (1.077579ms)
+✔ CG Basic uses SDK data exclusively; no ads; lifecycle and completion de-duped (1.379312ms)
+✔ CG Full: request blocks immediately; mute only while playing; master mute survives ad; duplicate callbacks ignored (2.859301ms)
+✔ CG Full: adError does not reward or lock controls, no mute flicker for unfilled placement (0.638661ms)
+✔ CG Disabled or throwing SDK never advertises or writes a competing browser/cloud save (0.668457ms)
+✔ storage quota failure preserves new state for this session only (0.948969ms)
+✔ original v2 progress, bests, cosmetics and current route are retained with rewritten journal restarted safely (10.454475ms)
+✔ v3 migration idempotent and assisted slots sticky (1.290085ms)
+✔ malformed saves load safe defaults (0.511314ms)
+✔ rating cap and challenge budget (0.213689ms)
+✔ legacy completion remains a legacy achievement, not a new city completion (6.035565ms)
+✔ 2.1 revised routes retain stars and archive each old move record, safely restart only changed slots (6.01178ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7275.822687

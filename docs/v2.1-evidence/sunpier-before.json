@@ -1,0 +1,2321 @@
+{
+  "version": "Roofstep 2.0",
+  "protocol": "walk-v2.1",
+  "seed": 1580668829,
+  "trials": 1000,
+  "levels": [
+    {
+      "number": 1,
+      "id": "route-01",
+      "title": {
+        "en": "First Light",
+        "cs": "První světlo"
+      },
+      "district": 0,
+      "tutorial": true,
+      "par": 1,
+      "graph": {
+        "reachable": 2,
+        "reachableNonTerminal": 1,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 1,
+        "meaningfulDecisionStates": 0,
+        "meaningfulOnOptimal": 0,
+        "meaningfulForwardOnOptimal": 0,
+        "forwardForksOnOptimal": 0,
+        "branchOnOptimal": 0,
+        "forcedOnOptimal": 1,
+        "forcedShare": 1,
+        "meanChoices": 1,
+        "solution": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "a1a1b91a9b1af24c765c",
+        "puzzleFingerprint": "fec7f81f95e798535bbd",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 1,
+          "meanActualMoves": 1,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 1
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 1,
+          "meanActualMoves": 1,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 1
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 1,
+          "meanActualMoves": 1,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 1
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 1,
+          "meanActualMoves": 1,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 1
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 1,
+          "meanActualMoves": 1,
+          "hitTrap": 0,
+          "forcedMoveShare": 1
+        }
+      }
+    },
+    {
+      "number": 2,
+      "id": "route-02",
+      "title": {
+        "en": "Around the Eaves",
+        "cs": "Kolem okapu"
+      },
+      "district": 0,
+      "tutorial": true,
+      "par": 2,
+      "graph": {
+        "reachable": 3,
+        "reachableNonTerminal": 2,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 2,
+        "meaningfulDecisionStates": 1,
+        "meaningfulOnOptimal": 1,
+        "meaningfulForwardOnOptimal": 0,
+        "forwardForksOnOptimal": 0,
+        "branchOnOptimal": 1,
+        "forcedOnOptimal": 1,
+        "forcedShare": 0.5,
+        "meanChoices": 1.5,
+        "solution": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "da701b831ebc646227a0",
+        "puzzleFingerprint": "7073ee9cc5a4a22bdee1",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 0.923,
+          "threeStar": 0.506,
+          "meanMovesOnWin": 4.08,
+          "meanActualMoves": 4.08,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.5
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 2,
+          "meanActualMoves": 2,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.5
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 2,
+          "meanActualMoves": 2,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.5
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 2,
+          "meanActualMoves": 2,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.5
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 2,
+          "meanActualMoves": 2,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.5
+        }
+      }
+    },
+    {
+      "number": 3,
+      "id": "route-03",
+      "title": {
+        "en": "Fork at the Fountain",
+        "cs": "U kašny"
+      },
+      "district": 0,
+      "tutorial": true,
+      "par": 2,
+      "graph": {
+        "reachable": 8,
+        "reachableNonTerminal": 7,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 2,
+        "meaningfulDecisionStates": 5,
+        "meaningfulOnOptimal": 2,
+        "meaningfulForwardOnOptimal": 2,
+        "forwardForksOnOptimal": 2,
+        "branchOnOptimal": 2,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 2.5714285714285716,
+        "solution": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "9667f2a40963897e592d",
+        "puzzleFingerprint": "d1339db281b7846bee6a",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.968,
+          "win2x4": 0.513,
+          "threeStar": 0.159,
+          "meanMovesOnWin": 10.75413223140496,
+          "meanActualMoves": 11.69,
+          "winsAtHorizon": 968,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.999,
+          "win2x4": 0.755,
+          "threeStar": 0.26,
+          "meanMovesOnWin": 6.756756756756757,
+          "meanActualMoves": 6.79,
+          "winsAtHorizon": 999,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0.497,
+          "meanMovesOnWin": 3.006,
+          "meanActualMoves": 3.006,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 2,
+          "meanActualMoves": 2,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 2,
+          "meanActualMoves": 2,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 4,
+      "id": "route-04",
+      "title": {
+        "en": "Split Balcony",
+        "cs": "Dvojitý balkon"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 5,
+      "graph": {
+        "reachable": 20,
+        "reachableNonTerminal": 19,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 5,
+        "meaningfulDecisionStates": 15,
+        "meaningfulOnOptimal": 5,
+        "meaningfulForwardOnOptimal": 4,
+        "forwardForksOnOptimal": 4,
+        "branchOnOptimal": 5,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 2.6842105263157894,
+        "solution": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "6248ef493b95015b0986",
+        "puzzleFingerprint": "dc3215c21b14630a3770",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.39,
+          "win2x4": 0.104,
+          "threeStar": 0.012,
+          "meanMovesOnWin": 22.24102564102564,
+          "meanActualMoves": 33.074,
+          "winsAtHorizon": 390,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.809,
+          "win2x4": 0.385,
+          "threeStar": 0.102,
+          "meanMovesOnWin": 16.522867737948083,
+          "meanActualMoves": 21.007,
+          "winsAtHorizon": 809,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.868,
+          "win2x4": 0.565,
+          "threeStar": 0.217,
+          "meanMovesOnWin": 13.288018433179724,
+          "meanActualMoves": 16.814,
+          "winsAtHorizon": 868,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 5,
+          "meanActualMoves": 5,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 5,
+          "meanActualMoves": 5,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 5,
+      "id": "route-05",
+      "title": {
+        "en": "Tea for Two",
+        "cs": "Čaj pro dva"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 3,
+      "graph": {
+        "reachable": 9,
+        "reachableNonTerminal": 7,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 3,
+        "meaningfulDecisionStates": 5,
+        "meaningfulOnOptimal": 2,
+        "meaningfulForwardOnOptimal": 2,
+        "forwardForksOnOptimal": 2,
+        "branchOnOptimal": 3,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 2.2857142857142856,
+        "solution": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "3ea0d7208972f83a01ba",
+        "puzzleFingerprint": "3a29b82792cfef51f49a",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.987,
+          "win2x4": 0.563,
+          "threeStar": 0.118,
+          "meanMovesOnWin": 11.173252279635259,
+          "meanActualMoves": 11.548,
+          "winsAtHorizon": 987,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 0.896,
+          "threeStar": 0.337,
+          "meanMovesOnWin": 5.474,
+          "meanActualMoves": 5.474,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 3,
+          "meanActualMoves": 3,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 3,
+          "meanActualMoves": 3,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 3,
+          "meanActualMoves": 3,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 6,
+      "id": "atlas-1-06",
+      "title": {
+        "en": "Apricot Steps",
+        "cs": "Meruňkové schody"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 7,
+      "graph": {
+        "reachable": 54,
+        "reachableNonTerminal": 50,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 7,
+        "meaningfulDecisionStates": 42,
+        "meaningfulOnOptimal": 7,
+        "meaningfulForwardOnOptimal": 6,
+        "forwardForksOnOptimal": 6,
+        "branchOnOptimal": 7,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 2.92,
+        "solution": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "0daea99969423ad98dad",
+        "puzzleFingerprint": "f1e9ed330c904813fb0e",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.464,
+          "win2x4": 0.084,
+          "threeStar": 0,
+          "meanMovesOnWin": 27.573275862068964,
+          "meanActualMoves": 34.234,
+          "winsAtHorizon": 464,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.806,
+          "win2x4": 0.283,
+          "threeStar": 0,
+          "meanMovesOnWin": 22.710918114143922,
+          "meanActualMoves": 26.065,
+          "winsAtHorizon": 806,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.999,
+          "win2x4": 0.895,
+          "threeStar": 0,
+          "meanMovesOnWin": 12.472472472472472,
+          "meanActualMoves": 12.5,
+          "winsAtHorizon": 999,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0,
+          "meanMovesOnWin": 9,
+          "meanActualMoves": 9,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 7,
+          "meanActualMoves": 7,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 7,
+      "id": "route-06",
+      "title": {
+        "en": "Postbox Bend",
+        "cs": "Poštovní záhyb"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 8,
+      "graph": {
+        "reachable": 59,
+        "reachableNonTerminal": 55,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 8,
+        "meaningfulDecisionStates": 42,
+        "meaningfulOnOptimal": 8,
+        "meaningfulForwardOnOptimal": 6,
+        "forwardForksOnOptimal": 7,
+        "branchOnOptimal": 8,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0.05454545454545454,
+        "meanChoices": 2.6545454545454548,
+        "solution": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "c0174aa91f602702922d",
+        "puzzleFingerprint": "1d2c10390604cac8576b",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.16,
+          "win2x4": 0.028,
+          "threeStar": 0.001,
+          "meanMovesOnWin": 28.45625,
+          "meanActualMoves": 38.153,
+          "winsAtHorizon": 160,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.021911776269231777
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.596,
+          "win2x4": 0.186,
+          "threeStar": 0,
+          "meanMovesOnWin": 25.38758389261745,
+          "meanActualMoves": 31.291,
+          "winsAtHorizon": 596,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.028826180051772076
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.883,
+          "win2x4": 0.482,
+          "threeStar": 0,
+          "meanMovesOnWin": 20.885617214043034,
+          "meanActualMoves": 23.122,
+          "winsAtHorizon": 883,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.03879422195311824
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0,
+          "meanMovesOnWin": 17,
+          "meanActualMoves": 17,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.029941176470588235
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 8,
+          "meanActualMoves": 8,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 8,
+      "id": "route-07",
+      "title": {
+        "en": "Bellflower Court",
+        "cs": "Zvonkový dvůr"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 7,
+      "graph": {
+        "reachable": 20,
+        "reachableNonTerminal": 19,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 7,
+        "meaningfulDecisionStates": 13,
+        "meaningfulOnOptimal": 6,
+        "meaningfulForwardOnOptimal": 4,
+        "forwardForksOnOptimal": 4,
+        "branchOnOptimal": 6,
+        "forcedOnOptimal": 1,
+        "forcedShare": 0.15789473684210525,
+        "meanChoices": 2.1578947368421053,
+        "solution": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "045bf2321945164b26a1",
+        "puzzleFingerprint": "706645ac756c400fc6ab",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.435,
+          "win2x4": 0.096,
+          "threeStar": 0.004,
+          "meanMovesOnWin": 25.873563218390803,
+          "meanActualMoves": 33.855,
+          "winsAtHorizon": 435,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.11691035297592675
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.924,
+          "win2x4": 0.492,
+          "threeStar": 0.057,
+          "meanMovesOnWin": 18.623376623376622,
+          "meanActualMoves": 20.248,
+          "winsAtHorizon": 924,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.10968984591070723
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.992,
+          "win2x4": 0.68,
+          "threeStar": 0,
+          "meanMovesOnWin": 15.945564516129032,
+          "meanActualMoves": 16.138,
+          "winsAtHorizon": 992,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.11959350601065807
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0,
+          "meanMovesOnWin": 9,
+          "meanActualMoves": 9,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.1111111111111111
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 7,
+          "meanActualMoves": 7,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.14285714285714285
+        }
+      }
+    },
+    {
+      "number": 9,
+      "id": "atlas-1-09",
+      "title": {
+        "en": "Gull Perch",
+        "cs": "Rackovo bidlo"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 8,
+      "graph": {
+        "reachable": 39,
+        "reachableNonTerminal": 36,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 8,
+        "meaningfulDecisionStates": 30,
+        "meaningfulOnOptimal": 7,
+        "meaningfulForwardOnOptimal": 7,
+        "forwardForksOnOptimal": 7,
+        "branchOnOptimal": 7,
+        "forcedOnOptimal": 1,
+        "forcedShare": 0.027777777777777776,
+        "meanChoices": 2.888888888888889,
+        "solution": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "f843b1ac0c2f3eca6816",
+        "puzzleFingerprint": "ae17f81e5ae8cca9ea6d",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.303,
+          "win2x4": 0.058,
+          "threeStar": 0.001,
+          "meanMovesOnWin": 28.135313531353134,
+          "meanActualMoves": 36.405,
+          "winsAtHorizon": 303,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.01595934624364785
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.636,
+          "win2x4": 0.278,
+          "threeStar": 0.007,
+          "meanMovesOnWin": 23.56132075471698,
+          "meanActualMoves": 29.545,
+          "winsAtHorizon": 636,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.014012523269588763
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.941,
+          "win2x4": 0.674,
+          "threeStar": 0.03,
+          "meanMovesOnWin": 17.560042507970245,
+          "meanActualMoves": 18.884,
+          "winsAtHorizon": 941,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.021976276212666807
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 8,
+          "meanActualMoves": 8,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.125
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 8,
+          "meanActualMoves": 8,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.125
+        }
+      }
+    },
+    {
+      "number": 10,
+      "id": "atlas-1-10",
+      "title": {
+        "en": "Palm Court",
+        "cs": "Palmové nádvoří"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 7,
+      "graph": {
+        "reachable": 44,
+        "reachableNonTerminal": 40,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 7,
+        "meaningfulDecisionStates": 31,
+        "meaningfulOnOptimal": 6,
+        "meaningfulForwardOnOptimal": 5,
+        "forwardForksOnOptimal": 6,
+        "branchOnOptimal": 7,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 2.85,
+        "solution": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "8b68124e23d1037d8fce",
+        "puzzleFingerprint": "20b204466ca61071dad5",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.479,
+          "win2x4": 0.102,
+          "threeStar": 0.004,
+          "meanMovesOnWin": 25.88100208768267,
+          "meanActualMoves": 33.237,
+          "winsAtHorizon": 479,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.818,
+          "win2x4": 0.361,
+          "threeStar": 0.01,
+          "meanMovesOnWin": 21.265281173594133,
+          "meanActualMoves": 24.675,
+          "winsAtHorizon": 818,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.964,
+          "win2x4": 0.654,
+          "threeStar": 0.046,
+          "meanMovesOnWin": 16.1597510373444,
+          "meanActualMoves": 17.018,
+          "winsAtHorizon": 964,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 7,
+          "meanActualMoves": 7,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 7,
+          "meanActualMoves": 7,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 11,
+      "id": "route-08",
+      "title": {
+        "en": "Sailmaker's Roof",
+        "cs": "Plachtařova střecha"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 9,
+      "graph": {
+        "reachable": 60,
+        "reachableNonTerminal": 55,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 9,
+        "meaningfulDecisionStates": 40,
+        "meaningfulOnOptimal": 9,
+        "meaningfulForwardOnOptimal": 7,
+        "forwardForksOnOptimal": 8,
+        "branchOnOptimal": 9,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0.05454545454545454,
+        "meanChoices": 2.618181818181818,
+        "solution": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "f73dd65697bf3907a16f",
+        "puzzleFingerprint": "18e82edab3d37d706f4c",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.193,
+          "win2x4": 0.04,
+          "threeStar": 0,
+          "meanMovesOnWin": 28.932642487046632,
+          "meanActualMoves": 37.864,
+          "winsAtHorizon": 193,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.016744136911050075
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.606,
+          "win2x4": 0.24,
+          "threeStar": 0.003,
+          "meanMovesOnWin": 25.74917491749175,
+          "meanActualMoves": 31.364,
+          "winsAtHorizon": 606,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.02496492794286443
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.907,
+          "win2x4": 0.577,
+          "threeStar": 0.066,
+          "meanMovesOnWin": 20.393605292171994,
+          "meanActualMoves": 22.217,
+          "winsAtHorizon": 907,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.03686366296079579
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 9,
+          "meanActualMoves": 9,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 9,
+          "meanActualMoves": 9,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 12,
+      "id": "atlas-1-12",
+      "title": {
+        "en": "Three at the Jetty",
+        "cs": "Tři na molu"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 10,
+      "graph": {
+        "reachable": 208,
+        "reachableNonTerminal": 203,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 10,
+        "meaningfulDecisionStates": 183,
+        "meaningfulOnOptimal": 10,
+        "meaningfulForwardOnOptimal": 8,
+        "forwardForksOnOptimal": 9,
+        "branchOnOptimal": 10,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 3.123152709359606,
+        "solution": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "44198b95803d1347c076",
+        "puzzleFingerprint": "fac6d430704bb36d1bfa",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.213,
+          "win2x4": 0.044,
+          "threeStar": 0,
+          "meanMovesOnWin": 30.774647887323944,
+          "meanActualMoves": 38.035,
+          "winsAtHorizon": 213,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.627,
+          "win2x4": 0.276,
+          "threeStar": 0.028,
+          "meanMovesOnWin": 25.917065390749602,
+          "meanActualMoves": 31.17,
+          "winsAtHorizon": 627,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.998,
+          "win2x4": 0.947,
+          "threeStar": 0.367,
+          "meanMovesOnWin": 14.432865731462925,
+          "meanActualMoves": 14.484,
+          "winsAtHorizon": 998,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0,
+          "meanMovesOnWin": 15,
+          "meanActualMoves": 15,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 10,
+          "meanActualMoves": 10,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 13,
+      "id": "atlas-1-13",
+      "title": {
+        "en": "Sea Arch",
+        "cs": "Mořský oblouk"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 9,
+      "graph": {
+        "reachable": 106,
+        "reachableNonTerminal": 102,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 9,
+        "meaningfulDecisionStates": 80,
+        "meaningfulOnOptimal": 9,
+        "meaningfulForwardOnOptimal": 8,
+        "forwardForksOnOptimal": 8,
+        "branchOnOptimal": 9,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 3,
+        "solution": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "e22094496bdd5e2f16d0",
+        "puzzleFingerprint": "2b745196700e40b720c4",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.109,
+          "win2x4": 0.017,
+          "threeStar": 0,
+          "meanMovesOnWin": 30.844036697247706,
+          "meanActualMoves": 39.002,
+          "winsAtHorizon": 109,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.366,
+          "win2x4": 0.059,
+          "threeStar": 0,
+          "meanMovesOnWin": 29.808743169398905,
+          "meanActualMoves": 36.27,
+          "winsAtHorizon": 366,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.836,
+          "win2x4": 0.395,
+          "threeStar": 0,
+          "meanMovesOnWin": 23.74641148325359,
+          "meanActualMoves": 26.412,
+          "winsAtHorizon": 836,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0,
+          "meanMovesOnWin": 13,
+          "meanActualMoves": 13,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 9,
+          "meanActualMoves": 9,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 14,
+      "id": "route-09",
+      "title": {
+        "en": "Salt Steps",
+        "cs": "Solné schody"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 10,
+      "graph": {
+        "reachable": 119,
+        "reachableNonTerminal": 113,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 10,
+        "meaningfulDecisionStates": 94,
+        "meaningfulOnOptimal": 9,
+        "meaningfulForwardOnOptimal": 8,
+        "forwardForksOnOptimal": 8,
+        "branchOnOptimal": 10,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 2.982300884955752,
+        "solution": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "626da6bc362df88a1073",
+        "puzzleFingerprint": "35e0c2c631aa55010368",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.143,
+          "win2x4": 0.028,
+          "threeStar": 0,
+          "meanMovesOnWin": 30.776223776223777,
+          "meanActualMoves": 38.681,
+          "winsAtHorizon": 143,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.491,
+          "win2x4": 0.13,
+          "threeStar": 0,
+          "meanMovesOnWin": 29.54989816700611,
+          "meanActualMoves": 34.869,
+          "winsAtHorizon": 491,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.925,
+          "win2x4": 0.605,
+          "threeStar": 0,
+          "meanMovesOnWin": 22.361081081081082,
+          "meanActualMoves": 23.684,
+          "winsAtHorizon": 925,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0,
+          "meanMovesOnWin": 12,
+          "meanActualMoves": 12,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 10,
+          "meanActualMoves": 10,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 15,
+      "id": "atlas-1-15",
+      "title": {
+        "en": "Hammock Line",
+        "cs": "Houpací spoj"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 8,
+      "graph": {
+        "reachable": 38,
+        "reachableNonTerminal": 34,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 8,
+        "meaningfulDecisionStates": 27,
+        "meaningfulOnOptimal": 6,
+        "meaningfulForwardOnOptimal": 4,
+        "forwardForksOnOptimal": 7,
+        "branchOnOptimal": 8,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 2.823529411764706,
+        "solution": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "da3446a06669e917635d",
+        "puzzleFingerprint": "97ce7ca613f951a7c214",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.532,
+          "win2x4": 0.152,
+          "threeStar": 0.001,
+          "meanMovesOnWin": 26.524436090225564,
+          "meanActualMoves": 32.831,
+          "winsAtHorizon": 532,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.85,
+          "win2x4": 0.49,
+          "threeStar": 0.072,
+          "meanMovesOnWin": 19.890588235294118,
+          "meanActualMoves": 22.907,
+          "winsAtHorizon": 850,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.988,
+          "win2x4": 0.836,
+          "threeStar": 0.404,
+          "meanMovesOnWin": 13.47165991902834,
+          "meanActualMoves": 13.79,
+          "winsAtHorizon": 988,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 8,
+          "meanActualMoves": 8,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 8,
+          "meanActualMoves": 8,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 16,
+      "id": "route-10",
+      "title": {
+        "en": "Marina Post",
+        "cs": "Přístavní pošta"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 11,
+      "graph": {
+        "reachable": 252,
+        "reachableNonTerminal": 246,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 11,
+        "meaningfulDecisionStates": 207,
+        "meaningfulOnOptimal": 11,
+        "meaningfulForwardOnOptimal": 9,
+        "forwardForksOnOptimal": 10,
+        "branchOnOptimal": 11,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 3.0365853658536586,
+        "solution": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "abd494b5bcd020b1bc36",
+        "puzzleFingerprint": "fb785e50d292a4ded6e8",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.101,
+          "win2x4": 0.015,
+          "threeStar": 0,
+          "meanMovesOnWin": 32.0990099009901,
+          "meanActualMoves": 39.202,
+          "winsAtHorizon": 101,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.369,
+          "win2x4": 0.118,
+          "threeStar": 0,
+          "meanMovesOnWin": 29.78319783197832,
+          "meanActualMoves": 36.23,
+          "winsAtHorizon": 369,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.823,
+          "win2x4": 0.549,
+          "threeStar": 0,
+          "meanMovesOnWin": 23.678007290400974,
+          "meanActualMoves": 26.567,
+          "winsAtHorizon": 823,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0,
+          "meanMovesOnWin": 17.561,
+          "meanActualMoves": 17.561,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 11,
+          "meanActualMoves": 11,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 17,
+      "id": "atlas-1-17",
+      "title": {
+        "en": "Sun Dial",
+        "cs": "Sluneční hodiny"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 11,
+      "graph": {
+        "reachable": 371,
+        "reachableNonTerminal": 364,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 11,
+        "meaningfulDecisionStates": 291,
+        "meaningfulOnOptimal": 11,
+        "meaningfulForwardOnOptimal": 10,
+        "forwardForksOnOptimal": 10,
+        "branchOnOptimal": 11,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0,
+        "meanChoices": 3.0741758241758244,
+        "solution": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "9785a6b8041652dd9f39",
+        "puzzleFingerprint": "72d8d89db3c74cba682a",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.075,
+          "win2x4": 0.009,
+          "threeStar": 0,
+          "meanMovesOnWin": 32.973333333333336,
+          "meanActualMoves": 39.473,
+          "winsAtHorizon": 75,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.352,
+          "win2x4": 0.102,
+          "threeStar": 0,
+          "meanMovesOnWin": 30.204545454545453,
+          "meanActualMoves": 36.552,
+          "winsAtHorizon": 352,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.968,
+          "win2x4": 0.791,
+          "threeStar": 0.064,
+          "meanMovesOnWin": 20.65289256198347,
+          "meanActualMoves": 21.272,
+          "winsAtHorizon": 968,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0,
+          "meanMovesOnWin": 14,
+          "meanActualMoves": 14,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 11,
+          "meanActualMoves": 11,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    },
+    {
+      "number": 18,
+      "id": "atlas-1-18",
+      "title": {
+        "en": "Light the Beacon",
+        "cs": "Rozsviťte maják"
+      },
+      "district": 0,
+      "tutorial": false,
+      "par": 12,
+      "graph": {
+        "reachable": 249,
+        "reachableNonTerminal": 243,
+        "dead": 0,
+        "deadWithMoves": 0,
+        "trapEdges": 0,
+        "distance": 12,
+        "meaningfulDecisionStates": 187,
+        "meaningfulOnOptimal": 12,
+        "meaningfulForwardOnOptimal": 11,
+        "forwardForksOnOptimal": 11,
+        "branchOnOptimal": 12,
+        "forcedOnOptimal": 0,
+        "forcedShare": 0.06172839506172839,
+        "meanChoices": 2.691358024691358,
+        "solution": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "content": {
+        "geometricFingerprint": "c3604492c88e70b33c7d",
+        "puzzleFingerprint": "2150b2994c7d916ebb83",
+        "mechanicEffects": {}
+      },
+      "simulation": {
+        "A_uniform": {
+          "trials": 1000,
+          "win40": 0.038,
+          "win2x4": 0.01,
+          "threeStar": 0,
+          "meanMovesOnWin": 32.1578947368421,
+          "meanActualMoves": 39.702,
+          "winsAtHorizon": 38,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.023827514986650547
+        },
+        "B_nonreturn": {
+          "trials": 1000,
+          "win40": 0.214,
+          "win2x4": 0.09,
+          "threeStar": 0,
+          "meanMovesOnWin": 29.630841121495326,
+          "meanActualMoves": 37.781,
+          "winsAtHorizon": 214,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.031020883512876844
+        },
+        "C_greedy": {
+          "trials": 1000,
+          "win40": 0.52,
+          "win2x4": 0.339,
+          "threeStar": 0.029,
+          "meanMovesOnWin": 24.826923076923077,
+          "meanActualMoves": 32.11,
+          "winsAtHorizon": 520,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.028682653379009656
+        },
+        "D_fourPly": {
+          "trials": 1000,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 12,
+          "meanActualMoves": 12,
+          "winsAtHorizon": 1000,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        },
+        "E_optimal": {
+          "exact": true,
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 12,
+          "meanActualMoves": 12,
+          "hitTrap": 0,
+          "forcedMoveShare": 0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "all": {
+      "levels": 18,
+      "meanPar": 7.222222222222222,
+      "dead": 0,
+      "meanLegalChoices": 2.6034425834843233,
+      "meanMeaningfulOnOptimal": 6.722222222222222,
+      "meanMeaningfulForwardOnOptimal": 5.611111111111111,
+      "forcedShare": 0.10313843437625113,
+      "bots": {
+        "A_uniform": {
+          "win40": 0.42166666666666663,
+          "win2x4": 0.21033333333333332,
+          "threeStar": 0.10033333333333332,
+          "meanMovesOnWin": 23.902779986710808,
+          "meanActualMoves": 30.11477777777778,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.09418628485480594
+        },
+        "B_nonreturn": {
+          "win40": 0.6923888888888889,
+          "win2x4": 0.39672222222222225,
+          "threeStar": 0.15977777777777777,
+          "meanMovesOnWin": 20.213119963395197,
+          "meanActualMoves": 24.179888888888893,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.09491746448265609
+        },
+        "C_greedy": {
+          "win40": 0.9228888888888888,
+          "win2x4": 0.7216111111111111,
+          "threeStar": 0.26222222222222213,
+          "meanMovesOnWin": 14.93782847874691,
+          "meanActualMoves": 16.334333333333333,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.09699501780645825
+        },
+        "D_fourPly": {
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0.5555555555555556,
+          "meanMovesOnWin": 9.086722222222223,
+          "meanActualMoves": 9.086722222222223,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.09811401597676107
+        },
+        "E_optimal": {
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 7.222222222222222,
+          "meanActualMoves": 7.222222222222222,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.09821428571428571
+        }
+      }
+    },
+    "nonTutorial": {
+      "levels": 15,
+      "meanPar": 8.333333333333334,
+      "dead": 0,
+      "meanLegalChoices": 2.78603586208595,
+      "meanMeaningfulOnOptimal": 7.866666666666666,
+      "meanMeaningfulForwardOnOptimal": 6.6,
+      "forcedShare": 0.023766121251501366,
+      "bots": {
+        "A_uniform": {
+          "win40": 0.3081333333333333,
+          "win2x4": 0.08999999999999998,
+          "threeStar": 0.0094,
+          "meanMovesOnWin": 27.627727168625974,
+          "meanActualMoves": 35.019733333333335,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.013023541825767133
+        },
+        "B_nonreturn": {
+          "win40": 0.6309333333333333,
+          "win2x4": 0.29240000000000005,
+          "threeStar": 0.04106666666666667,
+          "meanMovesOnWin": 23.605293505623784,
+          "meanActualMoves": 28.3632,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.01390095737918729
+        },
+        "C_greedy": {
+          "win40": 0.9074666666666666,
+          "win2x4": 0.6659333333333334,
+          "threeStar": 0.14820000000000003,
+          "meanMovesOnWin": 17.524994174496292,
+          "meanActualMoves": 19.2008,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.016394021367749905
+        },
+        "D_fourPly": {
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 0.4666666666666667,
+          "meanMovesOnWin": 10.570733333333333,
+          "meanActualMoves": 10.570733333333333,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.01773681917211329
+        },
+        "E_optimal": {
+          "win40": 1,
+          "win2x4": 1,
+          "threeStar": 1,
+          "meanMovesOnWin": 8.333333333333334,
+          "meanActualMoves": 8.333333333333334,
+          "hitTrap": 0,
+          "forcedMoveShare": 0.017857142857142856
+        }
+      }
+    },
+    "worlds": [
+      {
+        "id": 0,
+        "levels": 18,
+        "meanPar": 7.222222222222222,
+        "dead": 0,
+        "meanLegalChoices": 2.6034425834843233,
+        "meanMeaningfulOnOptimal": 6.722222222222222,
+        "meanMeaningfulForwardOnOptimal": 5.611111111111111,
+        "forcedShare": 0.10313843437625113,
+        "bots": {
+          "A_uniform": {
+            "win40": 0.42166666666666663,
+            "win2x4": 0.21033333333333332,
+            "threeStar": 0.10033333333333332,
+            "meanMovesOnWin": 23.902779986710808,
+            "meanActualMoves": 30.11477777777778,
+            "hitTrap": 0,
+            "forcedMoveShare": 0.09418628485480594
+          },
+          "B_nonreturn": {
+            "win40": 0.6923888888888889,
+            "win2x4": 0.39672222222222225,
+            "threeStar": 0.15977777777777777,
+            "meanMovesOnWin": 20.213119963395197,
+            "meanActualMoves": 24.179888888888893,
+            "hitTrap": 0,
+            "forcedMoveShare": 0.09491746448265609
+          },
+          "C_greedy": {
+            "win40": 0.9228888888888888,
+            "win2x4": 0.7216111111111111,
+            "threeStar": 0.26222222222222213,
+            "meanMovesOnWin": 14.93782847874691,
+            "meanActualMoves": 16.334333333333333,
+            "hitTrap": 0,
+            "forcedMoveShare": 0.09699501780645825
+          },
+          "D_fourPly": {
+            "win40": 1,
+            "win2x4": 1,
+            "threeStar": 0.5555555555555556,
+            "meanMovesOnWin": 9.086722222222223,
+            "meanActualMoves": 9.086722222222223,
+            "hitTrap": 0,
+            "forcedMoveShare": 0.09811401597676107
+          },
+          "E_optimal": {
+            "win40": 1,
+            "win2x4": 1,
+            "threeStar": 1,
+            "meanMovesOnWin": 7.222222222222222,
+            "meanActualMoves": 7.222222222222222,
+            "hitTrap": 0,
+            "forcedMoveShare": 0.09821428571428571
+          }
+        }
+      }
+    ]
+  }
+}

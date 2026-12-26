@@ -1,4 +1,6 @@
-# ROOFSTEP 2.0 — QA report
+# ROOFSTEP 2.0 — historical QA report
+
+For the subsequent 2.1 feedback patch and its fresh measurements see [RELEASE-2.1](docs/RELEASE-2.1.md). This report records the original 2.0 candidate, not the current patch.
 
 Scope: independent verification of the preserved baseline and the isolated release candidate. **No portal has approved this game; no human tester or physical phone was available to the development team.** Release decisions and real-device playtests remain open. No public repository, GitHub Pages or third-party portal modified.
 

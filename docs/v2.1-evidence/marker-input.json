@@ -1,0 +1,40 @@
+[
+  {
+    "id": "atlas-4-18",
+    "par": 17,
+    "markedRoofMoves": 5,
+    "types": [
+      "destination"
+    ],
+    "inactiveMarkersIgnored": 1,
+    "stars": 3,
+    "consoleErrors": [],
+    "externalRequests": []
+  },
+  {
+    "id": "atlas-5-18",
+    "par": 19,
+    "markedRoofMoves": 5,
+    "types": [
+      "rule",
+      "destination"
+    ],
+    "inactiveMarkersIgnored": 1,
+    "stars": 3,
+    "consoleErrors": [],
+    "externalRequests": []
+  },
+  {
+    "id": "route-60",
+    "par": 21,
+    "markedRoofMoves": 10,
+    "types": [
+      "rule",
+      "destination"
+    ],
+    "inactiveMarkersIgnored": 1,
+    "stars": 3,
+    "consoleErrors": [],
+    "externalRequests": []
+  }
+]

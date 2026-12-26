@@ -1,0 +1,7334 @@
+[
+  {
+    "id": "route-01",
+    "number": 1,
+    "world": 1,
+    "title": {
+      "en": "First Light",
+      "cs": "První světlo"
+    },
+    "designProblem": {
+      "en": "Swing into the lighthouse berth.",
+      "cs": "Otočte most k majáku."
+    },
+    "focus": "plain",
+    "revisedIn21": false,
+    "optimal": 1,
+    "targets": [
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-02",
+    "number": 2,
+    "world": 1,
+    "title": {
+      "en": "Around the Eaves",
+      "cs": "Kolem okapu"
+    },
+    "designProblem": {
+      "en": "Keep one pin still for a second swing.",
+      "cs": "Otočte most dvakrát kolem stejného čepu."
+    },
+    "focus": "plain",
+    "revisedIn21": false,
+    "optimal": 2,
+    "targets": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-03",
+    "number": 3,
+    "world": 1,
+    "title": {
+      "en": "Fork at the Fountain",
+      "cs": "U kašny"
+    },
+    "designProblem": {
+      "en": "Read the destination before choosing a pin.",
+      "cs": "Než vyberete čep, podívejte se na cíl."
+    },
+    "focus": "fork",
+    "revisedIn21": false,
+    "optimal": 2,
+    "targets": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-04",
+    "number": 4,
+    "world": 1,
+    "title": {
+      "en": "Split Balcony",
+      "cs": "Dvojitý balkon"
+    },
+    "designProblem": {
+      "en": "Choose the first pickup on a two-wing terrace.",
+      "cs": "Vyberte první nástup na terase se dvěma křídly."
+    },
+    "focus": "split",
+    "revisedIn21": false,
+    "optimal": 5,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-05",
+    "number": 5,
+    "world": 1,
+    "title": {
+      "en": "Tea for Two",
+      "cs": "Čaj pro dva"
+    },
+    "designProblem": {
+      "en": "Carry the two fares together instead of making two trips.",
+      "cs": "Svezte oba najednou místo dvou cest."
+    },
+    "focus": "pair",
+    "revisedIn21": false,
+    "optimal": 3,
+    "targets": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-1-06",
+    "number": 6,
+    "world": 1,
+    "title": {
+      "en": "Apricot Steps",
+      "cs": "Meruňkové schody"
+    },
+    "designProblem": {
+      "en": "Finish one fare close to the next pickup.",
+      "cs": "Poslední tah první jízdy přibližte k dalšímu nástupu."
+    },
+    "focus": "relay",
+    "revisedIn21": false,
+    "optimal": 7,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-06",
+    "number": 7,
+    "world": 1,
+    "title": {
+      "en": "Postbox Bend",
+      "cs": "Poštovní záhyb"
+    },
+    "designProblem": {
+      "en": "Pick up the second fare before dropping off the first.",
+      "cs": "Než vysadíte prvního kurýra, naberte druhého."
+    },
+    "focus": "fork",
+    "revisedIn21": true,
+    "optimal": 7,
+    "targets": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-07",
+    "number": 8,
+    "world": 1,
+    "title": {
+      "en": "Bellflower Court",
+      "cs": "Zvonkový dvůr"
+    },
+    "designProblem": {
+      "en": "Three tickets, two seats. Consider which courier should wait.",
+      "cs": "Tři jízdenky, dvě místa. Zvažte, který kurýr má počkat."
+    },
+    "focus": "queue",
+    "revisedIn21": true,
+    "optimal": 9,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-1-09",
+    "number": 9,
+    "world": 1,
+    "title": {
+      "en": "Gull Perch",
+      "cs": "Rackovo bidlo"
+    },
+    "designProblem": {
+      "en": "Bring another courier along before the first drop-off.",
+      "cs": "Před prvním výstupem přiberte dalšího kurýra."
+    },
+    "focus": "relay",
+    "revisedIn21": true,
+    "optimal": 9,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-1-10",
+    "number": 10,
+    "world": 1,
+    "title": {
+      "en": "Palm Court",
+      "cs": "Palmové nádvoří"
+    },
+    "designProblem": {
+      "en": "Fit both tickets onto the diagonal crossing.",
+      "cs": "Vezměte obě jízdenky přes šikmý přejezd."
+    },
+    "focus": "pair",
+    "revisedIn21": false,
+    "optimal": 7,
+    "targets": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-08",
+    "number": 11,
+    "world": 1,
+    "title": {
+      "en": "Sailmaker's Roof",
+      "cs": "Plachtařova střecha"
+    },
+    "designProblem": {
+      "en": "A nearby drop-off might be the wrong first job.",
+      "cs": "Blízký výstup nemusí být nejlepší první úkol."
+    },
+    "focus": "queue",
+    "revisedIn21": true,
+    "optimal": 10,
+    "targets": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-1-12",
+    "number": 12,
+    "world": 1,
+    "title": {
+      "en": "Three at the Jetty",
+      "cs": "Tři na molu"
+    },
+    "designProblem": {
+      "en": "Use the jetty to combine two trips between its wings.",
+      "cs": "Spojte dvě jízdy mezi křídly dlouhého mola."
+    },
+    "focus": "queue",
+    "revisedIn21": true,
+    "optimal": 12,
+    "targets": [
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "atlas-1-13",
+    "number": 13,
+    "world": 1,
+    "title": {
+      "en": "Sea Arch",
+      "cs": "Mořský oblouk"
+    },
+    "designProblem": {
+      "en": "Line up the two arch deliveries and the crossing fare.",
+      "cs": "Slaďte dvě doručení u oblouku a jízdu skrz něj."
+    },
+    "focus": "relay",
+    "revisedIn21": true,
+    "optimal": 12,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-09",
+    "number": 14,
+    "world": 1,
+    "title": {
+      "en": "Salt Steps",
+      "cs": "Solné schody"
+    },
+    "designProblem": {
+      "en": "Serve the coastal stop, then collect the two upstairs fares.",
+      "cs": "Obslužte pobřežní zastávku, potom vyzvedněte dva kurýry nahoře."
+    },
+    "focus": "split",
+    "revisedIn21": true,
+    "optimal": 13,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-1-15",
+    "number": 15,
+    "world": 1,
+    "title": {
+      "en": "Hammock Line",
+      "cs": "Houpací spoj"
+    },
+    "designProblem": {
+      "en": "Choose the far-wing pickup before crossing the narrow waist.",
+      "cs": "Před průchodem úžinou vyberte nástup ve vzdáleném křídle."
+    },
+    "focus": "queue",
+    "revisedIn21": true,
+    "optimal": 11,
+    "targets": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-10",
+    "number": 16,
+    "world": 1,
+    "title": {
+      "en": "Marina Post",
+      "cs": "Přístavní pošta"
+    },
+    "designProblem": {
+      "en": "Plan the two marina pickups before the short trip ashore.",
+      "cs": "Naplánujte dvojici nástupů v marině před krátkou jízdou na břeh."
+    },
+    "focus": "relay",
+    "revisedIn21": true,
+    "optimal": 12,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "atlas-1-17",
+    "number": 17,
+    "world": 1,
+    "title": {
+      "en": "Sun Dial",
+      "cs": "Sluneční hodiny"
+    },
+    "designProblem": {
+      "en": "Leave a seat free while serving the far courtyard.",
+      "cs": "Při obsluze vzdáleného nádvoří nechte jedno místo volné."
+    },
+    "focus": "queue",
+    "revisedIn21": true,
+    "optimal": 15,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-1-18",
+    "number": 18,
+    "world": 1,
+    "title": {
+      "en": "Light the Beacon",
+      "cs": "Rozsviťte maják"
+    },
+    "designProblem": {
+      "en": "Four deliveries, two seats. Group the beacon jobs in pairs.",
+      "cs": "Čtyři zásilky, dvě místa. Spojte úkoly u majáku do dvojic."
+    },
+    "focus": "queue",
+    "revisedIn21": true,
+    "optimal": 14,
+    "targets": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-11",
+    "number": 19,
+    "world": 2,
+    "title": {
+      "en": "Market Morning",
+      "cs": "Ráno na tržišti"
+    },
+    "designProblem": {
+      "en": "Three fares compete for two seats; leave one for the return.",
+      "cs": "Tři kurýři a dvě místa: nechte jednoho na cestu zpět."
+    },
+    "focus": "queue",
+    "revisedIn21": false,
+    "optimal": 9,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-2-02",
+    "number": 20,
+    "world": 2,
+    "title": {
+      "en": "Market Queue",
+      "cs": "Tržní fronta"
+    },
+    "designProblem": {
+      "en": "Reserve a seat for the courier across the gap.",
+      "cs": "Nechte místo kurýrovi za mezerou."
+    },
+    "focus": "queue",
+    "revisedIn21": false,
+    "optimal": 9,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-12",
+    "number": 21,
+    "world": 2,
+    "title": {
+      "en": "Copper Chimes",
+      "cs": "Měděné zvonky"
+    },
+    "designProblem": {
+      "en": "Approach the second job from the chime tower.",
+      "cs": "K druhé jízdě přijeďte od zvonice."
+    },
+    "focus": "relay",
+    "revisedIn21": false,
+    "optimal": 8,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-13",
+    "number": 22,
+    "world": 2,
+    "title": {
+      "en": "Twin Spires",
+      "cs": "Dvě věže"
+    },
+    "designProblem": {
+      "en": "Handle the two spires in the useful order.",
+      "cs": "Navštivte věže ve výhodném pořadí."
+    },
+    "focus": "split",
+    "revisedIn21": false,
+    "optimal": 10,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-2-05",
+    "number": 23,
+    "world": 2,
+    "title": {
+      "en": "Arcade Echo",
+      "cs": "Ozvěna podloubí"
+    },
+    "designProblem": {
+      "en": "Take two riders through the arcade together.",
+      "cs": "Projeďte podloubím se dvěma kurýry."
+    },
+    "focus": "pair",
+    "revisedIn21": false,
+    "optimal": 10,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "route-14",
+    "number": 24,
+    "world": 2,
+    "title": {
+      "en": "Bell Cart",
+      "cs": "Zvonový vůz"
+    },
+    "designProblem": {
+      "en": "Finish a route where the next fare can board.",
+      "cs": "Dokončete jízdu tam, kde nastoupí další kurýr."
+    },
+    "focus": "relay",
+    "revisedIn21": false,
+    "optimal": 10,
+    "targets": [
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-15",
+    "number": 25,
+    "world": 2,
+    "title": {
+      "en": "Courtyard Window",
+      "cs": "Okno do dvora"
+    },
+    "designProblem": {
+      "en": "Choose the shorter side of the hollow courtyard.",
+      "cs": "Zvolte kratší stranu průchozího dvora."
+    },
+    "focus": "split",
+    "revisedIn21": false,
+    "optimal": 11,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-2-08",
+    "number": 26,
+    "world": 2,
+    "title": {
+      "en": "Clock Lane",
+      "cs": "Hodinová ulička"
+    },
+    "designProblem": {
+      "en": "Clear a seat before entering the narrow lane.",
+      "cs": "Uvolněte sedadlo před vjezdem do úzké uličky."
+    },
+    "focus": "queue",
+    "revisedIn21": false,
+    "optimal": 11,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-16",
+    "number": 27,
+    "world": 2,
+    "title": {
+      "en": "Bookbinders",
+      "cs": "Knihařství"
+    },
+    "designProblem": {
+      "en": "Use the return pivot to reach the next station.",
+      "cs": "K dalšímu nástupu využijte čep na zpáteční cestě."
+    },
+    "focus": "relay",
+    "revisedIn21": false,
+    "optimal": 11,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-17",
+    "number": 28,
+    "world": 2,
+    "title": {
+      "en": "Return Ticket",
+      "cs": "Zpáteční jízdenka"
+    },
+    "designProblem": {
+      "en": "Leave space for a return fare at the kiosk.",
+      "cs": "Nechte volné místo na zpáteční jízdu u kiosku."
+    },
+    "focus": "queue",
+    "revisedIn21": false,
+    "optimal": 8,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-2-11",
+    "number": 29,
+    "world": 2,
+    "title": {
+      "en": "Guild Crossing",
+      "cs": "Cechovní přejezd"
+    },
+    "designProblem": {
+      "en": "Balance trips between two offset courtyards.",
+      "cs": "Vyvažte jízdy mezi posunutými nádvořími."
+    },
+    "focus": "split",
+    "revisedIn21": false,
+    "optimal": 12,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-18",
+    "number": 30,
+    "world": 2,
+    "title": {
+      "en": "Velvet Exchange",
+      "cs": "Sametová burza"
+    },
+    "designProblem": {
+      "en": "Group the compatible fares before the exchange.",
+      "cs": "Před burzou spojte jízdy se společnou trasou."
+    },
+    "focus": "pair",
+    "revisedIn21": false,
+    "optimal": 12,
+    "targets": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "atlas-2-13",
+    "number": 31,
+    "world": 2,
+    "title": {
+      "en": "Gallery Loop",
+      "cs": "Galerijní okruh"
+    },
+    "designProblem": {
+      "en": "Do not fill both seats before the gallery turn.",
+      "cs": "Naplňte obě sedadla až po odbočce u galerie."
+    },
+    "focus": "queue",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-2-14",
+    "number": 32,
+    "world": 2,
+    "title": {
+      "en": "Watchmaker's Bag",
+      "cs": "Hodinářova brašna"
+    },
+    "designProblem": {
+      "en": "Pair a delivery with the pickup on the other pin.",
+      "cs": "Spojte výstup s nástupem u druhého čepu."
+    },
+    "focus": "relay",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "route-19",
+    "number": 33,
+    "world": 2,
+    "title": {
+      "en": "Riddle Street",
+      "cs": "Hádanková ulice"
+    },
+    "designProblem": {
+      "en": "Choose when to leave the cul-de-sac.",
+      "cs": "Rozhodněte, kdy opustit slepou ulici."
+    },
+    "focus": "split",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-2-16",
+    "number": 34,
+    "world": 2,
+    "title": {
+      "en": "Four Stamps",
+      "cs": "Čtyři razítka"
+    },
+    "designProblem": {
+      "en": "Two seats must serve four separate appointments.",
+      "cs": "Dvě sedadla musejí zvládnout čtyři schůzky."
+    },
+    "focus": "queue",
+    "revisedIn21": false,
+    "optimal": 14,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-20",
+    "number": 35,
+    "world": 2,
+    "title": {
+      "en": "Cupola Run",
+      "cs": "Jízda ke kopuli"
+    },
+    "designProblem": {
+      "en": "Chain jobs along the rim rather than revisiting the square.",
+      "cs": "Řaďte jízdy po obvodu bez návratu na náměstí."
+    },
+    "focus": "relay",
+    "revisedIn21": false,
+    "optimal": 14,
+    "targets": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-2-18",
+    "number": 36,
+    "world": 2,
+    "title": {
+      "en": "Ring the Bells",
+      "cs": "Rozezvoňte zvony"
+    },
+    "designProblem": {
+      "en": "Clear four fares around the two open bell courts.",
+      "cs": "Obslužte čtyři kurýry kolem dvou volných zvonových dvorů."
+    },
+    "focus": "queue",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-21",
+    "number": 37,
+    "world": 3,
+    "title": {
+      "en": "The First Shutter",
+      "cs": "První žaluzie"
+    },
+    "designProblem": {
+      "en": "A first delivery opens the shutter for the second.",
+      "cs": "První zásilka otevře žaluzie druhé jízdě."
+    },
+    "focus": "gate",
+    "revisedIn21": false,
+    "optimal": 5,
+    "targets": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-22",
+    "number": 38,
+    "world": 3,
+    "title": {
+      "en": "Foundry Pass",
+      "cs": "Slévárenský průkaz"
+    },
+    "designProblem": {
+      "en": "Deliver the stamp before approaching the shutter.",
+      "cs": "Doručte razítko před příjezdem k uzávěře."
+    },
+    "focus": "gate",
+    "revisedIn21": false,
+    "optimal": 9,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-23",
+    "number": 39,
+    "world": 3,
+    "title": {
+      "en": "Key Casting",
+      "cs": "Odlévání klíče"
+    },
+    "designProblem": {
+      "en": "Visit the key press before the locked stop.",
+      "cs": "Před zamčenou zastávkou navštivte lis klíčů."
+    },
+    "focus": "key",
+    "revisedIn21": false,
+    "optimal": 9,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-24",
+    "number": 40,
+    "world": 3,
+    "title": {
+      "en": "Kiln Ticket",
+      "cs": "Jízdenka k peci"
+    },
+    "designProblem": {
+      "en": "Work the open side before the kiln platform.",
+      "cs": "Obslužte otevřenou stranu před plošinou u pece."
+    },
+    "focus": "gate",
+    "revisedIn21": false,
+    "optimal": 10,
+    "targets": [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-3-05",
+    "number": 41,
+    "world": 3,
+    "title": {
+      "en": "Copper Valve",
+      "cs": "Měděný ventil"
+    },
+    "designProblem": {
+      "en": "Take the valve detour while carrying a fare.",
+      "cs": "Zajeďte k ventilu už s kurýrem na mostě."
+    },
+    "focus": "key",
+    "revisedIn21": false,
+    "optimal": 12,
+    "targets": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-25",
+    "number": 42,
+    "world": 3,
+    "title": {
+      "en": "Shift Change",
+      "cs": "Střídání směn"
+    },
+    "designProblem": {
+      "en": "Finish either of the first two fares before the shift gate.",
+      "cs": "Před bránou směny doručte dvě dřívější zásilky."
+    },
+    "focus": "gate2",
+    "revisedIn21": false,
+    "optimal": 11,
+    "targets": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-26",
+    "number": 43,
+    "world": 3,
+    "title": {
+      "en": "Tongs and Brass",
+      "cs": "Kleště a mosaz"
+    },
+    "designProblem": {
+      "en": "Choose which end lands on the pressure key.",
+      "cs": "Zvolte, kterým koncem přistanete na klíči."
+    },
+    "focus": "key",
+    "revisedIn21": false,
+    "optimal": 12,
+    "targets": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-27",
+    "number": 44,
+    "world": 3,
+    "title": {
+      "en": "Pouring Channel",
+      "cs": "Licí kanál"
+    },
+    "designProblem": {
+      "en": "Route an early delivery around the gated channel.",
+      "cs": "Veďte časnou zásilku kolem uzavřeného kanálu."
+    },
+    "focus": "gate",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-28",
+    "number": 45,
+    "world": 3,
+    "title": {
+      "en": "Furnace Index",
+      "cs": "Rejstřík pecí"
+    },
+    "designProblem": {
+      "en": "Unlock the final roof without circling back twice.",
+      "cs": "Otevřete poslední střechu bez dvojité zajížďky."
+    },
+    "focus": "gate2",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-29",
+    "number": 46,
+    "world": 3,
+    "title": {
+      "en": "Two Stamps",
+      "cs": "Dvě razítka"
+    },
+    "designProblem": {
+      "en": "Price two early deliveries into the shutter approach.",
+      "cs": "Zařaďte dvě časné zásilky před příjezdem k žaluzii."
+    },
+    "focus": "gate2",
+    "revisedIn21": false,
+    "optimal": 10,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-3-11",
+    "number": 47,
+    "world": 3,
+    "title": {
+      "en": "Anvil Yard",
+      "cs": "Kovadlina"
+    },
+    "designProblem": {
+      "en": "Pick up the latch before changing courtyards.",
+      "cs": "Vyzvedněte klíč před přejezdem do druhého dvora."
+    },
+    "focus": "key",
+    "revisedIn21": false,
+    "optimal": 12,
+    "targets": [
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "atlas-3-12",
+    "number": 48,
+    "world": 3,
+    "title": {
+      "en": "Shift Whistle",
+      "cs": "Směnová píšťala"
+    },
+    "designProblem": {
+      "en": "Satisfy the ticket and key requirements in one circuit.",
+      "cs": "Splňte požadavek zásilky i klíče v jednom okruhu."
+    },
+    "focus": "keygate",
+    "revisedIn21": false,
+    "optimal": 17,
+    "targets": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-3-13",
+    "number": 49,
+    "world": 3,
+    "title": {
+      "en": "Steel Vault",
+      "cs": "Ocelový trezor"
+    },
+    "designProblem": {
+      "en": "Reserve the shuttered vault for the third fare.",
+      "cs": "Nechte uzavřený trezor až třetímu kurýrovi."
+    },
+    "focus": "gate2",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-3-14",
+    "number": 50,
+    "world": 3,
+    "title": {
+      "en": "Pressure Works",
+      "cs": "Tlaková stanice"
+    },
+    "designProblem": {
+      "en": "Open the pressure key and serve the unlatched stop first.",
+      "cs": "Sepněte klíč a nejprve obslužte otevřenou zastávku."
+    },
+    "focus": "keygate",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "route-30",
+    "number": 51,
+    "world": 3,
+    "title": {
+      "en": "Boilermakers",
+      "cs": "Kotláři"
+    },
+    "designProblem": {
+      "en": "Choose two easy admissions before servicing the other pair.",
+      "cs": "Vyřiďte dvě snadná doručení před druhou dvojicí."
+    },
+    "focus": "gate2",
+    "revisedIn21": false,
+    "optimal": 14,
+    "targets": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-3-16",
+    "number": 52,
+    "world": 3,
+    "title": {
+      "en": "Brake Assembly",
+      "cs": "Montáž brzdy"
+    },
+    "designProblem": {
+      "en": "Bring the key and delivery count to the same locked yard.",
+      "cs": "Přivezte klíč i potřebný počet zásilek před zamčený dvůr."
+    },
+    "focus": "keygate",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "atlas-3-17",
+    "number": 53,
+    "world": 3,
+    "title": {
+      "en": "Double Lathe",
+      "cs": "Dvojitý soustruh"
+    },
+    "designProblem": {
+      "en": "Collect two linked keys in the only useful order.",
+      "cs": "Vyzvedněte dva navazující klíče ve správném pořadí."
+    },
+    "focus": "keys",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-3-18",
+    "number": 54,
+    "world": 3,
+    "title": {
+      "en": "Restart the Furnace",
+      "cs": "Rozžehněte pec"
+    },
+    "designProblem": {
+      "en": "Supply the first shift and its valve before the final pour.",
+      "cs": "Před závěrečným odlitkem obslužte směnu i ventil."
+    },
+    "focus": "keygate",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-31",
+    "number": 55,
+    "world": 4,
+    "title": {
+      "en": "Read the Vane",
+      "cs": "Čtěte korouhev"
+    },
+    "designProblem": {
+      "en": "Approach the arrow berth from the indicated pivot.",
+      "cs": "Přijeďte k šipce od správného čepu."
+    },
+    "focus": "vane",
+    "revisedIn21": false,
+    "optimal": 5,
+    "targets": [
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-32",
+    "number": 56,
+    "world": 4,
+    "title": {
+      "en": "Fender Bay",
+      "cs": "Zátoka nárazníků"
+    },
+    "designProblem": {
+      "en": "Take the correct side of the first one-way pier.",
+      "cs": "Vyberte správnou stranu prvního jednosměrného mola."
+    },
+    "focus": "vane",
+    "revisedIn21": false,
+    "optimal": 10,
+    "targets": [
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-4-03",
+    "number": 57,
+    "world": 4,
+    "title": {
+      "en": "Rope Ferry",
+      "cs": "Lanový přívoz"
+    },
+    "designProblem": {
+      "en": "Stage the pivot before loading the ferry courier.",
+      "cs": "Připravte čep před nástupem převozníka."
+    },
+    "focus": "vane",
+    "revisedIn21": false,
+    "optimal": 11,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-33",
+    "number": 58,
+    "world": 4,
+    "title": {
+      "en": "Twin Slips",
+      "cs": "Dvojice skluzů"
+    },
+    "designProblem": {
+      "en": "Two dock approaches need different pivot directions.",
+      "cs": "Dvě dokovací místa vyžadují různé směry příjezdu."
+    },
+    "focus": "vane2",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-34",
+    "number": 59,
+    "world": 4,
+    "title": {
+      "en": "Sail Needs Wind",
+      "cs": "Vítr do plachet"
+    },
+    "designProblem": {
+      "en": "Bring the waiting fare on the pin matching the vane.",
+      "cs": "Přivezte kurýra na čepu odpovídajícím větrné šipce."
+    },
+    "focus": "vane",
+    "revisedIn21": false,
+    "optimal": 12,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-35",
+    "number": 60,
+    "world": 4,
+    "title": {
+      "en": "Harbor Permit",
+      "cs": "Přístavní povolení"
+    },
+    "designProblem": {
+      "en": "Collect the permit before turning into the pier.",
+      "cs": "Vezměte povolení před odbočením na molo."
+    },
+    "focus": "vkey",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-36",
+    "number": 61,
+    "world": 4,
+    "title": {
+      "en": "Stevedores",
+      "cs": "Přístavní dělníci"
+    },
+    "designProblem": {
+      "en": "Use an open berth to release a gated one-way dock.",
+      "cs": "Využijte volné molo k otevření jednosměrného doku."
+    },
+    "focus": "vgate",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "atlas-4-08",
+    "number": 62,
+    "world": 4,
+    "title": {
+      "en": "Crane Reach",
+      "cs": "Dosah jeřábu"
+    },
+    "designProblem": {
+      "en": "Plan both crane berths before crossing the gantry.",
+      "cs": "Naplánujte obě kotviště před přejezdem jeřábu."
+    },
+    "focus": "vane2",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-37",
+    "number": 63,
+    "world": 4,
+    "title": {
+      "en": "Slipway Key",
+      "cs": "Klíč lodního skluzu"
+    },
+    "designProblem": {
+      "en": "Make a key run that lines up the arrow approach.",
+      "cs": "Spojte klíčovou zajížďku s příjezdem ke šipce."
+    },
+    "focus": "vkey",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-38",
+    "number": 64,
+    "world": 4,
+    "title": {
+      "en": "Crosswinds",
+      "cs": "Boční vítr"
+    },
+    "designProblem": {
+      "en": "Deliver before turning into the crosswind gate.",
+      "cs": "Doručte zásilku před vstupem do větrné brány."
+    },
+    "focus": "vgate",
+    "revisedIn21": false,
+    "optimal": 10,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "atlas-4-11",
+    "number": 65,
+    "world": 4,
+    "title": {
+      "en": "Pilot Boat",
+      "cs": "Lodivod"
+    },
+    "designProblem": {
+      "en": "Serve the pilot before entering the marked harbor.",
+      "cs": "Obslužte lodivoda před vjezdem do značeného přístavu."
+    },
+    "focus": "vgate",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-4-12",
+    "number": 66,
+    "world": 4,
+    "title": {
+      "en": "Turntable Pier",
+      "cs": "Otočné molo"
+    },
+    "designProblem": {
+      "en": "Trade one pivot for another to avoid the closed approach.",
+      "cs": "Vyměňte čep, abyste neuvízli na uzavřené straně."
+    },
+    "focus": "vane2",
+    "revisedIn21": false,
+    "optimal": 14,
+    "targets": [
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-39",
+    "number": 67,
+    "world": 4,
+    "title": {
+      "en": "Customs Seal",
+      "cs": "Celní pečeť"
+    },
+    "designProblem": {
+      "en": "Work the key berth before choosing the customs approach.",
+      "cs": "Před příjezdem k celnici obslužte klíčové molo."
+    },
+    "focus": "vkey",
+    "revisedIn21": false,
+    "optimal": 14,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "atlas-4-14",
+    "number": 68,
+    "world": 4,
+    "title": {
+      "en": "Dock Fleet",
+      "cs": "Přístavní flotila"
+    },
+    "designProblem": {
+      "en": "Stage four fares through an asymmetric dock throat.",
+      "cs": "Proveďte čtyři kurýry nesouměrným vjezdem do doku."
+    },
+    "focus": "vane",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-4-15",
+    "number": 69,
+    "world": 4,
+    "title": {
+      "en": "Canal Lock",
+      "cs": "Plavební komora"
+    },
+    "designProblem": {
+      "en": "Open the lock with one delivery and turn against the tide.",
+      "cs": "Doručením otevřete komoru a obratem překonejte proud."
+    },
+    "focus": "vgate",
+    "revisedIn21": false,
+    "optimal": 14,
+    "targets": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-40",
+    "number": 70,
+    "world": 4,
+    "title": {
+      "en": "Double Mooring",
+      "cs": "Dvojité úvaziště"
+    },
+    "designProblem": {
+      "en": "Divide the shift between two restricted slips.",
+      "cs": "Rozdělte směnu mezi dvě omezená kotviště."
+    },
+    "focus": "vane2",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-4-17",
+    "number": 71,
+    "world": 4,
+    "title": {
+      "en": "Last Tug",
+      "cs": "Poslední remorkér"
+    },
+    "designProblem": {
+      "en": "Plan the key pickup before passing the narrow outer bend.",
+      "cs": "Před průjezdem úzkého záhybu naplánujte cestu pro klíč."
+    },
+    "focus": "vkey",
+    "revisedIn21": false,
+    "optimal": 17,
+    "targets": [
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-4-18",
+    "number": 72,
+    "world": 4,
+    "title": {
+      "en": "Launch the Ship",
+      "cs": "Spusťte loď"
+    },
+    "designProblem": {
+      "en": "Clear the first delivery and align the launch cradle.",
+      "cs": "Doručte první zásilku a srovnejte čepy spouštěcí kolébky."
+    },
+    "focus": "vgate",
+    "revisedIn21": false,
+    "optimal": 17,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-41",
+    "number": 73,
+    "world": 5,
+    "title": {
+      "en": "Tick, Tock",
+      "cs": "Tik, tak"
+    },
+    "designProblem": {
+      "en": "Land on the open beat rather than rushing the shutter.",
+      "cs": "Přistaňte během otevřeného taktu místo spěchu k uzávěře."
+    },
+    "focus": "phase",
+    "revisedIn21": false,
+    "optimal": 5,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-5-02",
+    "number": 74,
+    "world": 5,
+    "title": {
+      "en": "Signal Cabin",
+      "cs": "Hradlo"
+    },
+    "designProblem": {
+      "en": "Trip the signal before serving the lit platform.",
+      "cs": "Před obsluhou nástupiště přehoďte výhybku."
+    },
+    "focus": "toggle",
+    "revisedIn21": false,
+    "optimal": 10,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-42",
+    "number": 75,
+    "world": 5,
+    "title": {
+      "en": "Ice Pendulum",
+      "cs": "Ledové kyvadlo"
+    },
+    "designProblem": {
+      "en": "Spend a useful swing while the ice gate is shut.",
+      "cs": "Využijte uzavřený takt k užitečnému pohybu."
+    },
+    "focus": "phase",
+    "revisedIn21": false,
+    "optimal": 12,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-43",
+    "number": 76,
+    "world": 5,
+    "title": {
+      "en": "Summit Relay",
+      "cs": "Vrcholové relé"
+    },
+    "designProblem": {
+      "en": "Reach the signal without sacrificing the next pickup.",
+      "cs": "Sepněte výhybku bez ztráty příštího nástupu."
+    },
+    "focus": "toggle",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-5-05",
+    "number": 77,
+    "world": 5,
+    "title": {
+      "en": "Two Signals",
+      "cs": "Dva signály"
+    },
+    "designProblem": {
+      "en": "Serve opposite signal states without resetting too early.",
+      "cs": "Obslužte protilehlé signály bez předčasného přepnutí."
+    },
+    "focus": "polarity",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-44",
+    "number": 78,
+    "world": 5,
+    "title": {
+      "en": "Double Exposure",
+      "cs": "Dvojitá expozice"
+    },
+    "designProblem": {
+      "en": "Alternate the two clocks by moving the useful pin.",
+      "cs": "Přizpůsobte pohyb správného čepu dvěma hodinám."
+    },
+    "focus": "phase2",
+    "revisedIn21": false,
+    "optimal": 8,
+    "targets": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-5-07",
+    "number": 79,
+    "world": 5,
+    "title": {
+      "en": "Snow Schedules",
+      "cs": "Sněhový jízdní řád"
+    },
+    "designProblem": {
+      "en": "Approach two platforms on their alternating beats.",
+      "cs": "Přijeďte ke dvěma plošinám v odpovídajících taktech."
+    },
+    "focus": "phase2",
+    "revisedIn21": false,
+    "optimal": 14,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-45",
+    "number": 80,
+    "world": 5,
+    "title": {
+      "en": "Avalanche Gate",
+      "cs": "Lavínová brána"
+    },
+    "designProblem": {
+      "en": "Choose which signal side to clear before reversing it.",
+      "cs": "Zvolte, kterou stranu signálu obsloužit před přepnutím."
+    },
+    "focus": "polarity",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-5-09",
+    "number": 81,
+    "world": 5,
+    "title": {
+      "en": "Glacier Meter",
+      "cs": "Ledovcový měřič"
+    },
+    "designProblem": {
+      "en": "Finish one fare before aligning the glacier clock.",
+      "cs": "Doručte zásilku před srovnáním taktu ledovce."
+    },
+    "focus": "phasegate",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-46",
+    "number": 82,
+    "world": 5,
+    "title": {
+      "en": "Frost Line",
+      "cs": "Mrazová trať"
+    },
+    "designProblem": {
+      "en": "Use the longer approach to arrive on the right beat.",
+      "cs": "Využijte delší příjezd pro vhodný takt."
+    },
+    "focus": "phase2",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "atlas-5-11",
+    "number": 83,
+    "world": 5,
+    "title": {
+      "en": "Switchback",
+      "cs": "Serpentiny"
+    },
+    "designProblem": {
+      "en": "Combine the signal switch with the clocked platform.",
+      "cs": "Slaďte výhybku s taktem nástupiště."
+    },
+    "focus": "togglephase",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-47",
+    "number": 84,
+    "world": 5,
+    "title": {
+      "en": "Ski Lift",
+      "cs": "Lanovka"
+    },
+    "designProblem": {
+      "en": "Take the valley fare during the opposite switch state.",
+      "cs": "Svezte kurýra z údolí v opačné poloze výhybky."
+    },
+    "focus": "polarity",
+    "revisedIn21": false,
+    "optimal": 14,
+    "targets": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-48",
+    "number": 85,
+    "world": 5,
+    "title": {
+      "en": "Icehouse",
+      "cs": "Ledárna"
+    },
+    "designProblem": {
+      "en": "Set up the delivery and clock at the same time.",
+      "cs": "Připravte současně doručení i správný takt."
+    },
+    "focus": "phasegate",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-5-14",
+    "number": 86,
+    "world": 5,
+    "title": {
+      "en": "Alpine Mail",
+      "cs": "Horská pošta"
+    },
+    "designProblem": {
+      "en": "Move four fares through one reversible signal.",
+      "cs": "Proveďte čtyři kurýry přes jednu vratnou výhybku."
+    },
+    "focus": "toggle",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-49",
+    "number": 87,
+    "world": 5,
+    "title": {
+      "en": "Semaphore Ridge",
+      "cs": "Hřeben semaforů"
+    },
+    "designProblem": {
+      "en": "Do not open the switch on an unusable clock beat.",
+      "cs": "Otevřete výhybku pro využitelný takt."
+    },
+    "focus": "togglephase",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "atlas-5-16",
+    "number": 88,
+    "world": 5,
+    "title": {
+      "en": "Snow Globe",
+      "cs": "Sněžítko"
+    },
+    "designProblem": {
+      "en": "Sequence two clock stops while keeping both seats busy.",
+      "cs": "Naplánujte dvě hodinové zastávky s obsazenými sedadly."
+    },
+    "focus": "phase2",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-50",
+    "number": 89,
+    "world": 5,
+    "title": {
+      "en": "North and South",
+      "cs": "Sever a jih"
+    },
+    "designProblem": {
+      "en": "Deliver to both polarities without an unnecessary flip.",
+      "cs": "Doručte na obě polarity bez zbytečného přepnutí."
+    },
+    "focus": "polarity",
+    "revisedIn21": false,
+    "optimal": 17,
+    "targets": [
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "atlas-5-18",
+    "number": 90,
+    "world": 5,
+    "title": {
+      "en": "Open the Pass",
+      "cs": "Otevřete průsmyk"
+    },
+    "designProblem": {
+      "en": "Reopen the mountain via the signal and clocked summit.",
+      "cs": "Otevřete horský průsmyk pomocí výhybky a vrcholových hodin."
+    },
+    "focus": "togglephase",
+    "revisedIn21": false,
+    "optimal": 19,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-51",
+    "number": 91,
+    "world": 6,
+    "title": {
+      "en": "The Spark Key",
+      "cs": "Jiskrový klíč"
+    },
+    "designProblem": {
+      "en": "Energize the circuit before the first skyline delivery.",
+      "cs": "Před první jízdou mezi věžemi zapněte obvod."
+    },
+    "focus": "key",
+    "revisedIn21": false,
+    "optimal": 6,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-6-02",
+    "number": 92,
+    "world": 6,
+    "title": {
+      "en": "Neon Ladder",
+      "cs": "Neonový žebřík"
+    },
+    "designProblem": {
+      "en": "Use the first key to reach the second latch.",
+      "cs": "Prvním klíčem otevřete cestu k druhému."
+    },
+    "focus": "keys",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-52",
+    "number": 93,
+    "world": 6,
+    "title": {
+      "en": "Drone Berth",
+      "cs": "Vzdušné kotviště"
+    },
+    "designProblem": {
+      "en": "Activate the key and approach from the marked pin.",
+      "cs": "Sepněte klíč a přijeďte z označené strany."
+    },
+    "focus": "vkey",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "route-53",
+    "number": 94,
+    "world": 6,
+    "title": {
+      "en": "Twin Rails",
+      "cs": "Dvě koleje"
+    },
+    "designProblem": {
+      "en": "Change polarity after delivering to the unlit rail.",
+      "cs": "Přepněte polaritu po doručení na nesvítící kolej."
+    },
+    "focus": "polarity",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "atlas-6-05",
+    "number": 95,
+    "world": 6,
+    "title": {
+      "en": "Sky Bank",
+      "cs": "Nebeská banka"
+    },
+    "designProblem": {
+      "en": "Combine the service quota and circuit key.",
+      "cs": "Spojte přepravní kvótu s klíčem obvodu."
+    },
+    "focus": "keygate",
+    "revisedIn21": false,
+    "optimal": 13,
+    "targets": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "route-54",
+    "number": 96,
+    "world": 6,
+    "title": {
+      "en": "Orbital Clock",
+      "cs": "Orbitální hodiny"
+    },
+    "designProblem": {
+      "en": "Power the circuit before aiming for its clock slot.",
+      "cs": "Zapněte obvod před příjezdem do hodinového okna."
+    },
+    "focus": "phasekey",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-55",
+    "number": 97,
+    "world": 6,
+    "title": {
+      "en": "Vector Avenue",
+      "cs": "Vektorová třída"
+    },
+    "designProblem": {
+      "en": "Make the first drop before entering the vector corridor.",
+      "cs": "Před vjezdem do směrového koridoru doručte první zásilku."
+    },
+    "focus": "vgate",
+    "revisedIn21": false,
+    "optimal": 15,
+    "targets": [
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-6-08",
+    "number": 98,
+    "world": 6,
+    "title": {
+      "en": "Ion Switch",
+      "cs": "Iontový přepínač"
+    },
+    "designProblem": {
+      "en": "Read polarity and timing before committing to the bridge turn.",
+      "cs": "Před otočením přečtěte polaritu i takt."
+    },
+    "focus": "togglephase",
+    "revisedIn21": false,
+    "optimal": 17,
+    "targets": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-56",
+    "number": 99,
+    "world": 6,
+    "title": {
+      "en": "Relay Quartet",
+      "cs": "Reléové kvarteto"
+    },
+    "designProblem": {
+      "en": "Clear the dual-key circuit while rotating four couriers.",
+      "cs": "Otevřete obvod dvěma klíči při přepravě čtyř kurýrů."
+    },
+    "focus": "keys",
+    "revisedIn21": false,
+    "optimal": 17,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "route-57",
+    "number": 100,
+    "world": 6,
+    "title": {
+      "en": "Alternator",
+      "cs": "Alternátor"
+    },
+    "designProblem": {
+      "en": "Deliver across alternating gates without trapping the route.",
+      "cs": "Střídejte brány a neuzavřete si výhodnou trasu."
+    },
+    "focus": "polarity",
+    "revisedIn21": false,
+    "optimal": 17,
+    "targets": [
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "atlas-6-11",
+    "number": 101,
+    "world": 6,
+    "title": {
+      "en": "Magnetic Docks",
+      "cs": "Magnetické doky"
+    },
+    "designProblem": {
+      "en": "Align the arrow with a key already on the ledger.",
+      "cs": "Přijeďte k šipce s už získaným klíčem."
+    },
+    "focus": "vkey",
+    "revisedIn21": false,
+    "optimal": 18,
+    "targets": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "route-58",
+    "number": 102,
+    "world": 6,
+    "title": {
+      "en": "Photon Bell",
+      "cs": "Fotonový zvon"
+    },
+    "designProblem": {
+      "en": "Time the keyed stop among three other deliveries.",
+      "cs": "Načasujte zamčenou zastávku mezi třemi dalšími zásilkami."
+    },
+    "focus": "phasekey",
+    "revisedIn21": false,
+    "optimal": 18,
+    "targets": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "route-59",
+    "number": 103,
+    "world": 6,
+    "title": {
+      "en": "All Hands",
+      "cs": "Všichni na palubu"
+    },
+    "designProblem": {
+      "en": "Power two connected switches before opening the station.",
+      "cs": "Před otevřením stanice sepněte dva navazující spínače."
+    },
+    "focus": "keys",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "atlas-6-14",
+    "number": 104,
+    "world": 6,
+    "title": {
+      "en": "Power Spine",
+      "cs": "Páteřní vedení"
+    },
+    "designProblem": {
+      "en": "Energize the two switches across the central junction.",
+      "cs": "Napájejte dva spínače přes středovou křižovatku."
+    },
+    "focus": "keys",
+    "revisedIn21": false,
+    "optimal": 16,
+    "targets": [
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-6-15",
+    "number": 105,
+    "world": 6,
+    "title": {
+      "en": "Zenith Traffic",
+      "cs": "Provoz v zenitu"
+    },
+    "designProblem": {
+      "en": "Route around the arrow while waiting for the clock aperture.",
+      "cs": "Během čekání na takt naplánujte cestu kolem šipky."
+    },
+    "focus": "vphase",
+    "revisedIn21": false,
+    "optimal": 18,
+    "targets": [
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "atlas-6-16",
+    "number": 106,
+    "world": 6,
+    "title": {
+      "en": "Spectrum Shutdown",
+      "cs": "Spektrální uzávěra"
+    },
+    "designProblem": {
+      "en": "Group the jobs by polarity before closing each side.",
+      "cs": "Seskupte zásilky podle polarity před zavřením strany."
+    },
+    "focus": "polarity",
+    "revisedIn21": false,
+    "optimal": 17,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "atlas-6-17",
+    "number": 107,
+    "world": 6,
+    "title": {
+      "en": "Skyline Overture",
+      "cs": "Předehra nad městem"
+    },
+    "designProblem": {
+      "en": "Open the relay and meet the delivery quota efficiently.",
+      "cs": "Sepněte relé a efektivně splňte přepravní kvótu."
+    },
+    "focus": "keygate",
+    "revisedIn21": false,
+    "optimal": 19,
+    "targets": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "route-60",
+    "number": 108,
+    "world": 6,
+    "title": {
+      "en": "Dawn Dispatch",
+      "cs": "Rozvoz za úsvitu"
+    },
+    "designProblem": {
+      "en": "Close the full shift through a two-key, clocked one-way skyline.",
+      "cs": "Zakončete směnu přes dva klíče, hodinovou střechu a směrový dok."
+    },
+    "focus": "final",
+    "revisedIn21": false,
+    "optimal": 21,
+    "targets": [
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  }
+]

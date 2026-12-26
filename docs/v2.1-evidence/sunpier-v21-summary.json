@@ -1,0 +1,322 @@
+{
+  "allCampaign": {
+    "levels": 108,
+    "par": 12.472222222222221,
+    "states": 28803,
+    "dead": 0,
+    "distinctGeometry": 108,
+    "meaningfulForward": 8.925925925925926,
+    "bots": {
+      "A_uniform": {
+        "win40": 0.12590740740740733,
+        "win2x4": 0.050777777777777734,
+        "threeStar": 0.01749074074074073,
+        "meanMovesOnWin": 30.64794921196074
+      },
+      "B_nonreturn": {
+        "win40": 0.31559259259259276,
+        "win2x4": 0.17033333333333325,
+        "threeStar": 0.029925925925925898,
+        "meanMovesOnWin": 28.5260360904239
+      },
+      "C_greedy": {
+        "win40": 0.5511759259259256,
+        "win2x4": 0.3950555555555556,
+        "threeStar": 0.059111111111111114,
+        "meanMovesOnWin": 25.375916946584173
+      },
+      "D_fourPly": {
+        "win40": 0.9750092592592592,
+        "win2x4": 0.9554166666666667,
+        "threeStar": 0.22473148148148148,
+        "meanMovesOnWin": 17.747670007616573
+      },
+      "E_optimal": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 1,
+        "meanMovesOnWin": 12.472222222222221
+      }
+    }
+  },
+  "nonTutorialCampaign": {
+    "levels": 105,
+    "par": 12.780952380952382,
+    "states": 28790,
+    "dead": 0,
+    "distinctGeometry": 105,
+    "meaningfulForward": 9.161904761904761,
+    "bots": {
+      "A_uniform": {
+        "win40": 0.10123809523809514,
+        "win2x4": 0.029028571428571407,
+        "threeStar": 0.0021333333333333334,
+        "meanMovesOnWin": 31.432585453244013
+      },
+      "B_nonreturn": {
+        "win40": 0.2960476190476191,
+        "win2x4": 0.14896190476190468,
+        "threeStar": 0.00925714285714286,
+        "meanMovesOnWin": 29.24814420008595
+      },
+      "C_greedy": {
+        "win40": 0.5383523809523806,
+        "win2x4": 0.3777714285714286,
+        "threeStar": 0.037019047619047604,
+        "meanMovesOnWin": 26.043743145058006
+      },
+      "D_fourPly": {
+        "win40": 0.974295238095238,
+        "win2x4": 0.9541428571428572,
+        "threeStar": 0.2025809523809524,
+        "meanMovesOnWin": 18.207127245929428
+      },
+      "E_optimal": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 1,
+        "meanMovesOnWin": 12.780952380952382
+      }
+    }
+  },
+  "sunpierBefore": {
+    "levels": 18,
+    "par": 7.222222222222222,
+    "states": 1661,
+    "dead": 0,
+    "distinctGeometry": 18,
+    "meaningfulForward": 5.611111111111111,
+    "bots": {
+      "A_uniform": {
+        "win40": 0.42166666666666663,
+        "win2x4": 0.21033333333333332,
+        "threeStar": 0.10033333333333332,
+        "meanMovesOnWin": 23.902779986710808
+      },
+      "B_nonreturn": {
+        "win40": 0.6923888888888889,
+        "win2x4": 0.39672222222222225,
+        "threeStar": 0.15977777777777777,
+        "meanMovesOnWin": 20.213119963395197
+      },
+      "C_greedy": {
+        "win40": 0.9228888888888888,
+        "win2x4": 0.7216111111111111,
+        "threeStar": 0.26222222222222213,
+        "meanMovesOnWin": 14.93782847874691
+      },
+      "D_fourPly": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 0.5555555555555556,
+        "meanMovesOnWin": 9.086722222222223
+      },
+      "E_optimal": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 1,
+        "meanMovesOnWin": 7.222222222222222
+      }
+    }
+  },
+  "sunpierAfter": {
+    "levels": 18,
+    "par": 8.38888888888889,
+    "states": 2330,
+    "dead": 0,
+    "distinctGeometry": 18,
+    "meaningfulForward": 6.555555555555555,
+    "bots": {
+      "A_uniform": {
+        "win40": 0.3414444444444444,
+        "win2x4": 0.19238888888888883,
+        "threeStar": 0.09994444444444445,
+        "meanMovesOnWin": 25.16047585020372
+      },
+      "B_nonreturn": {
+        "win40": 0.5731111111111111,
+        "win2x4": 0.3411666666666666,
+        "threeStar": 0.15077777777777776,
+        "meanMovesOnWin": 22.151887383797487
+      },
+      "C_greedy": {
+        "win40": 0.7686666666666664,
+        "win2x4": 0.5216666666666665,
+        "threeStar": 0.21244444444444444,
+        "meanMovesOnWin": 19.78920401803173
+      },
+      "D_fourPly": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 0.3888888888888889,
+        "meanMovesOnWin": 11.536388888888888
+      },
+      "E_optimal": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 1,
+        "meanMovesOnWin": 8.38888888888889
+      }
+    }
+  },
+  "sunpierAfterTutorial": {
+    "levels": 15,
+    "par": 9.733333333333333,
+    "states": 2317,
+    "dead": 0,
+    "distinctGeometry": 15,
+    "meaningfulForward": 7.733333333333333,
+    "bots": {
+      "A_uniform": {
+        "win40": 0.21186666666666662,
+        "win2x4": 0.06846666666666666,
+        "threeStar": 0.008933333333333333,
+        "meanMovesOnWin": 29.136962204817465
+      },
+      "B_nonreturn": {
+        "win40": 0.48779999999999996,
+        "win2x4": 0.22573333333333337,
+        "threeStar": 0.030266666666666667,
+        "meanMovesOnWin": 25.931814410106533
+      },
+      "C_greedy": {
+        "win40": 0.7223999999999999,
+        "win2x4": 0.426,
+        "threeStar": 0.08846666666666668,
+        "meanMovesOnWin": 23.346644821638073
+      },
+      "D_fourPly": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 0.26666666666666666,
+        "meanMovesOnWin": 13.510333333333334
+      },
+      "E_optimal": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 1,
+        "meanMovesOnWin": 9.733333333333333
+      }
+    }
+  },
+  "sunpierAfterInflection": {
+    "levels": 12,
+    "par": 10.916666666666666,
+    "states": 2234,
+    "dead": 0,
+    "distinctGeometry": 12,
+    "meaningfulForward": 8.666666666666666,
+    "bots": {
+      "A_uniform": {
+        "win40": 0.11141666666666665,
+        "win2x4": 0.023000000000000003,
+        "threeStar": 0.0003333333333333333,
+        "meanMovesOnWin": 31.33890660746101
+      },
+      "B_nonreturn": {
+        "win40": 0.39183333333333326,
+        "win2x4": 0.15183333333333332,
+        "threeStar": 0.00125,
+        "meanMovesOnWin": 28.689119191625498
+      },
+      "C_greedy": {
+        "win40": 0.6640833333333332,
+        "win2x4": 0.32750000000000007,
+        "threeStar": 0.009166666666666667,
+        "meanMovesOnWin": 26.78659845157658
+      },
+      "D_fourPly": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 0.16666666666666666,
+        "meanMovesOnWin": 15.471249999999998
+      },
+      "E_optimal": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 1,
+        "meanMovesOnWin": 10.916666666666666
+      }
+    }
+  },
+  "sunpierBeforeInflection": {
+    "levels": 12,
+    "par": 9.166666666666666,
+    "states": 1565,
+    "dead": 0,
+    "distinctGeometry": 12,
+    "meaningfulForward": 7.25,
+    "bots": {
+      "A_uniform": {
+        "win40": 0.23174999999999998,
+        "win2x4": 0.049916666666666665,
+        "threeStar": 0.0009166666666666666,
+        "meanMovesOnWin": 29.452362812221647
+      },
+      "B_nonreturn": {
+        "win40": 0.57075,
+        "win2x4": 0.2351666666666666,
+        "threeStar": 0.01475,
+        "meanMovesOnWin": 25.780968061022065
+      },
+      "C_greedy": {
+        "win40": 0.8954166666666666,
+        "win2x4": 0.6274166666666667,
+        "threeStar": 0.08383333333333333,
+        "meanMovesOnWin": 19.509535142649348
+      },
+      "D_fourPly": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 0.4166666666666667,
+        "meanMovesOnWin": 11.796750000000001
+      },
+      "E_optimal": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 1,
+        "meanMovesOnWin": 9.166666666666666
+      }
+    }
+  },
+  "sunpierAfterRest": {
+    "levels": 8,
+    "par": 12.375,
+    "states": 1905,
+    "dead": 0,
+    "distinctGeometry": 8,
+    "meaningfulForward": 9.875,
+    "bots": {
+      "A_uniform": {
+        "win40": 0.04350000000000001,
+        "win2x4": 0.011500000000000002,
+        "threeStar": 0,
+        "meanMovesOnWin": 32.79361446587701
+      },
+      "B_nonreturn": {
+        "win40": 0.30475,
+        "win2x4": 0.126625,
+        "threeStar": 0.000625,
+        "meanMovesOnWin": 30.538361872359868
+      },
+      "C_greedy": {
+        "win40": 0.5906250000000001,
+        "win2x4": 0.321125,
+        "threeStar": 0.008,
+        "meanMovesOnWin": 28.451637322944293
+      },
+      "D_fourPly": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 0.125,
+        "meanMovesOnWin": 16.891125
+      },
+      "E_optimal": {
+        "win40": 1,
+        "win2x4": 1,
+        "threeStar": 1,
+        "meanMovesOnWin": 12.375
+      }
+    }
+  }
+}

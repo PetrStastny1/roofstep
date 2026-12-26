@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "states": 848,
+    "targetChecks": 2496,
+    "badgeChecks": 3870,
+    "levels": 108,
+    "geometryChecks": 3535,
+    "overlaps": 0,
+    "clipped": 0,
+    "wrong": 0,
+    "ownFades": 367,
+    "wrongFade": 0,
+    "min320Badge": 24,
+    "min320Height": 20.672,
+    "minTinyBadge": 17.784924242424243,
+    "minTinyHeight": 13.98121212121212
+  },
+  "errors": [],
+  "confettiBeforeResize": 28,
+  "confettiAfterResize": 28,
+  "physicalDevice": false
+}

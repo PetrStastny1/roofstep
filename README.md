@@ -1,4 +1,4 @@
-# Roofstep 2.0 — The Walking Bridge
+# Roofstep 2.1 — The Walking Bridge
 
 An original bilingual, single-player HTML5 rooftop courier puzzle. Swing a mechanical walking bridge around either pinned end, pick up two couriers automatically, and plan deliveries to their matching destinations. No accounts, backend, multiplayer, purchase or third-party tracking required in the portable game.
 
@@ -16,7 +16,7 @@ An original bilingual, single-player HTML5 rooftop courier puzzle. Swing a mecha
 - `npm run build` makes physically separate `build/standalone`, `web`, `poki`, `crazygames-basic`, `crazygames-full`, `itch` and `gamedistribution-test-only`. `build/manifest.json` contains exact file SHA-256 and sizes. `npm run build:gd-production` requires the assigned GameDistribution `GD_GAME_ID` (configuration example in `config/`); do not use a fictitious production ID.
 - `npm run package:games` writes standalone and clean ZIPs in `delivery/` and verifies by extraction. `npm run package:all` also bundles source, marketing and QA. `npm run qa:portal`, `npm run qa:performance` and capture tools use optional Playwright browsers (see QA report for executable/environment). `node tools/difficulty-report.mjs` or the explicit commands in `docs/GAME-DESIGN-V2.md` run difficulty evidence. The test/CI workflow has no deploy step.
 - Existing `roofstep.dispatch.v2` is read-only during migration; v3 is written separately. Rewritten legacy journals cannot safely be replayed and restart with an explanation, while progress, awards and valid records are preserved. Completed-level replay has a separate save slot. Invalid storage fails closed to a playable session.
-- The 2026-12-26 baseline was verified against public `main`, commit `379f288439c1f09fd77dea02adb8e56910fcd927`. Baseline HTML is included for local comparison. **No modification to the remote repository, GitHub Pages or original game has been made during this revision.**
+- The 2026-12-26 baseline was verified against public `main`, commit `379f288439c1f09fd77dea02adb8e56910fcd927`. Baseline HTML is included for local comparison. The owner explicitly authorized publishing 2.0 and subsequent 2.1 feedback changes via GitHub Pages; no game portal submission was authorized. See [the 2.1 patch notes](docs/RELEASE-2.1.md).
 
 ## Commercial readiness
 

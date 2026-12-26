@@ -1,3 +1,15 @@
+# Roofstep 2.1 — Player-feedback patch
+
+- Correct daylight sun-glow transparency; larger and clearer rooftop rule markers.
+- Rebalance Sunpier around earlier route decisions.
+- Keep the completed bridge and celebration visible before the full receipt.
+- Replace administrative phrases with plain player-facing English and Czech.
+- Preserve progress while isolating previous-route records for changed layouts.
+
+See [2.1 patch notes and test evidence](docs/RELEASE-2.1.md).
+
+---
+
 # Roofstep 2.0 — Changes from v1
 
 Baseline: `379f288439c1f09fd77dea02adb8e56910fcd927`, 60 campaign routes. The repository and original public site were not edited.

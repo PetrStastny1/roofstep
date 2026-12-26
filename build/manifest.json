@@ -8,9 +8,9 @@
     "files": [
       {
         "name": "Roofstep.html",
-        "bytes": 220592,
-        "gzipBytes": 80900,
-        "sha256": "73ad3d2beb3a2d25a90f6ff44e24dd10ea2b12b77df9512360c24386cf395000"
+        "bytes": 235979,
+        "gzipBytes": 85539,
+        "sha256": "4aea8e67895ca0b7c49f614921745a92f4d9cb447e4a518143b9be53cf4e9941"
       }
     ]
   },
@@ -23,9 +23,9 @@
     "files": [
       {
         "name": "game.js",
-        "bytes": 189122,
-        "gzipBytes": 71657,
-        "sha256": "cf4bd1047aaa3e3d2297b86c9f3fb41de58206f67628287818f41313bc1e7823"
+        "bytes": 198995,
+        "gzipBytes": 75103,
+        "sha256": "7f86a1c1866fc2782d0ec2cfe80e4a7b4b4231420297e192d66e774afc16b0ac"
       },
       {
         "name": "index.html",
@@ -35,9 +35,9 @@
       },
       {
         "name": "style.css",
-        "bytes": 30679,
-        "gzipBytes": 8772,
-        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+        "bytes": 36193,
+        "gzipBytes": 9870,
+        "sha256": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
       }
     ]
   },
@@ -50,9 +50,9 @@
     "files": [
       {
         "name": "game.js",
-        "bytes": 189122,
-        "gzipBytes": 71657,
-        "sha256": "cf4bd1047aaa3e3d2297b86c9f3fb41de58206f67628287818f41313bc1e7823"
+        "bytes": 198995,
+        "gzipBytes": 75103,
+        "sha256": "7f86a1c1866fc2782d0ec2cfe80e4a7b4b4231420297e192d66e774afc16b0ac"
       },
       {
         "name": "index.html",
@@ -62,9 +62,9 @@
       },
       {
         "name": "style.css",
-        "bytes": 30679,
-        "gzipBytes": 8772,
-        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+        "bytes": 36193,
+        "gzipBytes": 9870,
+        "sha256": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
       }
     ]
   },
@@ -77,9 +77,9 @@
     "files": [
       {
         "name": "game.js",
-        "bytes": 189739,
-        "gzipBytes": 71859,
-        "sha256": "7f6892de168eab1b1a61606bf6106d7c46c59510a10d50d5a9140c9c1f32b26b"
+        "bytes": 199612,
+        "gzipBytes": 75306,
+        "sha256": "ce11e1758f2cb82500d3286d9d72374975927ff68da75fc94e02fa966b391dd9"
       },
       {
         "name": "index.html",
@@ -95,9 +95,9 @@
       },
       {
         "name": "style.css",
-        "bytes": 30679,
-        "gzipBytes": 8772,
-        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+        "bytes": 36193,
+        "gzipBytes": 9870,
+        "sha256": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
       }
     ]
   },
@@ -110,9 +110,9 @@
     "files": [
       {
         "name": "game.js",
-        "bytes": 189930,
-        "gzipBytes": 71953,
-        "sha256": "f2a244cf769b346216229f2fbdb3e9b20a72c80bc72255dafc30f5914fae7df7"
+        "bytes": 199803,
+        "gzipBytes": 75400,
+        "sha256": "5422024c3ca2a3999ffa4820025de34431163ab917e4f459f7e63fb93539eef7"
       },
       {
         "name": "index.html",
@@ -128,9 +128,9 @@
       },
       {
         "name": "style.css",
-        "bytes": 30679,
-        "gzipBytes": 8772,
-        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+        "bytes": 36193,
+        "gzipBytes": 9870,
+        "sha256": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
       }
     ]
   },
@@ -143,9 +143,9 @@
     "files": [
       {
         "name": "game.js",
-        "bytes": 190367,
-        "gzipBytes": 72109,
-        "sha256": "e99a07ef6535105f7d5d5e143592855b2e3965e3cfdec4f642c4ab04adeaa1a2"
+        "bytes": 200240,
+        "gzipBytes": 75560,
+        "sha256": "474361e74f4cd5bfaeb90d37aecd9f4c3aaf65413ef3b8c905da4f522744054f"
       },
       {
         "name": "index.html",
@@ -161,9 +161,9 @@
       },
       {
         "name": "style.css",
-        "bytes": 30679,
-        "gzipBytes": 8772,
-        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+        "bytes": 36193,
+        "gzipBytes": 9870,
+        "sha256": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
       }
     ]
   },
@@ -176,9 +176,9 @@
     "files": [
       {
         "name": "game.js",
-        "bytes": 191112,
-        "gzipBytes": 72250,
-        "sha256": "23ca3a41a81bce72edd7cf0aa630758323a7fa60956c0303d56673e1d4a2116a"
+        "bytes": 200985,
+        "gzipBytes": 75691,
+        "sha256": "f21cf32911febaa3b37ad29c3a15491bb11cc5e71fcb11f129b6813c31f18dc4"
       },
       {
         "name": "index.html",
@@ -194,9 +194,9 @@
       },
       {
         "name": "style.css",
-        "bytes": 30679,
-        "gzipBytes": 8772,
-        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+        "bytes": 36193,
+        "gzipBytes": 9870,
+        "sha256": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
       }
     ]
   }
