@@ -1,0 +1,65 @@
+{
+  "chromium": "158.0.8127.0",
+  "results": [
+    {
+      "target": "standalone",
+      "failedSDK": false,
+      "render": "real browser, offline file",
+      "interceptions": 0,
+      "observed": []
+    },
+    {
+      "target": "poki",
+      "failedSDK": false,
+      "render": "real browser, local iframe",
+      "interceptions": 1,
+      "observed": [
+        "init",
+        "loaded",
+        "play",
+        "stop",
+        "play",
+        "stop",
+        "reward",
+        "play"
+      ]
+    },
+    {
+      "target": "crazygames",
+      "failedSDK": false,
+      "render": "real browser, local iframe",
+      "interceptions": 1,
+      "observed": [
+        "init",
+        "loading",
+        "read",
+        "loaded",
+        "play",
+        "write",
+        "stop",
+        "play",
+        "percent:1",
+        "stop",
+        "write",
+        "play",
+        "write"
+      ]
+    },
+    {
+      "target": "poki",
+      "failedSDK": true,
+      "render": "real browser, local iframe",
+      "interceptions": 1,
+      "observed": []
+    },
+    {
+      "target": "crazygames",
+      "failedSDK": true,
+      "render": "real browser, local iframe",
+      "interceptions": 1,
+      "observed": []
+    }
+  ],
+  "jsErrors": [],
+  "unapprovedRemoteRequests": []
+}

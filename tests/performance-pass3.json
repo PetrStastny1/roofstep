@@ -1,0 +1,115 @@
+{
+  "browser": "Chromium 158.0.8127.0",
+  "fixture": "file:// bundled standalone; independent fresh contexts; no throttling; 15 warmup callbacks before 134 callback-to-callback intervals; samples drawn during actual game idle animation; shared Linux environment; no physical devices, not GPU/compositor/thermal profiling",
+  "results": [
+    {
+      "w": 907,
+      "h": 510,
+      "dpr": 1,
+      "touch": false,
+      "index": 0,
+      "route": "First Light",
+      "backingPixels": [
+        907,
+        385
+      ],
+      "domContentLoadedMs": 115.6,
+      "firstVisibleMenuMs": 127.9,
+      "fromDOMClickToFirstFrameMs": 65.43,
+      "sampleIntervals": 134,
+      "meanFps": 60,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.7,
+      "longestIntervalMs": 16.8,
+      "intervalsAbove25ms": 0,
+      "drawCallbackMedianMs": 0.6,
+      "drawCallbackP95Ms": 1.4,
+      "drawCallbackMaxMs": 3.1,
+      "longGaps": [],
+      "longTasks": [
+        [
+          23.5,
+          91
+        ],
+        [
+          2680.8000000000466,
+          71
+        ]
+      ],
+      "cdpRuntimeUsedHeapSnapshotBytes": 5371536
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "dpr": 2,
+      "touch": true,
+      "index": 59,
+      "route": "Dawn Dispatch",
+      "backingPixels": [
+        720,
+        1030
+      ],
+      "domContentLoadedMs": 130.8,
+      "firstVisibleMenuMs": 142.2,
+      "fromDOMClickToFirstFrameMs": 57.93,
+      "sampleIntervals": 134,
+      "meanFps": 58.27,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.8,
+      "longestIntervalMs": 33.4,
+      "intervalsAbove25ms": 4,
+      "drawCallbackMedianMs": 1.2,
+      "drawCallbackP95Ms": 1.8,
+      "drawCallbackMaxMs": 16.6,
+      "longGaps": [],
+      "longTasks": [
+        [
+          29.199999999953434,
+          101
+        ],
+        [
+          613.1999999999534,
+          71
+        ]
+      ],
+      "cdpRuntimeUsedHeapSnapshotBytes": 5193316
+    },
+    {
+      "w": 800,
+      "h": 360,
+      "dpr": 2,
+      "touch": true,
+      "index": 59,
+      "route": "Dawn Dispatch",
+      "backingPixels": [
+        1600,
+        544
+      ],
+      "domContentLoadedMs": 65.4,
+      "firstVisibleMenuMs": 70.4,
+      "fromDOMClickToFirstFrameMs": 37.46,
+      "sampleIntervals": 134,
+      "meanFps": 19.76,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.8,
+      "longestIntervalMs": 4483.1,
+      "intervalsAbove25ms": 3,
+      "drawCallbackMedianMs": 1.2,
+      "drawCallbackP95Ms": 1.8,
+      "drawCallbackMaxMs": 2.6,
+      "longGaps": [
+        {
+          "interval": 28,
+          "ms": 4483.1,
+          "precedingDrawMs": 1.5,
+          "followingDrawMs": 1.2,
+          "priorTick": 1059.8,
+          "nextTick": 5542.9
+        }
+      ],
+      "longTasks": [],
+      "cdpRuntimeUsedHeapSnapshotBytes": 5599580
+    }
+  ],
+  "jsErrors": []
+}

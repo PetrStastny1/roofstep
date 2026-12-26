@@ -1,0 +1,31 @@
+{
+  "chromium": "158.0.8127.0",
+  "results": [
+    {
+      "target": "crazygames",
+      "stage": "full",
+      "failedSDK": false,
+      "render": "real browser, local iframe",
+      "interceptions": 1,
+      "observed": [
+        "init",
+        "loading",
+        "read",
+        "loaded",
+        "play",
+        "write",
+        "stop",
+        "play",
+        "percent:1",
+        "stop",
+        "write",
+        "rewarded",
+        "write",
+        "play",
+        "write"
+      ]
+    }
+  ],
+  "jsErrors": [],
+  "unapprovedRemoteRequests": []
+}

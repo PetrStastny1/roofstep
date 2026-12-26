@@ -1,0 +1,79 @@
+{
+  "browser": "Chromium 158.0.8127.0",
+  "fixture": "file:// bundled standalone; independent fresh contexts; no throttling; 15 warmup callbacks before 134 callback-to-callback intervals; samples drawn during actual game idle animation; shared Linux environment; no physical devices, not GPU/compositor/thermal profiling",
+  "results": [
+    {
+      "w": 907,
+      "h": 510,
+      "dpr": 1,
+      "touch": false,
+      "index": 0,
+      "route": "First Light",
+      "backingPixels": [
+        907,
+        385
+      ],
+      "domContentLoadedMs": 148.5,
+      "firstVisibleMenuMs": 157.2,
+      "fromDOMClickToFirstFrameMs": 73,
+      "sampleIntervals": 134,
+      "meanFps": 60,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.7,
+      "longestIntervalMs": 16.8,
+      "intervalsAbove25ms": 0,
+      "drawCallbackMedianMs": 0.7,
+      "drawCallbackP95Ms": 1.6,
+      "cdpRuntimeUsedHeapSnapshotBytes": 5209252
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "dpr": 2,
+      "touch": true,
+      "index": 59,
+      "route": "Dawn Dispatch",
+      "backingPixels": [
+        720,
+        1030
+      ],
+      "domContentLoadedMs": 125.6,
+      "firstVisibleMenuMs": 135.7,
+      "fromDOMClickToFirstFrameMs": 40.9,
+      "sampleIntervals": 134,
+      "meanFps": 16.02,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.8,
+      "longestIntervalMs": 6116.5,
+      "intervalsAbove25ms": 3,
+      "drawCallbackMedianMs": 1.1,
+      "drawCallbackP95Ms": 3.1,
+      "cdpRuntimeUsedHeapSnapshotBytes": 5221792
+    },
+    {
+      "w": 800,
+      "h": 360,
+      "dpr": 2,
+      "touch": true,
+      "index": 59,
+      "route": "Dawn Dispatch",
+      "backingPixels": [
+        1600,
+        544
+      ],
+      "domContentLoadedMs": 177.5,
+      "firstVisibleMenuMs": 188,
+      "fromDOMClickToFirstFrameMs": 70.83,
+      "sampleIntervals": 134,
+      "meanFps": 16.11,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.8,
+      "longestIntervalMs": 6016.4,
+      "intervalsAbove25ms": 4,
+      "drawCallbackMedianMs": 1.3,
+      "drawCallbackP95Ms": 4.1,
+      "cdpRuntimeUsedHeapSnapshotBytes": 5384312
+    }
+  ],
+  "jsErrors": []
+}

@@ -1,0 +1,76 @@
+{
+  "browser": "Chromium 158.0.8127.0",
+  "fixture": "file:// bundled standalone; independent fresh contexts; no throttling; 15 warmup callbacks before 134 callback-to-callback intervals; samples drawn during actual game idle animation; shared Linux environment; no physical devices, not GPU/compositor/thermal profiling",
+  "results": [
+    {
+      "w": 907,
+      "h": 510,
+      "dpr": 1,
+      "touch": false,
+      "index": 0,
+      "route": "First Light",
+      "backingPixels": [
+        907,
+        385
+      ],
+      "domContentLoadedMs": 120.8,
+      "firstVisibleMenuMs": 128.1,
+      "fromAutomationClickAttemptToFirstFrameMs": 2319.5,
+      "sampleIntervals": 134,
+      "meanFps": 60,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.8,
+      "intervalsAbove25ms": 0,
+      "drawCallbackMedianMs": 0.7,
+      "drawCallbackP95Ms": 1.2,
+      "jsHeapSnapshotBytes": 10000000
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "dpr": 2,
+      "touch": true,
+      "index": 59,
+      "route": "Dawn Dispatch",
+      "backingPixels": [
+        720,
+        1030
+      ],
+      "domContentLoadedMs": 122.4,
+      "firstVisibleMenuMs": 146.3,
+      "fromAutomationClickAttemptToFirstFrameMs": 210.16,
+      "sampleIntervals": 134,
+      "meanFps": 22.09,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.7,
+      "intervalsAbove25ms": 1,
+      "drawCallbackMedianMs": 1.1,
+      "drawCallbackP95Ms": 3.1,
+      "jsHeapSnapshotBytes": 10000000
+    },
+    {
+      "w": 800,
+      "h": 360,
+      "dpr": 2,
+      "touch": true,
+      "index": 59,
+      "route": "Dawn Dispatch",
+      "backingPixels": [
+        1600,
+        544
+      ],
+      "domContentLoadedMs": 176.9,
+      "firstVisibleMenuMs": 192,
+      "fromAutomationClickAttemptToFirstFrameMs": 147.2,
+      "sampleIntervals": 134,
+      "meanFps": 19.61,
+      "intervalMedianMs": 16.7,
+      "intervalP95Ms": 16.7,
+      "intervalsAbove25ms": 1,
+      "drawCallbackMedianMs": 1.2,
+      "drawCallbackP95Ms": 2.9,
+      "jsHeapSnapshotBytes": 10000000
+    }
+  ],
+  "jsErrors": []
+}
