@@ -1,56 +1,25 @@
-# ROOFSTEP · THE WALKING BRIDGE
+# Roofstep 2.0 — The Walking Bridge
 
-A one-finger transport puzzle set above a miniature mechanical city. Swing the saffron bridge through a quarter turn, take couriers aboard and deliver them to their matching destinations. The two bridge ends can carry at most two passengers in total.
+An original bilingual, single-player HTML5 rooftop courier puzzle. Swing a mechanical walking bridge around either pinned end, pick up two couriers automatically, and plan deliveries to their matching destinations. No accounts, backend, multiplayer, purchase or third-party tracking required in the portable game.
 
-## Play now
+## Run locally
 
-Open **Roofstep.html** directly in a modern desktop browser, disconnected if you like. No installation, accounts, remote assets, downloads or server are required by the standalone. On iOS, the Files/Quick Look preview is not a full JavaScript browser; serve the local source/build from a computer on a trusted network if your file viewer won't run HTML. A localhost browser origin also provides more predictable save persistence than file URLs. The default local server below binds to loopback only.
+- Double-click the delivered `Roofstep.html` on a desktop browser for completely offline play. For mobile Safari, use a private HTTPS preview or serve the `Roofstep-Web.zip` extracted folder on a trusted local network, then open its `index.html` URL. iOS file previews are not guaranteed to execute scripts. Do not upload to a public hosting service without authorization.
+- From the complete source: Node.js ≥20 and Python 3; `npm ci --ignore-scripts --no-audit --no-fund`, `npm test`, `npm run build`, `npm run verify:build`, `npm run package:games`. No mandatory runtime dependencies. `npm run serve` runs a local server for source development; see its console URL. No automatic deployment or GitHub push occurs.
+- Use mouse/touch on highlighted rooftops; keyboard arrows select a legal socket, Enter/Space swings, Z undo, R restart, H hint (confirmation), P/Escape pause. Let the moving bridge finish seating before the next swing. New players start on the board; pause opens the depot, map, modes, settings and the route guide.
+- Four modes: Classic, Challenge (measured movement budget), Daily (UTC), Endless (energy/score). Each has its own progress/records. Concrete hints cap the current attempt at two stars; free rule guide does not. Restart clears hint usage for that attempt. If a losing state is **proven**, recover to the latest known solvable position; a solver cutoff is never classified as dead.
 
-- Tap or click a highlighted socket. The opposite bridge end stays on its pin. Signs match each passenger's ticket; boarding and delivery happen automatically at the bridge ends. The player may pivot around either endpoint on each legal quarter-turn; forced A/B alternation is not used.
-- Keyboard: arrow keys cycle legal destinations, Enter/Space commits, H gives a route hint, Z/Backspace undoes, R restarts, P/Escape pauses. Most menus also support ordinary Tab/Enter.
-- Campaign: 6 districts × 10 routes. Better routes earn more stars; replay for a lower move record. Endless progresses through seeded jobs. Daily uses the UTC date, so every player gets the same daily job.
-- Music, effects, motion and English/Czech are configurable. Progress is stored locally in standalone, unless storage is disallowed. Clearing browser data also clears progress.
+## Development and distribution
 
-## Source and build
+`src/engine.mjs` (immutable rulebook and search), `src/levels.mjs` (campaign, deterministic challenges), `src/progress.mjs` (pure versioned save rules), `src/app.mjs` (lifecycle/controller), `src/render.mjs` (square-grid 2.5D projection), `src/ui.mjs` and CSS (persistent canvas/UI), `src/audio.mjs` (original WebAudio), `src/platform.mjs` (isolated SDK adapters). The dependency-free build packs the local module graph; each portal's own SDK is loaded only in that portal's version.
 
-**Node.js 20+; no npm install is needed** for the game, bundling or core platform tests. From the extracted source directory:
+- `npm run build` makes physically separate `build/standalone`, `web`, `poki`, `crazygames-basic`, `crazygames-full`, `itch` and `gamedistribution-test-only`. `build/manifest.json` contains exact file SHA-256 and sizes. `npm run build:gd-production` requires the assigned GameDistribution `GD_GAME_ID` (configuration example in `config/`); do not use a fictitious production ID.
+- `npm run package:games` writes standalone and clean ZIPs in `delivery/` and verifies by extraction. `npm run package:all` also bundles source, marketing and QA. `npm run qa:portal`, `npm run qa:performance` and capture tools use optional Playwright browsers (see QA report for executable/environment). `node tools/difficulty-report.mjs` or the explicit commands in `docs/GAME-DESIGN-V2.md` run difficulty evidence. The test/CI workflow has no deploy step.
+- Existing `roofstep.dispatch.v2` is read-only during migration; v3 is written separately. Rewritten legacy journals cannot safely be replayed and restart with an explanation, while progress, awards and valid records are preserved. Completed-level replay has a separate save slot. Invalid storage fails closed to a playable session.
+- The 2026-12-26 baseline was verified against public `main`, commit `379f288439c1f09fd77dea02adb8e56910fcd927`. Baseline HTML is included for local comparison. **No modification to the remote repository, GitHub Pages or original game has been made during this revision.**
 
-```sh
-node tools/serve.mjs          # http://127.0.0.1:4173/ ; Ctrl+C to stop
-node tools/build.mjs         # writes all three builds and build/manifest.json
-node tools/verify-build.mjs  # validate all build files and recorded digests
-node --test tests/engine.test.mjs tests/levels.test.mjs tests/platform.test.mjs
-```
+## Commercial readiness
 
-The runtime uses modular JavaScript/ESM, Canvas 2D, SVG/CSS and a local Web Audio score. No 3D engine, external fonts or runtime framework. Native modules keep the source editable without registry access. A small project-specific build step links their named imports/exports into lexical factories and checks the resulting JavaScript syntax; this avoids a Vite/TypeScript install or a module fetch when opening a single offline file. No eval or service worker is required.
+Consult `PORTAL-CHECKLIST.md` and `.csv`, `QA-Report.md` and `TODO.md`; these distinguish local tests, SDK doubles, real devices, final account/portal verification and contract decisions. A locally runnable bundle is not portal approval. No portal upload, contract acceptance, external contact or payment was made. Poki exclusivity versus non-exclusive multi-portal distribution must be decided by the owner after seeing applicable terms. Human playtest protocol and anonymous observation form are in the QA package; fun and retention cannot be proven by automation.
 
-| Output | Purpose |
-| --- | --- |
-| `build/standalone/Roofstep.html` | Self-contained offline play, inlined code/style |
-| `build/poki/` | Official Poki SDK adapter and packaged assets |
-| `build/crazygames/` | Official CrazyGames SDK v3; Basic Launch, ads off |
-| `build/manifest.json` | Raw/gzip sizes and SHA-256 per distribution file |
-
-`node tools/build.mjs --crazygames-full` prepares an alternative ad-capable CrazyGames build **only after Full Launch eligibility**. No build command publishes or sends anything. Source directory or portal builds need an HTTP server rather than a file preview. The portal ZIPs must have index.html at the ZIP root.
-
-## Source map
-
-- `src/engine.mjs`: immutable rules and shortest-path search.
-- `src/levels.mjs`: bilingual campaign atlas, district definitions and seeded routes.
-- `src/app.mjs`: input, dispatch, transitions, scores and persistence.
-- `src/render.mjs`: canvas world, hit testing, animation and high-DPI layout.
-- `src/ui.mjs`, `src/style.css`: illustrated city map, controls, menus, HUD and localization.
-- `src/audio.mjs`: original procedural score and synthesized effects; no samples or recordings.
-- `src/platform.mjs`: guarded platform, SDK lifecycle, ad and storage adapters.
-- `tests/`: rules, platform and browser regression coverage. Browser automation needs Playwright and its Chromium (or set `ROOFSTEP_CHROMIUM` to an installed executable); neither is shipped to players. `node tests/browser-platform.cjs` uses loopback-only SDK doubles. `node tests/performance.cjs` samples the bundled game in real headless Chromium at three viewport/DPR settings.
-- `docs/PLATFORM.md`: exact integration behavior, official documentation links and release caveats. See `docs/PERFORMANCE.md` for measured size/load/frame evidence (including adverse runs), **QA-Report.md** for what was actually tested; **TODO.md** covers remaining checks.
-
-All visual assets and audio in the game are generated by its original project code. No external audio, images or fonts are fetched by the standalone. Platform SDKs are not copied into the game or redistributed; each portal build references only its own official script.
-
-## Release archives
-
-The producer packaging script `python tools/package-release.py` checks the local archives. Build, QA and marketing outputs must already exist. Marketing capture/preview scripts are optional test-only tools (Playwright, Chromium, Pillow/FFmpeg); use `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if necessary. No capture or build script publishes any file.
-
-### Optional private iPhone play on the same home Wi-Fi
-
-If iOS opens the HTML only in a document preview, on a Mac put just `Roofstep.html` in a dedicated folder. In Terminal change into that folder, run `ipconfig getifaddr en0` to find the Wi-Fi address (interface names can differ), then `python3 -m http.server 8080 --bind <Mac-Wi-Fi-IP>` using that address. Open `http://<Mac-Wi-Fi-IP>:8080/Roofstep.html` in Safari on the iPhone. Use a trusted private network, do not port-forward or expose it to the internet, and stop the server with Ctrl+C. This is an optional local user workflow, not a published deployment. The iPhone Safari run itself is not part of our verified test results.
+See `CHANGELOG.md` for concrete changes, `docs/` for implementation evidence, and `marketing/` for original artwork and actual browser captures. Historical v1 reports are labelled as baseline rather than evidence of new behavior.

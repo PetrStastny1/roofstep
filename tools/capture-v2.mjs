@@ -1,0 +1,41 @@
+// Actual Chromium pointer inputs and CDP wall-clock screencast frames, no portal network.
+import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import {createRequire} from 'node:module';import {spawnSync} from 'node:child_process';
+import {campaign} from '../src/levels.mjs';import {solve} from '../src/engine.mjs';import {boardGeometry} from '../src/render.mjs';
+const require=createRequire(import.meta.url),{chromium}=require('playwright');
+const base='https://roofstep.test/';const output='marketing';const build=await fs.readFile('build/standalone/Roofstep.html');
+const browser=await chromium.launch({executablePath:process.env.ROOFSTEP_CHROMIUM||process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined,headless:true,args:['--disable-dev-shm-usage','--no-sandbox']});
+const report={browser:browser.version(),screenshots:[],videos:[],externalRequests:[],errors:[]};
+const select=(p,a)=>p.locator(`[data-action="${a}"]:visible`).first();
+const screen=(p,s)=>p.waitForFunction(s=>document.querySelector('#app')?.dataset.screen===s,s,{timeout:15000});
+async function context(viewport,index=0,mobile=false,lang='en'){
+ const c=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:mobile,isMobile:mobile,locale:lang==='cs'?'cs-CZ':'en-US'});
+ await c.route('**/*',r=>{if(r.request().url()===base)return r.fulfill({contentType:'text/html; charset=utf-8',body:build});report.externalRequests.push(r.request().url());return r.abort()});
+ if(index>0||lang==='cs')await c.addInitScript(({entries,index,lang,id})=>{localStorage.setItem('roofstep.dispatch.v3',JSON.stringify({v:3,lang,s:{music:false,sfx:false,reducedMotion:false,tutorialSkipped:true},p:{stars:Object.fromEntries(entries.map(([id,n])=>[id,3])),best:Object.fromEntries(entries),unlocked:index,legacyFloor:index},slots:{campaign:{levelId:id,index,seed:'',path:[],done:false}}}));},{entries:campaign.slice(0,index).map(l=>[l.id,l.par]),index,lang,id:campaign[index].id});
+ const p=await c.newPage();p.on('pageerror',e=>report.errors.push(String(e)));p.on('console',m=>{if(m.type()==='error') report.errors.push(m.text())});await p.goto(base);await p.waitForFunction(()=>['play','home'].includes(document.querySelector('#app')?.dataset.screen));
+ if(index>0||lang==='cs'){await select(p,'play').click();}await screen(p,'play');await p.locator('#board').waitFor({state:'visible'});await p.waitForTimeout(250);return {p,c};
+}
+async function swing(p,level,m){const r=await p.locator('#board').boundingBox();const {x,y}=boardGeometry(level,r.width,r.height).xy(...m.target);await p.mouse.click(r.x+x,r.y+y);await p.waitForTimeout(360);}
+async function captureScreens(){const dir=path.join(output,'screenshots');await fs.mkdir(dir,{recursive:true});for(let d=0;d<6;d++){
+ const pool=campaign.map((l,i)=>({l,i})).filter(x=>x.l.district===d);const i=pool[Math.min(4,pool.length-1)].i;const name=String(d+1).padStart(2,'0')+'-world';const {p,c}=await context({width:1280,height:720},i);await p.screenshot({path:path.join(dir,name+'.png')});report.screenshots.push({name:name+'.png',level:campaign[i].id,viewport:'1280x720',stagedSave:true});await c.close();}
+ for(const [w,h,index,lang,name] of [[360,640,0,'en','mobile-first-light'],[430,932,20,'cs','mobile-old-town'],[390,844,82,'en','mobile-alpine'],[800,450,0,'en','small-iframe']]){const {p,c}=await context({width:w,height:h},index,true,lang);await p.screenshot({path:path.join(dir,name+'.png')});report.screenshots.push({name:name+'.png',level:campaign[index].id,viewport:`${w}x${h}`,emulated:true,stagedSave:index>0});await c.close();}
+ const {p,c}=await context({width:1280,height:720});await swing(p,campaign[0],solve(campaign[0]).moves[0]);await screen(p,'result');await p.waitForTimeout(200);await p.screenshot({path:path.join(dir,'delivery-result.png')});report.screenshots.push({name:'delivery-result.png',actualFirstMove:true});await c.close();}
+function run(cmd,args,opts={}){const r=spawnSync(cmd,args,{encoding:'utf8',...opts});if(r.status!==0)throw Error(cmd+': '+r.stderr);return r.stdout;}
+async function captureVideo(name,viewport,outPath,index,duration,coverPath=null){
+ const {p,c}=await context(viewport,index,false);const temp=await fs.mkdtemp(path.join(os.tmpdir(),'roofstep-v2-video-'));const session=await c.newCDPSession(p);let frames=[],actualStart=0,moves=0,wins=0,ended=false;
+ await session.send('Page.enable');session.on('Page.screencastFrame',f=>{void session.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});if(!ended)frames.push({data:f.data,t:performance.now()})});
+ await session.send('Page.startScreencast',{format:'jpeg',quality:90,maxWidth:viewport.width,maxHeight:viewport.height,everyNthFrame:1});actualStart=performance.now();await p.waitForTimeout(450);
+ const cap=duration-(coverPath?0.45:0);for(let i=index;i<campaign.length&&performance.now()-actualStart<(cap-.9)*1000;i++){
+  const l=campaign[i],solution=solve(l).moves;let completed=true;
+  for(const m of solution){if(performance.now()-actualStart>(cap-.7)*1000){completed=false;break;}await swing(p,l,m);moves++;await p.waitForTimeout(120);}
+  if(!completed)break;
+  await screen(p,'result');wins++;await p.waitForTimeout(650);if(performance.now()-actualStart>(cap-1)*1000)break;
+  await select(p,'next').click();await screen(p,'play');await p.waitForTimeout(230);
+ }
+ const left=cap*1000-(performance.now()-actualStart);if(left>0)await p.waitForTimeout(left);const end=performance.now();ended=true;await session.send('Page.stopScreencast');await session.detach();await c.close();if(frames.length<20||moves<1||wins<1)throw Error('Insufficient gameplay capture '+name+': '+frames.length+'/'+moves+'/'+wins);
+ const lines=[];
+ for(let i=0;i<frames.length;i++){const f='f'+String(i).padStart(5,'0')+'.jpg';await fs.writeFile(path.join(temp,f),Buffer.from(frames[i].data,'base64'));lines.push(`file '${f}'`);const dt=i<frames.length-1?(frames[i+1].t-frames[i].t)/1000:(end-frames[i].t)/1000;lines.push('duration '+Math.max(.001,dt).toFixed(6));}lines.push(`file 'f${String(frames.length-1).padStart(5,'0')}.jpg'`);await fs.writeFile(path.join(temp,'frames.txt'),lines.join('\n')+'\n');
+ await fs.mkdir(path.dirname(outPath),{recursive:true});const fps=name==='poki'?60:30;const raw=coverPath?path.join(temp,'raw-gameplay.mp4'):path.resolve(outPath);run('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i','frames.txt','-vf',`fps=${fps},scale=${viewport.width}:${viewport.height},setsar=1`,'-t',String(cap),'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-an','-movflags','+faststart',raw],{cwd:temp});
+ if(coverPath){await fs.access(coverPath);run('ffmpeg',['-hide_banner','-loglevel','error','-y','-loop','1','-framerate',String(fps),'-t','0.4666667','-i',path.resolve(coverPath),'-i',raw,'-filter_complex',`[0:v]scale=${viewport.width}:${viewport.height},setsar=1,format=yuv420p,setpts=PTS-STARTPTS[a];[1:v]setsar=1,format=yuv420p,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]`,'-map','[v]','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-an','-movflags','+faststart',path.resolve(outPath)]);} 
+ const info=JSON.parse(run('ffprobe',['-v','error','-show_entries','stream=codec_type,width,height,r_frame_rate,duration:format=duration,size','-of','json',outPath]));report.videos.push({name,file:outPath,actualFrameCount:frames.length,capturedWallMs:Math.round(end-actualStart),moves,wins,stagedStart:index>0,encoding:info});await fs.rm(temp,{recursive:true,force:true});console.log(JSON.stringify(report.videos.at(-1)));
+}
+try{if(!process.argv.includes('--videos-only'))await captureScreens();if(!process.argv.includes('--screens-only')){await captureVideo('poki',{width:1080,height:1080},'marketing/poki/gameplay-square.mp4',0,5);const pick=process.env.CG_LAND_COVER||'marketing/crazygames/cover-landscape.jpg',portrait=process.env.CG_PORT_COVER||'marketing/crazygames/cover-portrait.jpg';await captureVideo('crazy-landscape',{width:1920,height:1080},'marketing/crazygames/gameplay-16x9.mp4',0,18,pick);await captureVideo('crazy-portrait',{width:1080,height:1620},'marketing/crazygames/gameplay-2x3.mp4',0,18,portrait);}}finally{await browser.close();await fs.mkdir('evidence',{recursive:true});await fs.writeFile('evidence/marketing-capture.json',JSON.stringify(report,null,2));}

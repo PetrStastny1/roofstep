@@ -1,0 +1,92 @@
+[
+  {
+    "file": "poki/thumbnail-A.jpg",
+    "source": "harbor-swing-source.png",
+    "px": [
+      1080,
+      1080
+    ],
+    "bytes": 547969,
+    "sha256": "d66c09893616f93684fc60d8cb48812d1d44a32cde0c171020d3c25b539970de"
+  },
+  {
+    "file": "poki/thumbnail-B.jpg",
+    "source": "alpine-post-source.png",
+    "px": [
+      1080,
+      1080
+    ],
+    "bytes": 606337,
+    "sha256": "a465b133456da4f6194d1b28c6791873d2363e0b61b891b8279169f7dcfa3d8b"
+  },
+  {
+    "file": "crazygames/cover-landscape.jpg",
+    "source": "harbor-swing-source.png",
+    "px": [
+      1920,
+      1080
+    ],
+    "bytes": 784658,
+    "sha256": "4f2f3839395a668d2619c3d41d11b90ed56e356c7f72f632c0f4134b94421548"
+  },
+  {
+    "file": "crazygames/cover-portrait.jpg",
+    "source": "harbor-vertical-source.png",
+    "px": [
+      800,
+      1200
+    ],
+    "bytes": 518557,
+    "sha256": "de0288dde2af5d0c00d8ed02750bd3652ef0a2a46d51f24595c4192ec685936c"
+  },
+  {
+    "file": "crazygames/cover-square.jpg",
+    "source": "harbor-swing-source.png",
+    "px": [
+      800,
+      800
+    ],
+    "bytes": 336437,
+    "sha256": "b978465686e94a9119f86850c561f2d1388039337c12e25972aa212dd4b6b165"
+  },
+  {
+    "file": "itch/cover.jpg",
+    "source": "harbor-swing-source.png",
+    "px": [
+      630,
+      500
+    ],
+    "bytes": 186500,
+    "sha256": "e1d6e623c308d75fca894e663e16820f29acc3edf04cbe5d86e30a08d0ae8a47"
+  },
+  {
+    "file": "gamedistribution/thumbnail-512x512.jpg",
+    "source": "harbor-swing-source.png",
+    "px": [
+      512,
+      512
+    ],
+    "bytes": 154831,
+    "sha256": "19a48c681cecdf4f4b81795902ca7c479427e86532ac4bcca913402304f88299"
+  },
+  {
+    "file": "gamedistribution/thumbnail-512x384.jpg",
+    "source": "harbor-swing-source.png",
+    "px": [
+      512,
+      384
+    ],
+    "bytes": 122533,
+    "sha256": "33e8e642f635149b0258d7918f430f6da6e00903aa75dc82975257e596bb669b"
+  },
+  {
+    "file": "gamedistribution/thumbnail-200x120.jpg",
+    "source": "harbor-swing-source.png",
+    "px": [
+      200,
+      120
+    ],
+    "bytes": 20197,
+    "sha256": "184828f261e561465e9219680070303b608f77ee01878052328f457990a53118"
+  }
+]

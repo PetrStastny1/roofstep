@@ -6,21 +6,29 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../build/',import.meta.url));
+const root=process.env.ROOFSTEP_BUILD_DIR||fileURLToPath(new URL('../build/',import.meta.url));
 const m=JSON.parse(await fs.readFile(path.join(root,'manifest.json'),'utf8'));
 for(const [target,meta] of Object.entries(m)){
  const dir=path.join(root,target),offline=target==='standalone',main=offline?'Roofstep.html':'index.html';
- assert.equal(meta.entry,main);const wanted=offline?[main]:['game.js','index.html','sdk-init.js','style.css'];
+ assert.equal(meta.entry,main);const wanted=offline?[main]:['game.js','index.html',...(meta.hasSDK?['sdk-init.js']:[]),'style.css'];
  assert.deepEqual((await fs.readdir(dir)).sort(),wanted.slice().sort(),target+' files');
  for(const f of meta.files){const buf=await fs.readFile(path.join(dir,f.name));assert.equal(buf.length,f.bytes);assert.equal(createHash('sha256').update(buf).digest('hex'),f.sha256)}
  const html=await fs.readFile(path.join(dir,main),'utf8');const blocks=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
- assert.equal(blocks.length,offline?1:2);
+ assert.equal(blocks.length,meta.hasSDK?2:1);
  if(offline){assert.ok(!/\bsrc\s*=/.test(blocks[0][1]));new vm.Script(blocks[0][2],{filename:main});
    const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
    const links=[...markup.matchAll(/\b(?:src|href)\s*=\s*"([^"]+)"/g)].map(x=>x[1]);assert.ok(links.every(u=>u.startsWith('data:')||u.startsWith('#')),main+' external dependencies');
  }else{
-   const sdk=await fs.readFile(path.join(dir,'sdk-init.js'),'utf8');new vm.Script(sdk);new vm.Script(await fs.readFile(path.join(dir,'game.js'),'utf8'));
-   const ext=sdk.match(/https?:\/\/[^"']+/g)||[];assert.deepEqual(ext,target==='poki'?['https://game-cdn.poki.com/scripts/v2/poki-sdk.js']:['https://sdk.crazygames.com/crazygames-sdk-v3.js']);
+   const game=await fs.readFile(path.join(dir,'game.js'),'utf8');new vm.Script(game);
+   const whitelist=meta.externalSDK?[meta.externalSDK]:[];
+   const sdk=meta.hasSDK?await fs.readFile(path.join(dir,'sdk-init.js'),'utf8'):'';
+   new vm.Script(sdk);assert.deepEqual(sdk.match(/https?:\/\/[^"']+/g)||[],whitelist);
+   for(const [vendor,api] of [['crazygames','globalThis.CrazyGames'],['poki','globalThis.PokiSDK'],['gamedistribution','globalThis.gdsdk']]){
+    if(meta.target!==vendor)assert.ok(!game.includes(api),target+' foreign API: '+api)
+   }
+   if(target==='crazygames-basic')assert.ok(!game.includes('sdk.ad.requestAd('),'Basic must not contain ad requests');
+   assert.ok(!game.includes('sourceMappingURL'));
+   assert.ok(!/<script[^>]+src=["'](?:http|\/)/i.test(html));
  }
  console.log('verified',target,meta.files.length,'file(s)');
 }

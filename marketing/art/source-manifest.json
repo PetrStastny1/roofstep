@@ -1,0 +1,57 @@
+[
+  {
+    "file": "Roofstep-Icon.png",
+    "bytes": 60940,
+    "sha256": "e35951f34b6382836b5fae630de3083f33c44bf561d10d91871d60fa6c3b4b2a",
+    "size": [
+      512,
+      512
+    ]
+  },
+  {
+    "file": "Roofstep-Icon.svg",
+    "bytes": 3806,
+    "sha256": "2697a6689070fa33b3501e63ec10089255606c77c2154f9bf099498168dabc06"
+  },
+  {
+    "file": "Roofstep-Logo.png",
+    "bytes": 68806,
+    "sha256": "8d1cd26b41bedd8244bbf5462b207ab2f6438ddd3c8b90a7d965235298d314ad",
+    "size": [
+      1280,
+      440
+    ]
+  },
+  {
+    "file": "Roofstep-Logo.svg",
+    "bytes": 3365,
+    "sha256": "12dc4cb6052223c92f1ffad73cca6dbf27b534ba26118f528958d2b03249114d"
+  },
+  {
+    "file": "art/alpine-post-source.png",
+    "bytes": 3288926,
+    "sha256": "24032debd31820b554f4ff0141a24605931414e725e5ebce590deafbb8d5d590",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "file": "art/harbor-swing-source.png",
+    "bytes": 2952016,
+    "sha256": "d5904bae0ff262c5438bcfd63512f3823c2d9725875dbd0b09c94debe4d76ba4",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "file": "art/harbor-vertical-source.png",
+    "bytes": 3029541,
+    "sha256": "a1df3928bc1b42b4dbb1446c1ffffee0a19a19c0f63e0143e73cb0cfe7701803",
+    "size": [
+      1024,
+      1536
+    ]
+  }
+]

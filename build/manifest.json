@@ -1,31 +1,91 @@
 {
   "standalone": {
     "entry": "Roofstep.html",
+    "target": "standalone",
     "stage": null,
+    "hasSDK": false,
+    "externalSDK": null,
     "files": [
       {
         "name": "Roofstep.html",
-        "bytes": 152582,
-        "gzipBytes": 57639,
-        "sha256": "766310b9d9298c95375b5813da2a0223eb4e4f16378a7bfdda56f43855cb7f47"
+        "bytes": 220592,
+        "gzipBytes": 80900,
+        "sha256": "73ad3d2beb3a2d25a90f6ff44e24dd10ea2b12b77df9512360c24386cf395000"
+      }
+    ]
+  },
+  "web": {
+    "entry": "index.html",
+    "target": "web",
+    "stage": null,
+    "hasSDK": false,
+    "externalSDK": null,
+    "files": [
+      {
+        "name": "game.js",
+        "bytes": 189122,
+        "gzipBytes": 71657,
+        "sha256": "cf4bd1047aaa3e3d2297b86c9f3fb41de58206f67628287818f41313bc1e7823"
+      },
+      {
+        "name": "index.html",
+        "bytes": 833,
+        "gzipBytes": 521,
+        "sha256": "809253636e00c5dedfae76a15615d9d4cfaa6484cb524a85bcd502578fec1d2d"
+      },
+      {
+        "name": "style.css",
+        "bytes": 30679,
+        "gzipBytes": 8772,
+        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+      }
+    ]
+  },
+  "itch": {
+    "entry": "index.html",
+    "target": "itch",
+    "stage": null,
+    "hasSDK": false,
+    "externalSDK": null,
+    "files": [
+      {
+        "name": "game.js",
+        "bytes": 189122,
+        "gzipBytes": 71657,
+        "sha256": "cf4bd1047aaa3e3d2297b86c9f3fb41de58206f67628287818f41313bc1e7823"
+      },
+      {
+        "name": "index.html",
+        "bytes": 834,
+        "gzipBytes": 520,
+        "sha256": "0edd729cf05ae92b7fa5ecd4546cc797a5f03897f5c8a5af6c6aa2b6c2223d8e"
+      },
+      {
+        "name": "style.css",
+        "bytes": 30679,
+        "gzipBytes": 8772,
+        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
       }
     ]
   },
   "poki": {
     "entry": "index.html",
+    "target": "poki",
     "stage": null,
+    "hasSDK": true,
+    "externalSDK": "https://game-cdn.poki.com/scripts/v2/poki-sdk.js",
     "files": [
       {
         "name": "game.js",
-        "bytes": 124965,
-        "gzipBytes": 49315,
-        "sha256": "ee30213785685d27ea12df43bdacf4b025d95749992167d479b4c3b230836cf7"
+        "bytes": 189739,
+        "gzipBytes": 71859,
+        "sha256": "7f6892de168eab1b1a61606bf6106d7c46c59510a10d50d5a9140c9c1f32b26b"
       },
       {
         "name": "index.html",
-        "bytes": 872,
-        "gzipBytes": 538,
-        "sha256": "b58a0417e52407547cdae0b55375c7e72e97c7e8a13a4da5539061f9dfd84738"
+        "bytes": 871,
+        "gzipBytes": 536,
+        "sha256": "e1eb35757b49e02b0ed4bf4f990ec06d209b93206d6d01fef5349358ffcfac77"
       },
       {
         "name": "sdk-init.js",
@@ -35,21 +95,24 @@
       },
       {
         "name": "style.css",
-        "bytes": 26825,
-        "gzipBytes": 7858,
-        "sha256": "3ba1f2eaa89a724dfcf27be406524dae55a212b9878cb43b5c3705892934f936"
+        "bytes": 30679,
+        "gzipBytes": 8772,
+        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
       }
     ]
   },
-  "crazygames": {
+  "crazygames-basic": {
     "entry": "index.html",
+    "target": "crazygames",
     "stage": "basic",
+    "hasSDK": true,
+    "externalSDK": "https://sdk.crazygames.com/crazygames-sdk-v3.js",
     "files": [
       {
         "name": "game.js",
-        "bytes": 124965,
-        "gzipBytes": 49315,
-        "sha256": "ee30213785685d27ea12df43bdacf4b025d95749992167d479b4c3b230836cf7"
+        "bytes": 189930,
+        "gzipBytes": 71953,
+        "sha256": "f2a244cf769b346216229f2fbdb3e9b20a72c80bc72255dafc30f5914fae7df7"
       },
       {
         "name": "index.html",
@@ -65,9 +128,75 @@
       },
       {
         "name": "style.css",
-        "bytes": 26825,
-        "gzipBytes": 7858,
-        "sha256": "3ba1f2eaa89a724dfcf27be406524dae55a212b9878cb43b5c3705892934f936"
+        "bytes": 30679,
+        "gzipBytes": 8772,
+        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+      }
+    ]
+  },
+  "crazygames-full": {
+    "entry": "index.html",
+    "target": "crazygames",
+    "stage": "full",
+    "hasSDK": true,
+    "externalSDK": "https://sdk.crazygames.com/crazygames-sdk-v3.js",
+    "files": [
+      {
+        "name": "game.js",
+        "bytes": 190367,
+        "gzipBytes": 72109,
+        "sha256": "e99a07ef6535105f7d5d5e143592855b2e3965e3cfdec4f642c4ab04adeaa1a2"
+      },
+      {
+        "name": "index.html",
+        "bytes": 877,
+        "gzipBytes": 542,
+        "sha256": "e7fe52d441478929656e091290ed5320cc124c10730daa7cfcd9932f98785b5d"
+      },
+      {
+        "name": "sdk-init.js",
+        "bytes": 256,
+        "gzipBytes": 206,
+        "sha256": "f0e2250e402c9b5ec2ee3e46dc7833641a6369d5c2b806c49de8140c847d1875"
+      },
+      {
+        "name": "style.css",
+        "bytes": 30679,
+        "gzipBytes": 8772,
+        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
+      }
+    ]
+  },
+  "gamedistribution-test-only": {
+    "entry": "index.html",
+    "target": "gamedistribution",
+    "stage": "TEST-ONLY",
+    "hasSDK": true,
+    "externalSDK": null,
+    "files": [
+      {
+        "name": "game.js",
+        "bytes": 191112,
+        "gzipBytes": 72250,
+        "sha256": "23ca3a41a81bce72edd7cf0aa630758323a7fa60956c0303d56673e1d4a2116a"
+      },
+      {
+        "name": "index.html",
+        "bytes": 888,
+        "gzipBytes": 554,
+        "sha256": "bba27caebfdb54b5621c96a70993612e74241d244debea0d3270a56d7b02b6df"
+      },
+      {
+        "name": "sdk-init.js",
+        "bytes": 651,
+        "gzipBytes": 384,
+        "sha256": "cb4b3a935345ad4ca5231420392317914d642372c0f842aed1523b376f299c94"
+      },
+      {
+        "name": "style.css",
+        "bytes": 30679,
+        "gzipBytes": 8772,
+        "sha256": "e00cbefcd9d192922d6689a2e4fb7ef76a450b02cfbe5432d3ba58b75e3bf118"
       }
     ]
   }
