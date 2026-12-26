@@ -1,0 +1,18 @@
+/** Test rendered sign hit regions against production rules in real mobile Chromium.
+ * No runtime game API to dispatch a move. One seeded prior-progress fixture per
+ * context only selects a late level. Then play using destination/rule plates. */
+const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),{launch,host,track,state,tap,saved}=require('./qa-v2-harness.cjs');(async()=>{let b,h;try{const {campaign}=await import('../src/levels.mjs'),{boardGeometry,roofSignLayout}=await import('../src/render.mjs'),{oracle}=await import('./qa-v2-oracle.mjs'),E=await import('../src/engine.mjs'),dir=path.resolve(process.argv[2]||'build/web');h=await host(dir);b=await launch();const ev=path.resolve('evidence/qa-v21');let cases=[];
+function signs(l,s,x){const a=l.anchors.find(a=>a.x===x[0]&&a.y===x[1]),d=s.riders.filter(r=>r.to[0]===a.x&&r.to[1]===a.y),undel=d.filter(r=>r.status!=='done'),count=['gate','oneWay','phase','switch','needs','toggle','unless'].filter(k=>a[k]!=null).length;return{d:undel.length||d.length,count}}
+for(let idx of [71,89,107]){
+ const l=campaign[idx],cx=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,deviceScaleFactor:1,reducedMotion:'reduce'});await cx.addInitScript(({idx,ids})=>{localStorage.setItem('roofstep.dispatch.v3',JSON.stringify({v:3,lang:'en',s:{tutorialSkipped:true,reducedMotion:true},p:{stars:Object.fromEntries(ids.slice(0,idx).map(k=>[k,3])),unlocked:idx}}))},{idx,ids:campaign.map(x=>x.id)});
+ const pg=await cx.newPage(),er=track(pg,h.origin);await pg.goto(h.url);await state(pg,'home');await tap(pg,'play');await state(pg,'play');let pos=E.createState(l),matched=0,inactiveChecks=0,markerTypes=new Set;
+ for(const [end,x,y] of oracle(l).moves){
+  const r=await pg.locator('#board').boundingBox(),geo=boardGeometry(l,r.width,r.height);const center=geo.xy(x,y),sig=signs(l,pos,[x,y]),box=roofSignLayout(center.x,center.y,geo.s,sig.d,sig.count);const choice=E.legalMoves(pos).find(m=>m.end===end&&m.target[0]===x&&m.target[1]===y);assert(choice);
+  if(inactiveChecks<1){const bad=l.anchors.find(a=>{let sig=signs(l,pos,[a.x,a.y]);return(sig.d||sig.count)&&!E.legalMoves(pos).some(m=>m.target[0]===a.x&&m.target[1]===a.y)});if(bad){const q=geo.xy(bad.x,bad.y),z=signs(l,pos,[bad.x,bad.y]),rect=roofSignLayout(q.x,q.y,geo.s,z.d,z.count),u=rect.destination||rect.rules[0];let before=(await saved(pg)).slots.campaign.path.length;await pg.touchscreen.tap(r.x+u.x,r.y+u.y);await pg.waitForTimeout(100);assert.equal((await saved(pg)).slots.campaign.path.length,before,'inactive mark triggered unrelated move');inactiveChecks++;}}
+  let b=box.destination||box.rules[0]||center;if(box.destination||box.rules.length){matched++;markerTypes.add(box.destination?'destination':'rule');}
+  await pg.touchscreen.tap(r.x+b.x,r.y+b.y);await pg.waitForTimeout(125);pos=E.applyMove(pos,choice);
+  const a=(await saved(pg)).slots.campaign;assert.equal(a.path.length,pos.moves,'pointer did not route to intended marked roof in '+l.id);assert.deepEqual(a.path.at(-1),[end,x,y]);
+ }
+ await state(pg,'result');assert.equal((await saved(pg)).p.stars[l.id],3);assert.deepEqual(er.errors,[]);assert.deepEqual(er.requests,[]);assert(matched>=2);cases.push({id:l.id,par:l.par,markedRoofMoves:matched,types:[...markerTypes],inactiveMarkersIgnored:inactiveChecks,stars:3,consoleErrors:er.errors,externalRequests:er.requests});await cx.close();
+ }
+ fs.writeFileSync(path.join(ev,'marker-input.json'),JSON.stringify(cases,null,2));console.log(JSON.stringify(cases));}finally{await b?.close();await h?.close()}})().catch(e=>{console.error(e);process.exit(1)});

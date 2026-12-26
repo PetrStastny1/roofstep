@@ -1,0 +1,559 @@
+{
+  "browser": "158.0.8127.0",
+  "variant": "clean-build-final",
+  "count": 108,
+  "pointerSwings": 1347,
+  "stars": 324,
+  "hintConfirmations": 0,
+  "external": [],
+  "pageErrors": [],
+  "unlocked": 107,
+  "achievements": [
+    "first",
+    "perfect",
+    "district",
+    "master"
+  ],
+  "routes": [
+    {
+      "id": "route-01",
+      "par": 1,
+      "stars": 3
+    },
+    {
+      "id": "route-02",
+      "par": 2,
+      "stars": 3
+    },
+    {
+      "id": "route-03",
+      "par": 2,
+      "stars": 3
+    },
+    {
+      "id": "route-04",
+      "par": 5,
+      "stars": 3
+    },
+    {
+      "id": "route-05",
+      "par": 3,
+      "stars": 3
+    },
+    {
+      "id": "atlas-1-06",
+      "par": 7,
+      "stars": 3
+    },
+    {
+      "id": "route-06",
+      "par": 7,
+      "stars": 3
+    },
+    {
+      "id": "route-07",
+      "par": 9,
+      "stars": 3
+    },
+    {
+      "id": "atlas-1-09",
+      "par": 9,
+      "stars": 3
+    },
+    {
+      "id": "atlas-1-10",
+      "par": 7,
+      "stars": 3
+    },
+    {
+      "id": "route-08",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "atlas-1-12",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "atlas-1-13",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "route-09",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "atlas-1-15",
+      "par": 11,
+      "stars": 3
+    },
+    {
+      "id": "route-10",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "atlas-1-17",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "atlas-1-18",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "route-11",
+      "par": 9,
+      "stars": 3
+    },
+    {
+      "id": "atlas-2-02",
+      "par": 9,
+      "stars": 3
+    },
+    {
+      "id": "route-12",
+      "par": 8,
+      "stars": 3
+    },
+    {
+      "id": "route-13",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "atlas-2-05",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "route-14",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "route-15",
+      "par": 11,
+      "stars": 3
+    },
+    {
+      "id": "atlas-2-08",
+      "par": 11,
+      "stars": 3
+    },
+    {
+      "id": "route-16",
+      "par": 11,
+      "stars": 3
+    },
+    {
+      "id": "route-17",
+      "par": 8,
+      "stars": 3
+    },
+    {
+      "id": "atlas-2-11",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "route-18",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "atlas-2-13",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "atlas-2-14",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-19",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "atlas-2-16",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "route-20",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "atlas-2-18",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "route-21",
+      "par": 5,
+      "stars": 3
+    },
+    {
+      "id": "route-22",
+      "par": 9,
+      "stars": 3
+    },
+    {
+      "id": "route-23",
+      "par": 9,
+      "stars": 3
+    },
+    {
+      "id": "route-24",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "atlas-3-05",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "route-25",
+      "par": 11,
+      "stars": 3
+    },
+    {
+      "id": "route-26",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "route-27",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-28",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-29",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "atlas-3-11",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "atlas-3-12",
+      "par": 17,
+      "stars": 3
+    },
+    {
+      "id": "atlas-3-13",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "atlas-3-14",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-30",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "atlas-3-16",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "atlas-3-17",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "atlas-3-18",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "route-31",
+      "par": 5,
+      "stars": 3
+    },
+    {
+      "id": "route-32",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "atlas-4-03",
+      "par": 11,
+      "stars": 3
+    },
+    {
+      "id": "route-33",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-34",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "route-35",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-36",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "atlas-4-08",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-37",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "route-38",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "atlas-4-11",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "atlas-4-12",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "route-39",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "atlas-4-14",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "atlas-4-15",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "route-40",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "atlas-4-17",
+      "par": 17,
+      "stars": 3
+    },
+    {
+      "id": "atlas-4-18",
+      "par": 17,
+      "stars": 3
+    },
+    {
+      "id": "route-41",
+      "par": 5,
+      "stars": 3
+    },
+    {
+      "id": "atlas-5-02",
+      "par": 10,
+      "stars": 3
+    },
+    {
+      "id": "route-42",
+      "par": 12,
+      "stars": 3
+    },
+    {
+      "id": "route-43",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "atlas-5-05",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "route-44",
+      "par": 8,
+      "stars": 3
+    },
+    {
+      "id": "atlas-5-07",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "route-45",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "atlas-5-09",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "route-46",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "atlas-5-11",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "route-47",
+      "par": 14,
+      "stars": 3
+    },
+    {
+      "id": "route-48",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "atlas-5-14",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "route-49",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "atlas-5-16",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "route-50",
+      "par": 17,
+      "stars": 3
+    },
+    {
+      "id": "atlas-5-18",
+      "par": 19,
+      "stars": 3
+    },
+    {
+      "id": "route-51",
+      "par": 6,
+      "stars": 3
+    },
+    {
+      "id": "atlas-6-02",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-52",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "route-53",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "atlas-6-05",
+      "par": 13,
+      "stars": 3
+    },
+    {
+      "id": "route-54",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "route-55",
+      "par": 15,
+      "stars": 3
+    },
+    {
+      "id": "atlas-6-08",
+      "par": 17,
+      "stars": 3
+    },
+    {
+      "id": "route-56",
+      "par": 17,
+      "stars": 3
+    },
+    {
+      "id": "route-57",
+      "par": 17,
+      "stars": 3
+    },
+    {
+      "id": "atlas-6-11",
+      "par": 18,
+      "stars": 3
+    },
+    {
+      "id": "route-58",
+      "par": 18,
+      "stars": 3
+    },
+    {
+      "id": "route-59",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "atlas-6-14",
+      "par": 16,
+      "stars": 3
+    },
+    {
+      "id": "atlas-6-15",
+      "par": 18,
+      "stars": 3
+    },
+    {
+      "id": "atlas-6-16",
+      "par": 17,
+      "stars": 3
+    },
+    {
+      "id": "atlas-6-17",
+      "par": 19,
+      "stars": 3
+    },
+    {
+      "id": "route-60",
+      "par": 21,
+      "stars": 3
+    }
+  ]
+}

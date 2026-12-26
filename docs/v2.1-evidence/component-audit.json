@@ -1,0 +1,2759 @@
+{
+  "rewarded": [
+    {
+      "w": 320,
+      "h": 568,
+      "lang": "en",
+      "next": [
+        294,
+        50
+      ],
+      "reward": [
+        225.3125,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "lang": "cs",
+      "next": [
+        294,
+        50
+      ],
+      "reward": [
+        225.109375,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "lang": "en",
+      "next": [
+        334,
+        50
+      ],
+      "reward": [
+        225.3125,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "lang": "cs",
+      "next": [
+        334,
+        50
+      ],
+      "reward": [
+        225.109375,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "lang": "en",
+      "next": [
+        248.1875,
+        50
+      ],
+      "reward": [
+        225.3125,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "lang": "cs",
+      "next": [
+        248.1875,
+        50
+      ],
+      "reward": [
+        225.109375,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 800,
+      "h": 450,
+      "lang": "en",
+      "next": [
+        293,
+        50
+      ],
+      "reward": [
+        225.3125,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 800,
+      "h": 450,
+      "lang": "cs",
+      "next": [
+        293,
+        50
+      ],
+      "reward": [
+        225.109375,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 1031,
+      "h": 580,
+      "lang": "en",
+      "next": [
+        385.390625,
+        50
+      ],
+      "reward": [
+        225.3125,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    },
+    {
+      "w": 1031,
+      "h": 580,
+      "lang": "cs",
+      "next": [
+        385.390625,
+        50
+      ],
+      "reward": [
+        225.109375,
+        44
+      ],
+      "icon": true,
+      "color": "rgb(97, 81, 106)",
+      "below": true
+    }
+  ],
+  "kind": "production UI/renderer with synthetic model, actual Chromium before packaged E2E",
+  "browser": "158.0.8127.0",
+  "dpr": 1,
+  "audits": [
+    {
+      "size": [
+        320,
+        568
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 16,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        320,
+        351
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        320,
+        568
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        320,
+        239
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 16,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        423
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "home",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 8
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "map",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "challengeMap",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "pause",
+      "min": 11,
+      "small": [],
+      "n": 8,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        423
+      ],
+      "controls": 7
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "settings",
+      "min": 11,
+      "small": [],
+      "n": 13,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        423
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "hint",
+      "min": 11,
+      "small": [],
+      "n": 5,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        423
+      ],
+      "controls": 3
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "rewards",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 44,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "stats",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 26,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 2
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        277
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 16,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        423
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "home",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 8
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "map",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "challengeMap",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "pause",
+      "min": 11,
+      "small": [],
+      "n": 8,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        423
+      ],
+      "controls": 7
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "settings",
+      "min": 11,
+      "small": [],
+      "n": 13,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        423
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "hint",
+      "min": 11,
+      "small": [],
+      "n": 5,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        423
+      ],
+      "controls": 3
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "rewards",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 44,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "stats",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 26,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 2
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "lang": "cs",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        56,
+        360,
+        277
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 16,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        390,
+        605
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        390,
+        440
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 16,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        693
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "home",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 18,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 8
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "map",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "challengeMap",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "pause",
+      "min": 11,
+      "small": [],
+      "n": 8,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        693
+      ],
+      "controls": 7
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "settings",
+      "min": 11,
+      "small": [],
+      "n": 13,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        693
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "hint",
+      "min": 11,
+      "small": [],
+      "n": 5,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        693
+      ],
+      "controls": 3
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "rewards",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 44,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "stats",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 26,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 2
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        528
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 16,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        693
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "home",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 18,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 8
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "map",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "challengeMap",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "pause",
+      "min": 11,
+      "small": [],
+      "n": 8,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        693
+      ],
+      "controls": 7
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "settings",
+      "min": 11,
+      "small": [],
+      "n": 13,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        693
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "hint",
+      "min": 11,
+      "small": [],
+      "n": 5,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        693
+      ],
+      "controls": 3
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "rewards",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 44,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "stats",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 26,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 2
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "lang": "cs",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        430,
+        528
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        568,
+        320
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        568,
+        223
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        568,
+        320
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        324,
+        271
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        640,
+        263
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "home",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 18,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 8
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "map",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "challengeMap",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "pause",
+      "min": 11,
+      "small": [],
+      "n": 8,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        640,
+        263
+      ],
+      "controls": 7
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "settings",
+      "min": 11,
+      "small": [],
+      "n": 13,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        640,
+        263
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "hint",
+      "min": 11,
+      "small": [],
+      "n": 5,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        640,
+        263
+      ],
+      "controls": 3
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "rewards",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 44,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "stats",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 26,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 2
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        365,
+        311
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        844,
+        293
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        506,
+        341
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        932,
+        333
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        932,
+        430
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        559,
+        381
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 16,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        768,
+        785
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        62,
+        768,
+        620
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1024,
+        768
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1024,
+        648
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1024,
+        768
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        614,
+        708
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        640,
+        263
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "home",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 18,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 8
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "map",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "challengeMap",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "pause",
+      "min": 11,
+      "small": [],
+      "n": 8,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        640,
+        263
+      ],
+      "controls": 7
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "settings",
+      "min": 11,
+      "small": [],
+      "n": 13,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        640,
+        263
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "hint",
+      "min": 11,
+      "small": [],
+      "n": 5,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        640,
+        263
+      ],
+      "controls": 3
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "rewards",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 44,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "stats",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 26,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 2
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        365,
+        311
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        800,
+        353
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "home",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 18,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 8
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "map",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "challengeMap",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "pause",
+      "min": 11,
+      "small": [],
+      "n": 8,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        800,
+        353
+      ],
+      "controls": 7
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "settings",
+      "min": 11,
+      "small": [],
+      "n": 13,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        800,
+        353
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": "hint",
+      "min": 11,
+      "small": [],
+      "n": 5,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        800,
+        353
+      ],
+      "controls": 3
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "rewards",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 44,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "stats",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 26,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 2
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        480,
+        401
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        800,
+        353
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "home",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 18,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 8
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "map",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "challengeMap",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 52,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "pause",
+      "min": 11,
+      "small": [],
+      "n": 8,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        800,
+        353
+      ],
+      "controls": 7
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "settings",
+      "min": 11,
+      "small": [],
+      "n": 13,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        800,
+        353
+      ],
+      "controls": 9
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "play",
+      "modal": "hint",
+      "min": 11,
+      "small": [],
+      "n": 5,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        800,
+        353
+      ],
+      "controls": 3
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "rewards",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 44,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "stats",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 26,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls": 2
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "lang": "cs",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        480,
+        401
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        836,
+        470
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        836,
+        373
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        836,
+        470
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        502,
+        421
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        907,
+        510
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        907,
+        413
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        907,
+        510
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        544,
+        461
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        821,
+        462
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        821,
+        365
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        821,
+        462
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        49,
+        493,
+        413
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1031,
+        580
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1031,
+        460
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1031,
+        580
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        619,
+        520
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1077,
+        606
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1077,
+        486
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1077,
+        606
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        647,
+        546
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1080,
+        607
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1080,
+        487
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1080,
+        607
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        650,
+        547
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1216,
+        684
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1216,
+        564
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1216,
+        684
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        786,
+        624
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1280,
+        600
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        850,
+        660
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1366,
+        648
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        936,
+        708
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1536,
+        864
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1536,
+        744
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1536,
+        864
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1106,
+        804
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "lang": "en",
+      "screen": "play",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 14,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1920,
+        960
+      ],
+      "controls": 4
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "lang": "en",
+      "screen": "result",
+      "modal": null,
+      "min": 11,
+      "small": [],
+      "n": 17,
+      "outerOverflow": false,
+      "innerOverflow": false,
+      "tinyTargets": [],
+      "board": [
+        0,
+        60,
+        1490,
+        1020
+      ],
+      "controls": 4
+    }
+  ],
+  "violations": [],
+  "warnings": [],
+  "events": [
+    [
+      "hint",
+      null
+    ],
+    [
+      "hint-confirm",
+      null
+    ],
+    [
+      "pause",
+      null
+    ],
+    [
+      "settings",
+      null
+    ],
+    [
+      "language",
+      "cs"
+    ],
+    [
+      "musicVolume",
+      35
+    ],
+    [
+      "skipTutorial",
+      null
+    ],
+    [
+      "challengeLevel",
+      1
+    ]
+  ],
+  "errors": [],
+  "nonlocal": []
+}

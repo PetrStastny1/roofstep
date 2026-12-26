@@ -33,7 +33,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
   }
   assert.equal(await screen(),'result',l.id);const s=await saved(),pstar=s.p.stars[l.id];assert.equal(pstar,assisted?2:3,l.id+' stars');assert.equal((assisted?s.p.assistedBest:s.p.best)[l.id],l.par,l.id+' best');
   rows.push({id:l.id,par:l.par,stars:pstar});if((i+1)%18===0){console.log('Completed route '+(i+1)+'/'+campaign.length+'; '+label);}
-  if(i+1<cap){await p.waitForTimeout(170);await action('next');await frames(3);}
+  if(i+1<cap){await p.waitForTimeout(170);await action('next');await frames(3);await p.waitForTimeout(260);}
  }
  const data=await saved(), calls=await p.evaluate(()=>window.__qaHints);assert.equal(calls,assisted?rows.length:0);assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
  if(rows.length===campaign.length){assert.equal(data.p.unlocked,campaign.length-1);assert(data.p.achievements.includes('master'));assert.equal(Object.keys(data.p.stars).length,campaign.length);await p.waitForTimeout(180);await action('next');assert.notEqual(await screen(),'play');}

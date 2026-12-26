@@ -10,7 +10,7 @@ import {SAVE_KEY,LEGACY_KEY,utcDate,integer,emptyProgress,settingsDefaults,decod
 // are validated against the current level before they can alter an active run.
 const today=utcDate;
 const defaults=()=>settingsDefaults(!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
-const model={screen:'home',modal:null,lang:'en',mode:'campaign',levelIndex:0,level:null,state:null,districts,campaign,campaignMeta,progress:emptyProgress(),settings:defaults(),result:null,canUndo:false,hintAvailable:false,message:'',date:today(),rewardAvailable:false,rewardTheme:null,assisted:false,deadEnd:false,budget:null,energy:null,score:0,spent:0,challengeMap:false,tutorialSkipped:false};
+const model={screen:'home',celebrating:false,modal:null,lang:'en',mode:'campaign',levelIndex:0,level:null,state:null,districts,campaign,campaignMeta,progress:emptyProgress(),settings:defaults(),result:null,canUndo:false,hintAvailable:false,message:'',date:today(),rewardAvailable:false,rewardTheme:null,assisted:false,deadEnd:false,budget:null,energy:null,score:0,spent:0,challengeMap:false,tutorialSkipped:false};
 const audio=createAudio(),platform=createPlatform(),ui=createUI(document.querySelector('#app'),dispatch),renderer=createRenderer(ui.canvas);
 const canvas=ui.canvas;
 if(!canvas.hasAttribute('tabindex'))canvas.tabIndex=0;
@@ -18,10 +18,11 @@ canvas.style.touchAction='none';
 let ready=false,deferred=null,priorModal=null,slots={},history=[],journal=[],runSeed='',dateKey=today(),slotKey='campaign';
 let legal=[],hover=null,hint=null,hintBusy=false,hintEpoch=0,hintPath=[],positionEpoch=0,knownGoodDepth=0,anim=null,wonDelay=-1,raf=0,last=0,clock=0;
 let starting=false,adLocks=0,nativePause=false,focusPaused=false,muted=false,gameplay=false,audioUnlocked=false,preview=null,nextPreview=null,adWatched=false,hasStarted=false,everStarted=false,firstDelivery=false,preRollDone=false;
-let restoration=0;
+let restoration=0,boardPressEpoch=-1,routeEpoch=0;
 let pendingSave=null,saving=false,runAssisted=false,startRunAssisted=false,startEnergy=endlessStartEnergy,startScore=0,migrationNotice=false,inputGuardUntil=0,actualAdAttempt=Date.now();
 const tr=(a,b)=>model.lang==='cs'?b:a;
 const same=(a,b)=>!!a&&!!b&&a.end===b.end&&a.target[0]===b.target[0]&&a.target[1]===b.target[1];
+const CELEBRATION_MS=1350;
 const isPlayScene=()=>model.screen==='play'||model.screen==='result';
 const isCampaign=()=>model.mode==='campaign'||model.mode==='challenge';
 const measure=(event,extra={})=>{try{platform.measure?.(event,{level:model.level?.id,mode:model.mode,...extra});}catch{}};
@@ -29,7 +30,7 @@ function onUserStart(){if(!hasStarted){hasStarted=true;measure('start');}if(!eve
 function restore(raw){const decoded=decodeSave(raw,campaign,legacyRouteIds,defaults());if(!decoded.valid)return false;model.progress=decoded.progress;model.settings=decoded.settings;slots=decoded.slots;nextPreview=decoded.nextPreview;migrationNotice=decoded.migrationNotice;if(decoded.lang)model.lang=decoded.lang;return true;}
 function persist(){
  if(!ready)return;
- pendingSave=JSON.stringify({v:3,lang:model.lang,s:model.settings,p:model.progress,slots,nextPreview});
+ pendingSave=JSON.stringify({v:3,revision:21,lang:model.lang,s:model.settings,p:model.progress,slots,nextPreview});
  if(saving)return;saving=true;
  void(async()=>{while(pendingSave!==null){const value=pendingSave;pendingSave=null;try{await platform.save(SAVE_KEY,value);}catch{}}saving=false;})();
 }
@@ -55,7 +56,7 @@ function updateUI(){
  model.hintAvailable=!!(model.screen==='play'&&model.state&&!model.state.won&&!hintBusy&&!anim&&!model.deadEnd);
  model.rewardTheme=Array.from({length:8},(_,i)=>i).find(v=>!model.progress.unlockedThemes.includes(v))??null;
  model.adBusy=adLocks>0||nativePause;
- model.rewardAvailable=!!(!model.adBusy&&model.screen==='result'&&!model.result?.failed&&(platform.canReward??platform.adsEnabled)&&!adWatched&&model.rewardTheme!==null&&model.mode!=='daily'&&(model.mode==='endless'||model.levelIndex<campaign.length-1));
+ model.rewardAvailable=!!(!model.adBusy&&model.screen==='result'&&!model.celebrating&&!model.result?.failed&&(platform.canReward??platform.adsEnabled)&&!adWatched&&model.rewardTheme!==null&&model.mode!=='daily'&&(model.mode==='endless'||model.levelIndex<campaign.length-1));
  model.date=model.mode==='daily'?dateKey:today();model.sessionSaveOnly=platform.sessionSaveOnly===true;model.tutorialSkipped=model.settings.tutorialSkipped;
  document.documentElement.lang=model.lang;ui.update(model);syncLifecycle();
 }
@@ -67,14 +68,15 @@ function finishAnimation(){
  if(now.riders.some((r,i)=>r.status==='aboard'&&old.riders[i].status==='waiting'))audio.play('board');
  if(now.switches.some(x=>!old.switches.includes(x)))audio.play('key');
  if(now.switches.length!==old.switches.length)audio.play('unseal');
- if(now.won){audio.play('win');audio.play('stars');if(model.result?.unlocks?.themes?.length||model.result?.unlocks?.characters?.length)audio.play('reward');if(model.result?.campaignComplete)audio.play('campaign');else if(model.result?.worldComplete)audio.play('world');model.screen='result';inputGuardUntil=performance.now()+150;updateUI();}
+ if(now.won){audio.play('win');audio.play('stars');if(model.result?.unlocks?.themes?.length||model.result?.unlocks?.characters?.length)audio.play('reward');if(model.result?.campaignComplete)audio.play('campaign');else if(model.result?.worldComplete)audio.play('world');model.screen='result';model.celebrating=true;wonDelay=clock+CELEBRATION_MS;updateUI();}
  else if(model.result?.failed){model.screen='result';inputGuardUntil=performance.now()+150;updateUI();}else updateUI();
 }
+function finishCelebration(){if(!model.celebrating)return;model.celebrating=false;wonDelay=-1;updateUI();}
 function frame(t){
  raf=0;if(blocked()||!isPlayScene()||model.modal){last=0;return;}
  const dt=last?Math.min(64,Math.max(0,t-last)):0;last=t;clock+=dt;
  if(anim){anim.progress=Math.min(1,anim.progress+dt/anim.duration);if(anim.progress>=1)finishAnimation();}
- draw();scheduleFrame();
+ draw();if(model.screen==='result'&&model.celebrating&&clock>=wonDelay)finishCelebration();scheduleFrame();
 }
 function resize(){if(!isPlayScene()||!model.state)return;renderer.resize();draw();scheduleFrame();}
 const observer=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;observer?.observe(canvas);
@@ -89,12 +91,14 @@ platform.onResume?.(()=>{nativePause=false;last=0;syncLifecycle();});
 platform.onMute?.(v=>{muted=!!v;audioSync();});
 function openPage(screen){
  if(model.screen==='play'&&!model.state?.won&&!model.result?.failed){measure('leave');commitSlot();}
- clearAssist();invalidatePosition();model.screen=screen;model.modal=null;model.challengeMap=screen==='challengeMap';priorModal=null;anim=null;hasStarted=false;last=0;cancelAnimationFrame(raf);raf=0;updateUI();
+ clearAssist();invalidatePosition();model.celebrating=false;wonDelay=-1;model.screen=screen;model.modal=null;model.challengeMap=screen==='challengeMap';priorModal=null;anim=null;hasStarted=false;last=0;cancelAnimationFrame(raf);raf=0;updateUI();
 }
 function playSeed(){const v=new Uint32Array(2);if(globalThis.crypto?.getRandomValues){crypto.getRandomValues(v);return v[0].toString(36)+v[1].toString(36);}return Date.now().toString(36);}
 function updateRestoration(){const world=campaign.filter(x=>x.district===model.level?.district);restoration=world.filter(x=>model.progress.stars[x.id]).length/Math.max(1,world.length);}
 function begin(mode,index,seed,{restoreJournal=false,keepSkin=null,key=null,energy=null,score=null,assistedRun=false}={}){
+ const fromResult=model.screen==='result';routeEpoch++;
  clearAssist();invalidatePosition();knownGoodDepth=0;history=[];journal=[];anim=null;wonDelay=-1;last=0;clock=0;adWatched=false;hasStarted=false;
+ model.celebrating=false;if(fromResult)inputGuardUntil=performance.now()+240;
  model.mode=mode;model.levelIndex=index;model.screen='play';model.modal=null;model.challengeMap=false;priorModal=null;model.result=null;model.assisted=false;model.spent=0;
  runSeed=seed;dateKey=mode==='daily'?seed:today();slotKey=key??(mode==='campaign'&&model.progress.stars[campaign[index]?.id]?'replay':mode);
  const level=isCampaign()?campaign[index]:generateLevel(mode,seed,index);
@@ -105,6 +109,7 @@ function begin(mode,index,seed,{restoreJournal=false,keepSkin=null,key=null,ener
  preview=nextPreview??keepSkin;nextPreview=null;
  if(restoreJournal){
   const slot=slots[slotKey];if(slot&&!slot.done&&slot.index===index&&slot.seed===seed){
+   if(slot.routeUpdated)migrationNotice=true;
    preview??=integer(slot.skin,0,7,null);model.assisted=slot.assisted===true;runAssisted=slot.runAssisted===true;startRunAssisted=slot.startRunAssisted===true;model.spent=slot.spent??0;
    if(mode==='endless'){startEnergy=slot.startEnergy??startEnergy;model.energy=slot.energy??startEnergy;startScore=slot.startScore??0;model.score=slot.score??startScore;}
    for(const a of slot.path){if(!Array.isArray(a)||a.length!==3)break;const m=legalMoves(model.state).find(k=>k.end===a[0]&&k.target[0]===a[1]&&k.target[1]===a[2]);if(!m){migrationNotice=true;break;}const next=applyMove(model.state,m);if(next.won)break;history.push(model.state);journal.push(m);model.state=next;}
@@ -144,11 +149,11 @@ function completed(){
  model.result={stars,moves:count,par,best,first,assisted:model.assisted,worldComplete,campaignComplete,firstChallengePrize,unlocks,score:model.score};
  if(model.mode==='campaign')platform.reportProgress?.(100*Object.keys(p.stars).length/campaign.length);measure('finish',{moves:count,stars});commitSlot(true);
 }
-function exhausted(){const msg=model.mode==='challenge'?tr('Move budget spent. Try a new route.','Rozpočet tahů vyčerpán. Zkus jinou trasu.'):tr('Your shift is over. Start a fresh run.','Směna skončila. Začni novou.');model.result={failed:true,reason:msg,stars:0,moves:model.spent,par:model.level.par,best:model.mode==='endless'?model.progress.endlessHighScore:null,score:model.score,assisted:model.assisted};model.message=msg;measure('finish',{moves:model.spent,stars:0});commitSlot(true,true);}
+function exhausted(){const msg=model.mode==='challenge'?tr('Out of moves. Try again!','Došly tahy. Zkus to znovu!'):tr('Your shift is over. Ready for another?','Směna skončila. Zkusíš další?');model.result={failed:true,reason:msg,stars:0,moves:model.spent,par:model.level.par,best:model.mode==='endless'?model.progress.endlessHighScore:null,score:model.score,assisted:model.assisted};model.message=msg;measure('finish',{moves:model.spent,stars:0});commitSlot(true,true);}
 async function checkPosition(){
  const s=model.state,token=++positionEpoch,depth=history.length;if(!s||s.won||model.result?.failed)return;
  const result=await classifyPosition(s,{maxStates:140000,cancel:()=>token!==positionEpoch});if(token!==positionEpoch||model.state!==s)return;
- if(result==='dead'){model.deadEnd=true;message(tr('No delivery route remains. Return to the last safe position free.','Odtud už nejde všechny doručit. Vrať se zdarma na poslední řešitelnou pozici.'));audio.play('error');draw();}
+ if(result==='dead'){model.deadEnd=true;message(tr('You’re stuck. Go back to your last safe spot.','Tudy to dál nejde. Vrať se zpět na bezpečnou střechu.'));audio.play('error');draw();}
  else if(result==='winning'){knownGoodDepth=depth;model.deadEnd=false;}
 }
 async function recover(){
@@ -200,7 +205,7 @@ async function advance(){
 }
 async function reward(){
  if(starting||!model.rewardAvailable)return;starting=true;const theme=model.rewardTheme;
- try{const ok=await adBreak('reward');if(ok){nextPreview=theme;adWatched=true;persist();message(tr('Livery ready for your next route.','Nový nátěr je připravený na příští trasu.'));}else message(tr('No reward issued. You can continue playing.','Odměna nebyla vydána. Můžeš pokračovat ve hře.'));}finally{starting=false;updateUI();}
+ try{const ok=await adBreak('reward');if(ok){nextPreview=theme;adWatched=true;persist();message(tr('Your new bridge is ready to try!','Nový most je připravený k vyzkoušení!'));}else message(tr('No reward this time. Keep playing!','Tentokrát bez odměny. Hraj dál!'));}finally{starting=false;updateUI();}
 }
 function dispatch(action,payload){
  unlock();if(!ready){deferred=[action,payload];return;}
@@ -223,6 +228,7 @@ function dispatch(action,payload){
   case 'undo':if(!model.modal)undo();break;
   case 'recover':void recover();break;
   case 'next':void advance();break;
+  case 'skipCelebration':if(model.screen==='result')finishCelebration();break;
   case 'reward':void reward();break;
   case 'hint':if(model.screen==='play'&&!anim&&!model.deadEnd){if(model.assisted)void requestHint();else{model.modal='hint';updateUI();}}break;
   case 'hint-confirm':model.modal=null;updateUI();void requestHint();break;
@@ -236,7 +242,11 @@ function dispatch(action,payload){
  }
 }
 function pointer(e){if(focusPaused&&document.hasFocus?.()){focusPaused=false;last=0;syncLifecycle();}if(!e.isPrimary||e.button!==0||!canInput())return;unlock();const m=renderer.hitTest(e.clientX,e.clientY);if(!m)return;e.preventDefault();canvas.focus({preventScroll:true});move(m);}
-canvas.addEventListener(platform.target==='gamedistribution'?'pointerup':'pointerdown',pointer,{passive:false});canvas.addEventListener('pointermove',e=>{if(!canInput())return;hover=renderer.hitTest(e.clientX,e.clientY)||null;canvas.style.cursor=hover?'pointer':'default';});canvas.addEventListener('pointerleave',()=>{hover=null;canvas.style.cursor='default';});
+if(platform.target==='gamedistribution'){
+ canvas.addEventListener('pointerdown',e=>{boardPressEpoch=e.isPrimary&&e.button===0&&canInput()?routeEpoch:-1;},{passive:true});
+ canvas.addEventListener('pointercancel',()=>{boardPressEpoch=-1;});
+ canvas.addEventListener('pointerup',e=>{const accepted=boardPressEpoch===routeEpoch;boardPressEpoch=-1;if(accepted)pointer(e);},{passive:false});
+}else canvas.addEventListener('pointerdown',pointer,{passive:false});canvas.addEventListener('pointermove',e=>{if(!canInput())return;hover=renderer.hitTest(e.clientX,e.clientY)||null;canvas.style.cursor=hover?'pointer':'default';});canvas.addEventListener('pointerleave',()=>{hover=null;canvas.style.cursor='default';});
 window.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.repeat||!ready||blocked())return;
  const k=e.key.toLowerCase(),editable=e.target?.matches?.('input,textarea,select,[contenteditable=true]');if(editable)return;
@@ -256,7 +266,7 @@ async function boot(){
  persist();
  platform.onAccountChange?.(async()=>{
   // Stop old account activity without saving its scene under the new account.
-  pendingSave=null;ready=false;hasStarted=false;clearAssist();invalidatePosition();model.screen='home';model.state=null;model.level=null;model.modal=null;model.result=null;anim=null;cancelAnimationFrame(raf);raf=0;
+  pendingSave=null;ready=false;hasStarted=false;model.celebrating=false;wonDelay=-1;clearAssist();invalidatePosition();model.screen='home';model.state=null;model.level=null;model.modal=null;model.result=null;anim=null;cancelAnimationFrame(raf);raf=0;
   model.progress=emptyProgress();model.settings=defaults();slots={};history=[];journal=[];nextPreview=null;preview=null;updateUI();
   try{const raw=await platform.load(SAVE_KEY);if(!restore(raw))restore(await platform.load(LEGACY_KEY));}catch{}
   ready=true;audioSync();updateUI();

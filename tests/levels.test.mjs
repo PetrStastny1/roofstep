@@ -76,3 +76,36 @@ test('every reachable campaign position can finish and every mechanic family cha
  const E=await import('../src/engine.mjs'),{makeGraph}=await import('../tools/difficulty-graph.mjs'),{contentFacts}=await import('../tools/difficulty-content.mjs');
  for(const l of campaign){const g=makeGraph(l,E,30000);assert.equal(g.dist[0],l.par,l.id);assert(g.dist.every(d=>d>=0),l.id+': reachable trap');const audit=contentFacts(l,E,g);for(const [group,work] of Object.entries(audit.mechanicEffects))assert(work.statesWithAlternativeBlocked>0,l.id+' inactive '+group);}
 });
+
+test('2.1 balance overlay changes exactly the intended contracts while retaining stable route identities',async()=>{
+ const {atlasRows}=await import('../src/atlas-v2.mjs');
+ const revised=new Set(['route-06','route-07','atlas-1-09','route-08','atlas-1-12','atlas-1-13','route-09','atlas-1-15','route-10','atlas-1-17','atlas-1-18']);
+ for(const [i,l] of campaign.entries()){
+  const [,id,,,,,,shape,start,tickets]=atlasRows[i];
+  assert.equal(l.id,id);assert.equal(Boolean(l.revisedIn21),revised.has(id),id);
+  const oldWidth=shape.split('/')[0].length,xy=c=>{const n=parseInt(c,36);return[n%oldWidth,Math.floor(n/oldWidth)];};
+  const actualShape=Array.from({length:l.h},(_,y)=>Array.from({length:l.w},(_,x)=>l.anchors.some(a=>a.x===x&&a.y===y)?'#':'.').join('')).join('/');
+  const oldContract=[shape,[...start].map(xy),tickets.split(',').map(p=>[xy(p[0]),xy(p[1])])];
+  const newContract=[actualShape,l.start,l.riders.map(r=>[r.from,r.to])];
+  if(revised.has(id))assert.notDeepEqual(newContract,oldContract,id+' should change a playable contract');
+  else assert.deepEqual(newContract,oldContract,id+' historical contract changed');
+ }
+});
+test('route 8 capacity decision: taking the nearby waiting courier immediately costs five extra swings',()=>{
+ const l=campaign[7],s=createState(l);
+ assert.equal(l.id,'route-07');assert.equal(l.riders.length,3);assert.equal(l.par,9);assert.equal(s.riders.filter(r=>r.status==='aboard').length,1);
+ const ms=legalMoves(s);assert.equal(ms.length,2);
+ const delayed=applyMove(s,ms.find(m=>key(m.target)==='2,1')),greedy=applyMove(s,ms.find(m=>key(m.target)==='1,1'));
+ assert.equal(delayed.riders.filter(r=>r.status==='aboard').length,1);assert.equal(greedy.riders.filter(r=>r.status==='aboard').length,2);
+ const optimal=solve(l,{startState:delayed}),detour=solve(l,{startState:greedy});
+ assert(optimal.optimal&&optimal.solvable&&detour.optimal&&detour.solvable);
+ assert.equal(optimal.moves.length+1,l.par);assert.equal(detour.moves.length-optimal.moves.length,5,'premature pickup must have a real long-term cost');
+});
+test('2.1 side-mode generator matches the frozen v2.0 normal and actual relief corpora',async()=>{
+ const {execFileSync}=await import('node:child_process'),{fileURLToPath}=await import('node:url');
+ const tool=fileURLToPath(new URL('../tools/sunpier-v21-compat.mjs',import.meta.url));
+ const get=args=>JSON.parse(execFileSync(process.execPath,[tool,...args],{encoding:'utf8'}));
+ const normal=get([]),relief=get(['--relief']);
+ assert.equal(normal.samples,717);assert.equal(normal.sha,'1db525dd36abbcd487d51f934ff0d88d978f0d9860406c020329efd5ea4bb3e1');
+ assert.equal(relief.samples,717);assert.equal(relief.recipes.relief,717);assert.equal(relief.sha,'4c0a10488436e64ea4067c095587dcf6418a16fe504682f10fdfe5eaad075f74');
+});

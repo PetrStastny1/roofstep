@@ -59,12 +59,12 @@ function experiment(g,f,number){
  results.E_optimal={exact:true,win40:Number(f.distance>=0&&f.distance<=40),win2x4:Number(f.distance>=0),threeStar:Number(f.distance>=0),meanMovesOnWin:f.distance,meanActualMoves:f.distance,hitTrap:0,forcedMoveShare:f.distance>0?f.forcedOnOptimal/f.distance:0};
  return results;
 }
-const data={version:isOld?'Roofstep 1.0 @ 379f2884':'Roofstep 2.0',protocol:'walk-v2.1',seed:fixedSeed,trials,levels:[]};
+const data={version:isOld?'Roofstep 1.0 @ 379f2884':campaign.some(l=>l.revisedIn21)?'Roofstep 2.1':'Roofstep 2.0',protocol:'walk-v2.1',seed:fixedSeed,trials,levels:[]};
 for(let i=start-1;i<Math.min(end,campaign.length);i++){
  const l=campaign[i],g=makeGraph(l,E),f=graphFacts(g);if(f.distance!==l.par)throw Error(l.id+': declared '+l.par+' vs reverse proof '+f.distance);
  const simulation=experiment(g,f,i+1);data.levels.push({number:i+1,id:l.id,title:l.title,district:l.district,
     tutorial:i<3,par:l.par,graph:f,content:contentFacts(l,E,g),simulation});
- console.log((isOld?'Base':'V2'),i+1,g.states.length,'states, par',f.distance,'A/C',simulation.A_uniform.win40.toFixed(2),simulation.C_greedy.win40.toFixed(2));
+ console.log((isOld?'Base':data.version.endsWith('2.1')?'V2.1':'V2'),i+1,g.states.length,'states, par',f.distance,'A/C',simulation.A_uniform.win40.toFixed(2),simulation.C_greedy.win40.toFixed(2));
 }
 const summary=arr=>({levels:arr.length,meanPar:avg(arr.map(l=>l.par)),dead:arr.reduce((s,l)=>s+l.graph.dead,0),
  meanLegalChoices:avg(arr.map(l=>l.graph.meanChoices)),meanMeaningfulOnOptimal:avg(arr.map(l=>l.graph.meaningfulOnOptimal)),meanMeaningfulForwardOnOptimal:avg(arr.map(l=>l.graph.meaningfulForwardOnOptimal)),

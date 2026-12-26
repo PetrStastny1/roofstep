@@ -1,0 +1,107 @@
+{
+  "browser": "158.0.8127.0",
+  "variant": "assisted-build-partial",
+  "count": 18,
+  "pointerSwings": 151,
+  "stars": 36,
+  "hintConfirmations": 18,
+  "external": [],
+  "pageErrors": [],
+  "unlocked": 18,
+  "achievements": [
+    "first",
+    "district"
+  ],
+  "routes": [
+    {
+      "id": "route-01",
+      "par": 1,
+      "stars": 2
+    },
+    {
+      "id": "route-02",
+      "par": 2,
+      "stars": 2
+    },
+    {
+      "id": "route-03",
+      "par": 2,
+      "stars": 2
+    },
+    {
+      "id": "route-04",
+      "par": 5,
+      "stars": 2
+    },
+    {
+      "id": "route-05",
+      "par": 3,
+      "stars": 2
+    },
+    {
+      "id": "atlas-1-06",
+      "par": 7,
+      "stars": 2
+    },
+    {
+      "id": "route-06",
+      "par": 7,
+      "stars": 2
+    },
+    {
+      "id": "route-07",
+      "par": 9,
+      "stars": 2
+    },
+    {
+      "id": "atlas-1-09",
+      "par": 9,
+      "stars": 2
+    },
+    {
+      "id": "atlas-1-10",
+      "par": 7,
+      "stars": 2
+    },
+    {
+      "id": "route-08",
+      "par": 10,
+      "stars": 2
+    },
+    {
+      "id": "atlas-1-12",
+      "par": 12,
+      "stars": 2
+    },
+    {
+      "id": "atlas-1-13",
+      "par": 12,
+      "stars": 2
+    },
+    {
+      "id": "route-09",
+      "par": 13,
+      "stars": 2
+    },
+    {
+      "id": "atlas-1-15",
+      "par": 11,
+      "stars": 2
+    },
+    {
+      "id": "route-10",
+      "par": 12,
+      "stars": 2
+    },
+    {
+      "id": "atlas-1-17",
+      "par": 15,
+      "stars": 2
+    },
+    {
+      "id": "atlas-1-18",
+      "par": 14,
+      "stars": 2
+    }
+  ]
+}

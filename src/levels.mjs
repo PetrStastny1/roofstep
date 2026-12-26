@@ -1,5 +1,6 @@
 import {solve} from "./engine.mjs";
 import {atlasRows} from "./atlas-v2.mjs";
+import {sunpierRevisions} from "./sunpier-v21.mjs";
 /** Fixed, bilingual contract atlas. The manuscript stores target sequences
  * in base 36 (largest grid <36 cells); the moving pin follows cell parity.
  * All campaign pars are certified offline; no solver runs at game start. */
@@ -19,7 +20,15 @@ const unpackV2=(row,i)=>{
  const brief={en:idea,cs:ukol};
  return {id,district,number:i+1,worldNumber:atlasRows.slice(0,i+1).filter(r=>r[0]===district).length,title:{en,cs},brief,designProblem:brief,focus,originalRoute,w,h,anchors,start:[...start].map(xy),riders:tickets.split(',').map((t,j)=>({id:'r'+j,symbol:j,from:xy(t[0]),to:xy(t[1])})),par:solution.length,parType:'optimal',solution};
 };
-export const campaign=atlasRows.map(unpackV2);
+// Do not change the rs2 procedural pool: even a revised campaign geometry
+// must not change an existing Daily/Endless relief seed or saved journal.
+const campaignV20=atlasRows.map(unpackV2);
+const sunpierById=new Map(sunpierRevisions.map(revision=>[revision[0],revision]));
+export const campaign=atlasRows.map((row,i)=>{
+ const r=sunpierById.get(row[1]);if(!r)return campaignV20[i];
+ const [,focus,en,cs,shape,start,tickets,path]=r;
+ return {...unpackV2([row[0],row[1],row[2],row[3],en,cs,focus,shape,start,tickets,{},path,null],i),revisedIn21:true};
+});
 export const campaignMeta=Object.freeze({
  version:2,routeCount:campaign.length,maxStars:campaign.length*3,worldCount:districts.length,
  worlds:districts.map(d=>{const levels=campaign.filter(l=>l.district===d.id),start=campaign.indexOf(levels[0]);return Object.freeze({id:d.id,start,count:levels.length,last:start+levels.length-1,levels:levels.map(l=>l.id)});})
@@ -73,7 +82,7 @@ function fitter(tier,district,rng){
  return {...level,par:proof.moves.length,parType:'optimal',solution:proof.moves,recipe:'courtyards'};
 }
 function fallback(district,tier,rng){
- const variants=campaign.filter(l=>l.district===district&&l.par>=Math.min(6,2+tier)),l=variants[Math.floor(rng()*variants.length)];
+ const variants=campaignV20.filter(l=>l.district===district&&l.par>=Math.min(6,2+tier)),l=variants[Math.floor(rng()*variants.length)];
  const mx=rng()>.5,my=rng()>.5,ax=rng()>.5;
  const pos=p=>{const x=mx?l.w-1-p[0]:p[0],y=my?l.h-1-p[1]:p[1];return ax?[y,x]:[x,y]};
  const dir={N:[0,-1],S:[0,1],W:[-1,0],E:[1,0]};

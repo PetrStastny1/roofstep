@@ -65,7 +65,7 @@ async function controllerFixture(storage=new Map(),override={}){
 test('controller: campaign win, record, resume journal, undo, restart, locale, layered pause, daily, endless (mock UI/clock)',async()=>{
  const x=await controllerFixture();assert.equal(x.model().screen,'play');x.ticks(2);
  x.click();x.ticks();assert.equal(x.model().screen,'result');assert.equal(x.model().result.stars,3);assert.equal(x.model().progress.unlocked,1);
- x.action('next');x.action('hint');x.action('hint-confirm');x.ticks(2);x.click();x.ticks();assert.equal(x.model().state.moves,1);await new Promise(r=>setImmediate(r));
+ x.action('next');x.action('hint');x.action('hint-confirm');x.ticks(2);x.click();assert.equal(x.model().state.moves,0,'rapid post-Continue tap must be ignored');x.ticks(15);x.click();x.ticks();assert.equal(x.model().state.moves,1);await new Promise(r=>setImmediate(r));
  const y=await controllerFixture(x.storage);y.action('play');assert.equal(y.model().levelIndex,1);assert.equal(y.model().state.moves,1);
  y.action('undo');assert.equal(y.model().state.moves,0);y.action('pause');y.action('settings');y.action('language','cs');
  y.action('close');assert.equal(y.model().modal,'pause');y.action('resume');assert.equal(y.model().modal,null);
@@ -73,12 +73,12 @@ test('controller: campaign win, record, resume journal, undo, restart, locale, l
  y.action('daily');const id=y.model().level.id;y.action('home');y.action('daily');assert.equal(y.model().level.id,id);
  y.action('endless');assert.equal(y.model().mode,'endless');assert.equal(y.model().levelIndex,0);
  for(const step of y.model().level.solution){y.action('hint');if(y.model().modal==='hint')y.action('hint-confirm');y.ticks(2);y.click();y.ticks();}
- assert.equal(y.model().screen,'result');assert.equal(y.model().progress.endlessBest,1);y.action('next');assert.equal(y.model().levelIndex,1);y.action('level',1);y.ticks(2);y.click();y.ticks(2);
+ assert.equal(y.model().screen,'result');assert.equal(y.model().progress.endlessBest,1);y.action('next');assert.equal(y.model().levelIndex,1);y.action('level',1);y.ticks(16);y.click();y.ticks(2);
  y.hidden(true);assert.equal(y.events.at(-1),'stop');y.hidden(false);assert.equal(y.events.at(-1),'start');assert.equal(y.model().lang,'cs');
 });
 test('controller: requested ad blocks input; completed reward survives reload and restarts of the same route',async()=>{
  let end;const sdk={target:'poki',adsEnabled:true,rewardedBreak:()=>new Promise(r=>{end=r})},s=new Map();
- let x=await controllerFixture(s,sdk);x.ticks(2);x.click();x.ticks();assert.equal(x.model().rewardAvailable,true);const theme=x.model().rewardTheme;
+ let x=await controllerFixture(s,sdk);x.ticks(2);x.click();x.ticks();assert.equal(x.model().celebrating,true);assert.equal(x.model().rewardAvailable,false);x.action('skipCelebration');assert.equal(x.model().rewardAvailable,true);const theme=x.model().rewardTheme;
  x.action('reward');assert.equal(x.model().adBusy,true);x.action('next');x.action('home');assert.equal(x.model().screen,'result');
  x.hidden(true);end(true);await new Promise(r=>setImmediate(r));assert.equal(x.model().adBusy,false);assert.equal(x.model().rewardAvailable,false);x.hidden(false);
  x=await controllerFixture(s,sdk);x.action('play');x.ticks(2);assert.equal(x.model().levelIndex,1);assert.equal(x.opts().theme,theme);
@@ -89,6 +89,6 @@ test('controller: requested ad blocks input; completed reward survives reload an
 });
 test('controller: ad no-fill grants nothing and navigation stays available',async()=>{
  const x=await controllerFixture(new Map(),{target:'poki',adsEnabled:true,rewardedBreak:async()=>false});
- x.ticks(2);x.click();x.ticks();x.action('reward');await new Promise(r=>setImmediate(r));
+ x.ticks(2);x.click();x.ticks();x.action('skipCelebration');x.action('reward');await new Promise(r=>setImmediate(r));
  assert.equal(x.model().adBusy,false);assert.match(x.model().message,/No reward/);x.action('next');await new Promise(r=>setImmediate(r));x.ticks(2);assert.equal(x.opts().theme,0);
 });

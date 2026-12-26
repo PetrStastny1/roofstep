@@ -28,7 +28,7 @@ function rr(c,x,y,w,h,r,fill,stroke,lw=1){
 }
 function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function grad(c,x,y,xx,yy,stops){const g=c.createLinearGradient(x,y,xx,yy);for(let i=0;i<stops.length;i++)g.addColorStop(i/(stops.length-1),stops[i]);return g}
-function glow(c,x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#00000000');rect(c,x-r,y-r,2*r,2*r,g)}
+function glow(c,x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');rect(c,x-r,y-r,2*r,2*r,g)}
 function bolt(c,x,y,r=1.5){circ(c,x,y+.55,r+.45,'#344442');circ(c,x,y,r,'#c89d60');circ(c,x-r*.28,y-r*.31,r*.37,'#ffdea0')}
 function metal(c,x,y,w,h){rr(c,x,y+1,w,h,1.3,'#334449');rr(c,x,y,w,h,1.3,grad(c,x,y,x,y+h,['#ddbc86','#7e7159','#a58c64']))}
 function finial(c,x,y,h,s=1){line(c,x,y,x,y-h,'#333f49',2*s);line(c,x-1*s,y-1*s,x-1*s,y-h+1*s,'#ceb584',.8*s);circ(c,x,y-h,1.4*s,'#e3c484')}
@@ -338,34 +338,82 @@ function socket(c,x,y,s,iso,active,hint,hover,tm,locked,occupied){
  }
  c.restore()
 }
-// The ticket itself is a die-cut enamel pennant on a separate short pole.
-// Side cut and inner outline keep it legible with or without color.
-function marker(c,x,y,s,syms,done,tm){
- if(!syms.length)return;
- c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';
- const n=syms.length,ww=n*14+4, yy=-18;
- ell(c,2,1.2,4.8,1.65,'#30434c70');metal(c,-2,-1,4,2);
- line(c,0,-1,0,yy-5,'#293c43',2.4);line(c,-.55,-1,-.55,yy-5,'#e9c99a',.85);
- c.save();c.translate(-ww*.5,yy);path(c,[0,-6,ww-2,-6,ww,-3,ww,6,ww-2,7,0,7,-2,4,-2,-3],done?'#5c7975':'#243b43','#f1d3a0',1.15);
- for(let i=0;i<n;i++)ticketMark(c,6+i*14,.35,4.6,syms[i],done?'#acc6ad':ticket[syms[i]%6]);c.restore();
- circ(c,0,yy-7.7,1.4,done?'#cdf1ae':'#ffce87');
- c.restore()
+// Reserve two separated rows of every roof's square interaction cell. At normal
+// mobile spacing the plates are >=22 CSS px wide; on the rarer compound roofs
+// they share the lower band without approaching the neighbouring grid point.
+// This layout is also the source of truth for marker hit testing.
+export function roofSignLayout(x,y,s,destinationCount,ruleCount){
+ const edge=s*.455, gap=Math.min(3,s*.045), available=2*edge;
+ const markerH=Math.min(s*.34,clamp(s*.25,21,34));
+ const markerW=Math.min(available,markerH*(.4+.84*destinationCount));
+ const destination=destinationCount>0?{x:x+edge-markerW/2,y:y-edge+markerH/2,w:markerW,h:markerH}:null;
+ const w=ruleCount?Math.min(clamp(s*.335,24,36),(available-gap*(ruleCount-1))/ruleCount):0;
+ const h=Math.min(s*.34,w*.88), start=x-(ruleCount*(w+gap)-gap)/2+w/2;
+ const rules=Array.from({length:ruleCount},(_,i)=>({x:start+i*(w+gap),y:y+edge-h/2,w,h}));
+ return {destination,rules};
 }
-// Mechanical signs use pictograms only. Channel identifiers are encoded with the
-// number of slots and alternator polarity rather than microscopic canvas text.
-function ruleBadge(c,x,y,unit,a,state,blocked,d){
+function contains(box,x,y){return Math.abs(x-box.x)<=box.w*.5&&Math.abs(y-box.y)<=box.h*.5}
+function overlap(a,b,padding=1){return Math.max(0,(a.w+b.w)*.5+padding-Math.abs(a.x-b.x))*Math.max(0,(a.h+b.h)*.5+padding-Math.abs(a.y-b.y))}
+// Dark enamel, ivory rim and a die-cut matching emblem. Aboard flags get a
+// double frame and a little pointer within their own box, not over another roof.
+function marker(c,box,syms,done,aboard){
+ if(!syms.length)return;
+ const {x,y,w,h}=box,u=h/20,n=syms.length;
+ c.save();c.translate(x,y);c.lineJoin='round';
+ const rim=aboard?'#fff5b0':'#eed6b0',fill=done?'#476969':'#203943',k=Math.max(1.3,1.35*u);
+ path(c,[-w/2,-h/2+k,w/2-k*1.6,-h/2,w/2,-h/2+k*1.6,w/2,h/2-k*1.6,w/2-k*1.6,h/2,-w/2,h/2],fill,'#263b42',3*k);
+ path(c,[-w/2+k*.5,-h/2+k*.5,w/2-k*1.6,-h/2+k*.5,w/2-k*.5,-h/2+k*1.6,w/2-k*.5,h/2-k*1.6,w/2-k*1.6,h/2-k*.5,-w/2+k*.5,h/2-k*.5],null,rim,1.25*k);
+ let radius=Math.min(.33*h,(w-5)/(2*n));
+ for(let i=0;i<n;i++)ticketMark(c,(i-(n-1)/2)*(w-4)/n,0,radius,syms[i],done?'#c3d6c6':ticket[syms[i]%6]);
+ if(aboard){const dx=w*.5-k*3;path(c,[dx-k*1.9,-h*.5+k,dx+k*1.9,-h*.5+k,dx,-h*.5+k*3.4],'#ffec9c');}
+ if(done){let dx=w*.5-k*2.7,dy=h*.5-k*2.7;path(c,[dx-k,dy,dx-k*.3,dy+k*.72,dx+k*1.1,dy-k*.75],null,'#f3ffe5',k,false)}
+ c.restore();
+}
+// The metal plates keep the same icon vocabulary, now with full silhouettes,
+// heavy rounded strokes and a second signal independent of color (open shackle,
+// closed shackle, filled gate teeth, directional arrow and split phase clock).
+function ruleBadge(c,box,a,state,blocked){
  const typ=a.gate!=null?'gate':a.oneWay?'one':a.phase!=null?'phase':a.toggle?'toggle':a.unless?'unless':a.switch?'switch':a.needs?'needs':null;
- if(!typ)return; c.save();c.translate(x,y);c.scale(unit,unit);const ink=blocked?'#ffc0a3':'#d7f0cc';
- rr(c,-8,-7.3,16,14.6,2.4,'#293f48','#f1d8a2',1.05); c.lineJoin='round';c.lineCap='round';
- if(typ==='one'){c.rotate(({E:0,S:1,W:2,N:3})[a.oneWay]*PI/2);path(c,[-5,-1.7,.3,-1.7,.3,-4.7,5.25,0,.3,4.7,.3,1.7,-5,1.7],ink)}
- else if(typ==='phase'){circ(c,0,0,4.9,null,ink,1.15);c.beginPath();c.moveTo(0,0);c.arc(0,0,3.8,a.phase===0?-PI/2:PI/2,a.phase===0?PI/2:PI*1.5);c.closePath();c.fillStyle=ink;c.fill();line(c,0,-4,0,4,ink,.7)}
- else if(typ==='switch'||typ==='toggle'){let active=state.switches.includes(a.switch||a.toggle);line(c,-5,3.8,5,3.8,ink,2);line(c,-1,2.9,active?3.5:-3.8,-3.3,ink,2);circ(c,active?3.5:-3.8,-3.3,1.9,ink);
- if(typ==='toggle'){circ(c,-5,-4,1.15,active?'#6c827e':'#f8bc6d');circ(c,5,-4,1.15,active?'#9df3cf':'#647879')}else{const k=a.switch==='B'?2:1;for(let i=0;i<k;i++)line(c,3+i*2,-4,3+i*2,-1,ink,1)}}
- else if(typ==='needs'||typ==='unless'){let open=!blocked;c.beginPath();c.arc(open?2.4:0,-1.9,3.1,PI,TAU);c.strokeStyle=ink;c.lineWidth=1.6;c.stroke(); rr(c,-4.6,-1.7,9.2,6.8,1.3,ink);const id=a.needs||a.unless;
- if(id==='T'){if(typ==='unless')line(c,-2,1.7,2,1.7,'#33444a',1.2);else{line(c,0,.25,0,3.2,'#33444a',1.2);line(c,-2,1.7,2,1.7,'#33444a',1.2)}}
- else for(let j=0;j<(id==='B'?2:1);j++)line(c,(id==='B'?-1.4:0)+j*2.7,.3,(id==='B'?-1.4:0)+j*2.7,3.3,'#33444a',1.4)}
- else {const open=!blocked;rr(c,-5,-1.4,10,6.8,1.4,ink);c.beginPath();c.arc(open?2.3:0,-1.7,3.15,PI,TAU);c.strokeStyle=ink;c.lineWidth=1.65;c.stroke(); const n=clamp(a.gate||1,1,4);for(let i=0;i<n;i++)circ(c,(i-(n-1)/2)*2.3,1.9,1.03,'#374c4a')}
- c.restore()
+ if(!typ)return; const {x,y,w,h}=box;
+ c.save();c.translate(x,y);c.scale(w/24,h/21.12);c.lineJoin='round';c.lineCap='round';
+ const ink=blocked?'#ffc6ad':'#f1ffdf',inset='#263b43';
+ rr(c,-12,-10.56,24,21.12,3.8,'#293f48','#263941',1.8);rr(c,-11,-9.6,22,19.2,3.1,null,blocked?'#f0ab88':'#d7eac3',1.25);
+ if(typ==='one'){
+ c.rotate(({E:0,S:1,W:2,N:3})[a.oneWay]*PI/2);path(c,[-7.5,-2.7,0,-2.7,0,-6.9,8.2,0,0,6.9,0,2.7,-7.5,2.7],ink);
+ }else if(typ==='phase'){
+ circ(c,0,0,7.15,null,ink,1.7);c.beginPath();c.moveTo(0,0);c.arc(0,0,5.25,a.phase===0?-PI/2:PI/2,a.phase===0?PI/2:PI*1.5);c.closePath();c.fillStyle=ink;c.fill();line(c,0,-5,0,5,ink,1.25);
+ }else if(typ==='switch'||typ==='toggle'){
+ let active=state.switches.includes(a.switch||a.toggle);line(c,-7,5.1,7,5.1,ink,2.5);line(c,-1.3,3.9,active?5.2:-5.2,-4.7,ink,2.5);circ(c,active?5.2:-5.2,-4.7,2.1,ink);
+ if(typ==='toggle'){circ(c,-7,-5.7,1.7,active?'#738783':'#ffc080');circ(c,7,-5.7,1.7,active?'#aff7db':'#738783')}
+ else{const k=a.switch==='B'?2:1;for(let i=0;i<k;i++)line(c,4.4+i*2.3,-4.7,4.4+i*2.3,-1.1,ink,1.65)}
+ }else{
+ // Enlarge the lock body and use the gap in the shackle to signal open/closed.
+ const open=!blocked;c.beginPath();c.arc(open?2.75:0,-2.5,4.7,PI,TAU);c.strokeStyle=ink;c.lineWidth=2.1;c.stroke();
+ if(!open)line(c,-4.7,-2.5,-4.7,.1,ink,2.1);else line(c,7.45,-2.5,7.45,-.95,ink,2.1);
+ rr(c,-7,-1.65,14,9,1.45,ink);
+ if(typ==='gate'){
+ const n=clamp(a.gate||1,1,6),sp=Math.min(3.5,12/n);for(let i=0;i<n;i++)circ(c,(i-(n-1)/2)*sp,2.85,Math.min(1.3,sp*.36),inset);
+ }else{const id=a.needs||a.unless;
+ if(id==='T'){line(c,-3,2.7,3,2.7,inset,2);if(typ!=='unless')line(c,0,.4,0,5,inset,2)}
+ else for(let j=0;j<(id==='B'?2:1);j++)line(c,(id==='B'?-1.8:0)+j*3.6,.6,(id==='B'?-1.8:0)+j*3.6,5,inset,2.05)}
+ }
+ c.restore();
+}
+// Separate the courier's identity stamp from its body. The stable pose prefers
+// overhead; other nearby positions keep a ticket clear of mechanical plates.
+// A short tether preserves the association if a busy roof needs a side stamp.
+function courierStamp(c,q,s,size,busy,W,H){
+ const edge=clamp(size*18,16,30),head={x:q.x,y:q.y-size*19};
+ const cand=[[q.x,q.y-size*27],[q.x-edge*.68,q.y-size*22],[q.x+edge*.68,q.y-size*22],[q.x-edge*.8,q.y-size*10.4],[q.x+edge*.8,q.y-size*10.4],[q.x,q.y+edge*.87]];
+ for(const r of [edge*.96,edge*1.35])for(let i=0;i<8;i++){const a=i*TAU/8-PI/2;cand.push([head.x+Math.cos(a)*r,head.y+Math.sin(a)*r])}
+ let best=null,score=Infinity;
+ for(const [x,y] of cand){const box={x,y,w:edge,h:edge*.88};if(x-edge*.5<1||x+edge*.5>W-1||y-box.h*.5<1||y+box.h*.5>H-1)continue;
+ const cl=busy.reduce((a,b)=>a+overlap(box,b,1.1),0)+Math.hypot(x-head.x,y-head.y)*.035;
+ if(cl<score){score=cl;best=box}}
+ if(!best)best={x:clamp(head.x,edge/2,W-edge/2),y:clamp(head.y-edge,edge/2,H-edge/2),w:edge,h:edge*.88};
+ if(Math.hypot(best.x-head.x,best.y-head.y)>size*11){line(c,head.x,head.y,best.x,best.y,'#294247',2);line(c,head.x,head.y,best.x,best.y,'#ffe5ae',.75)}
+ rr(c,best.x-best.w*.5,best.y-best.h*.5,best.w,best.h,Math.max(2,edge*.18),'#20343d','#fff0c7',1.2);
+ ticketMark(c,best.x,best.y,edge*.325,q.sym,ticket[q.sym%6]);busy.push(best);
 }
 function courier(c,x,y,size,symbol,tm,walk,variant,dir=1){
  c.save();c.translate(x,y);c.scale(size,size);c.lineJoin='round';c.lineCap='round';
@@ -390,8 +438,6 @@ function courier(c,x,y,size,symbol,tm,walk,variant,dir=1){
   else {path(c,[-3.9,-16,-4.2,-19.8,-1.8,-18.2,-.2,-21.2,1.5,-18.4,3.9,-19.9,3.2,-15.9],'#efc85f','#826940',.65);circ(c,0,-17.6,.65,'#d87763')}
  }else if(variant%4===2){ell(c,-.2,-16.3,3.55,2.25,'#b67e68');rr(c,-3.7,-16,7.3,1.15,.55,'#e0c3a3');circ(c,-1,-18.7,1.1,'#d7be95')}
  else{ell(c,-.5,-16.4,3.8,1.9,variant%4===3?'#293949':'#637579','#374b51',.65);path(c,[-3.8,-16.2,3.3,-16.1,5.1,-15.5,4.8,-15.1,-3.7,-15.3],variant%4===3?'#e4be66':'#4c575c');if(variant%4===1){circ(c,-.4,-15.9,1.23,'#c7ab73');circ(c,2,-15.9,1.05,'#b6d2c8')}else{circ(c,1.8,-16.7,.6,'#edc081')}}
- // Hand-stamped dispatch tag: the matching geometric emblem is readable without scarf color.
- rr(c,-5.7,-31.0,11.4,10.2,2.2,'#20343d','#fff0c7',.85);ticketMark(c,0,-25.9,3.9,symbol,col);
  c.restore()
 }
 function drawBridge(c,p0,p1,s,theme,progress,moving){
@@ -467,7 +513,7 @@ export function createRenderer(canvas){
  }
  function draw(state,opts={}){
  if(!state||!state.level){lastMoves=[];return} if(W===1||H===1)resize();
- const level=state.level;if(cacheLevel!==level||cacheKey!==level.id){setup(level);previousState=null;lastWon=false;victoryStart=-1;deliveryStart=-1;lastMoveKey=''}
+ const level=state.level;if(cacheLevel!==level||cacheKey!==level.id){const newLevel=cacheKey!==level.id||previousState?.level!==level;setup(level);if(newLevel){previousState=null;lastWon=false;victoryStart=-1;deliveryStart=-1;lastMoveKey=''}}
  const {s,iso,xy,d,seed,p,centers}=layout;const t=Number.isFinite(opts.time)?opts.time:performance.now(),tm=opts.reducedMotion?0:t;runtime=t;
  const anim=opts.anim, raw=anim?clamp(anim.progress,0,1):1, pp=raw*raw*(3-2*raw);
  let drawR=opts.reducedMotion||!anim?state.riders:anim.from.riders;
@@ -483,7 +529,7 @@ export function createRenderer(canvas){
  }
  const currentMove=level.id+'#'+state.moves+'#'+state.delivered;
  if(previousState&&state.moves<previousState.moves){deliveryStart=-1;victoryStart=-1;lastMoveKey=''}
- if(previousState&&state.delivered>previousState.delivered){deliveryPoints=state.riders.filter(r=>r.status==='done'&&previousState.riders.find(o=>o.id===r.id)?.status!=='done').map(r=>({...xy(...r.to),symbol:r.symbol}));deliveryStart=t+(anim&&!opts.reducedMotion?Math.max(0,1-raw)*245:0);lastMoveKey=currentMove}
+ if(previousState&&state.delivered>previousState.delivered){deliveryPoints=state.riders.filter(r=>r.status==='done'&&previousState.riders.find(o=>o.id===r.id)?.status!=='done').map(r=>({to:r.to,symbol:r.symbol}));deliveryStart=t+(anim&&!opts.reducedMotion?Math.max(0,1-raw)*245:0);lastMoveKey=currentMove}
  if(state.won&&!lastWon)victoryStart=t+(anim&&!opts.reducedMotion?Math.max(0,1-raw)*250:0);lastWon=state.won;previousState=state;
  c.setTransform(1,0,0,1,0,0);c.drawImage(cached,0,0);c.setTransform(dpr,0,0,dpr,0,0);
  if(!opts.reducedMotion){
@@ -492,7 +538,7 @@ export function createRenderer(canvas){
  }
  ambientCity(c,W,H,d,tm,!!opts.reducedMotion);
  const restoration=clamp(Number(opts.restoration)||0,0,1);if(restoration>0){for(let j=0;j<centers.length;j++){if((j+.15)/centers.length>restoration)break;const q=centers[j],z=hash(q.a.x+','+q.a.y),yy=q.y+s*(.392+(z%3)*.008);rr(c,q.x-s*.055,yy,Math.max(1.7,s*.027),Math.max(2.6,s*.036),.6,'#ffe1a0');rr(c,q.x+s*.065,yy,Math.max(1.7,s*.027),Math.max(2.6,s*.036),.6,'#ffe1a0')}}
- lastSignBoxes=[];const visibleLegal=anim&&raw<.95?[]:legal;
+ lastSignBoxes=[];const signals=[];const visibleLegal=anim&&raw<.95?[]:legal;
  const hover=opts.hover,hint=opts.hint;
  for(const m of visibleLegal){const marked=same(hint?.target,m.target)||same(hover?.target,m.target);projectedArc(c,visualState,m,xy,s,iso,tm,marked,opts.reducedMotion);if(marked){const pv=xy(...m.pivot),to=xy(...m.target);c.save();c.strokeStyle='#664b27';c.lineWidth=3.0;c.setLineDash([4,4]);line(c,pv.x,pv.y,to.x,to.y,'#6d572b9c',2);c.restore();circ(c,pv.x,pv.y,Math.max(7,s*.114),null,'#fff2b7',2)}}
  for(const {x,y,a,i} of centers){
@@ -501,11 +547,10 @@ export function createRenderer(canvas){
  socket(c,x,y,s,iso,active,same(hint?.target,pos),same(hover?.target,pos),tm,blocked,occupied);
  const signR=visualState.riders.filter(r=>same(r.to,pos)),undel=signR.filter(r=>r.status!=='done');
  if(signR.some(r=>r.status==='done')){const rrng=rng(hash(d+'/'+a.x+'/'+a.y)^seed);rrng();const hh=lerp(26.5,33.6,rrng());glow(c,x,y+(hh+11)*.01*s*iso,s*.21,'#ffcf6d4d');for(let j=-1;j<2;j++){const wx=x+s*j*.072,wy=y+(hh+7)*.01*s*iso;ell(c,wx,wy,s*.012,s*.017,'#ffe9a7')}}
- if(signR.length){const vs=clamp(s/78,.94,1.79), sign=undel.length?undel:signR;
- const sx=x+s*.225,sy=y-s*.09;marker(c,sx,sy,vs,sign.map(r=>r.symbol),!undel.length,tm);if(sign.some(r=>r.status==='aboard')){const rr=7*vs,py=sy-28*vs;path(c,[sx-rr*.53,py-2.8*vs,sx,py+.7*vs,sx+rr*.53,py-2.8*vs],null,'#253f41',3.3,false);path(c,[sx-rr*.53,py-2.8*vs,sx,py+.7*vs,sx+rr*.53,py-2.8*vs],null,'#fff1b1',1.65,false)}
- if(active){const m=visibleLegal.find(q=>same(q.target,pos));lastSignBoxes.push({m,x:sx,y:sy-18*vs,w:(sign.length*7+5)*vs+2,h:9*vs+2})}}
  const badges=[];if(a.gate!=null)badges.push({gate:a.gate});if(a.oneWay)badges.push({oneWay:a.oneWay});if(a.phase!=null)badges.push({phase:a.phase});if(a.switch)badges.push({switch:a.switch});if(a.needs)badges.push({needs:a.needs});if(a.toggle)badges.push({toggle:a.toggle});if(a.unless)badges.push({unless:a.unless});
- for(let j=0;j<badges.length;j++){let v=badges[j];ruleBadge(c,x+(-.245*s+j*clamp(s/80,.94,1.62)*17),y+s*.184,clamp(s/80,.94,1.62),v,visualState,(v.phase!=null&&visualState.moves%2!==v.phase)||(v.needs&&!visualState.switches.includes(v.needs))||(v.gate!=null&&visualState.delivered<v.gate)||(v.unless&&visualState.switches.includes(v.unless)),d)}
+ const sign=undel.length?undel:signR,placement=roofSignLayout(x,y,s,sign.length,badges.length),m=active?visibleLegal.find(q=>same(q.target,pos)):null;
+ if(placement.destination){const box=placement.destination;signals.push({box,syms:sign.map(r=>r.symbol),done:!undel.length,aboard:sign.some(r=>r.status==='aboard')});lastSignBoxes.push({...box,m})}
+ for(let j=0;j<badges.length;j++){let v=badges[j],box=placement.rules[j];signals.push({box,rule:v,blocked:(v.phase!=null&&visualState.moves%2!==v.phase)||(v.needs&&!visualState.switches.includes(v.needs))||(v.gate!=null&&visualState.delivered<v.gate)||(v.unless&&visualState.switches.includes(v.unless))});lastSignBoxes.push({...box,m})}
  // Wisps from actual vents. Fully disabled by reduced-motion setting.
  if(!opts.reducedMotion&&(d===0||d===2)){
  const z=hash(d+'/'+a.x+'/'+a.y)^seed, rrng=rng(z), hw=lerp(32.4,39.6,rrng()),hh=lerp(26.5,33.6,rrng()),typ=(z>>>8)%31;
@@ -531,17 +576,24 @@ export function createRenderer(canvas){
  crew.push({x,y,sym,walk})
  }
  crew.sort((a,b)=>a.y-b.y);for(const q of crew)courier(c,q.x,q.y,actorScale,q.sym,tm,q.walk,opts.character||0,1);
+ // Paint all information last, above bridge metal, architecture and smoke so
+ // locks and flags stay readable under every bridge rotation.
+ for(const a of signals){if(a.rule)ruleBadge(c,a.box,a.rule,visualState,a.blocked);else marker(c,a.box,a.syms,a.done,a.aboard)}
+ const busy=signals.map(a=>a.box);for(const m of visibleLegal){const q=xy(...m.target);busy.push({...q,w:s*.25,h:s*.25})}for(const q of crew)courierStamp(c,q,s,actorScale,busy,W,H);
  // A ring of brass filings only on lock, ticket-shaped sparkle on each successful delivery.
  if(anim&&raw>.70&&!opts.reducedMotion){const f=(raw-.70)/.30,pt=pts[anim.move.end];c.globalAlpha=(1-f)*.85;for(let j=0;j<9;j++){let a=j*TAU/9+.31;line(c,pt.x+Math.cos(a)*s*(.10+f*.08),pt.y+Math.sin(a)*s*(.07+f*.05),pt.x+Math.cos(a)*s*(.12+f*.14),pt.y+Math.sin(a)*s*(.085+f*.10),'#ffdf90',.9+1.2*(1-f))}c.globalAlpha=1}
- if(deliveryStart>=0&&!opts.reducedMotion){const f=(t-deliveryStart)/1150;if(f>=0&&f<1){for(const pt of deliveryPoints){c.globalAlpha=(1-f)*.80;for(let j=0;j<8;j++){const a=j*TAU/8,xx=pt.x+Math.cos(a)*s*(.09+.25*f),yy=pt.y+Math.sin(a)*s*(.05+.19*f)-s*.19*f;ticketMark(c,xx,yy,Math.max(1.3,s*.032*(1-.5*f)),pt.symbol,ticket[pt.symbol%6])}}c.globalAlpha=1}}
+ if(deliveryStart>=0&&!opts.reducedMotion){const f=(t-deliveryStart)/1150;if(f>=0&&f<1){for(const delivery of deliveryPoints){const pt={...xy(...delivery.to),symbol:delivery.symbol};c.globalAlpha=(1-f)*.80;for(let j=0;j<8;j++){const a=j*TAU/8,xx=pt.x+Math.cos(a)*s*(.09+.25*f),yy=pt.y+Math.sin(a)*s*(.05+.19*f)-s*.19*f;ticketMark(c,xx,yy,Math.max(1.3,s*.032*(1-.5*f)),pt.symbol,ticket[pt.symbol%6])}}c.globalAlpha=1}}
  if(state.won&&!opts.reducedMotion&&victoryStart>=0){const f=clamp((t-victoryStart)/1300,0,1);if(f>0&&f<1){for(let j=0;j<28;j++){const vx=((j*.618033)%1-.5)*W*.72,yy=H*(.28+((j*.3467)%1)*.31)+H*(f*f*.27-f*.46),xx=W*.5+vx*(.6+f);c.save();c.globalAlpha=Math.sin(f*PI)*.92;c.translate(xx,yy);c.rotate(j+f*4);rect(c,-1.2,-2.6,2.4,5.2,[p[8],ticket[0],'#f4da93','#c5fbea'][j%4]);c.restore()}}}
  c.globalAlpha=1;
  }
  function hitTest(clientX,clientY){if(!layout||!lastMoves.length)return null;
  const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return null;
  const x=(clientX-b.left)*W/b.width,y=(clientY-b.top)*H/b.height;if(x<0||y<0||x>W||y>H)return null;
+ // Exact sign rectangles win over the nearest-circle fallback. An inactive
+ // sign never silently acts on a different neighbouring legal roof.
+ for(const b of lastSignBoxes)if(contains(b,x,y))return b.m||null;
  let best=null,dd=Infinity;const reach=Math.max(22,layout.s*.425);
- for(const m of lastMoves){const q=layout.xy(...m.target),dist=Math.hypot(x-q.x,y-q.y);if(dist<dd&&dist<=reach){dd=dist;best=m}}if(best)return best;for(const b of lastSignBoxes)if(Math.abs(x-b.x)<=b.w&&Math.abs(y-b.y)<=b.h)return b.m;return null
+ for(const m of lastMoves){const q=layout.xy(...m.target),dist=Math.hypot(x-q.x,y-q.y);if(dist<dd&&dist<=reach){dd=dist;best=m}}return best
  }
  return {resize,draw,hitTest,project(x,y){return layout?.xy(x,y)||null},destroy(){cached=null;layout=null;cacheLevel=null;lastMoves=[]}}
 }

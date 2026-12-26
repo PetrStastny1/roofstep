@@ -6,7 +6,7 @@ export const CREW_ROUTES=[0,2,7,18,36,54,72,90];
 export const utcDate=()=>new Date().toISOString().slice(0,10);
 export const integer=(v,lo,hi,d=lo)=>Number.isSafeInteger(v)&&v>=lo&&v<=hi?v:d;
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-export const emptyProgress=()=>({stars:{},best:{},legacyBest:{},assistedBest:{},challengeStars:{},challengeBest:{},challengeAssistedBest:{},dailyBest:{},dailyAssistedBest:{},endlessBest:0,endlessHighScore:0,endlessAssistedHighScore:0,totalDelivered:0,unlocked:0,challengeUnlocked:0,legacyFloor:0,unlockedThemes:[0],unlockedCharacters:[0],achievements:[]});
+export const emptyProgress=()=>({stars:{},best:{},legacyBest:{},previousV2Best:{},previousV2AssistedBest:{},previousV2ChallengeBest:{},previousV2ChallengeAssistedBest:{},assistedBest:{},challengeStars:{},challengeBest:{},challengeAssistedBest:{},dailyBest:{},dailyAssistedBest:{},endlessBest:0,endlessHighScore:0,endlessAssistedHighScore:0,totalDelivered:0,unlocked:0,challengeUnlocked:0,legacyFloor:0,unlockedThemes:[0],unlockedCharacters:[0],achievements:[]});
 export const settingsDefaults=(reducedMotion=false)=>({music:true,sfx:true,musicVolume:70,sfxVolume:80,reducedMotion,theme:0,character:0,tutorialSkipped:false,signalFoil:true});
 export function updateRewards(p,campaign){
  const total=Object.values(p.stars).reduce((a,b)=>a+b,0),wins=Object.keys(p.stars).length;
@@ -32,8 +32,14 @@ export function decodeSave(raw,campaign,legacyRouteIds,defaults){
  const ids=new Map(campaign.map((l,i)=>[l.id,i]));
  const fromLegacy=id=>{const m=/^route-(\d+)$/.exec(id);return m?legacyRouteIds[Number(m[1])-1]??id:id;};
  const mapId=id=>out.migrated?fromLegacy(id):id;
- for(const field of ['stars','challengeStars','best','legacyBest','assistedBest','challengeBest','challengeAssistedBest']){
+ for(const field of ['stars','challengeStars','best','legacyBest','assistedBest','challengeBest','challengeAssistedBest','previousV2Best','previousV2AssistedBest','previousV2ChallengeBest','previousV2ChallengeAssistedBest']){
   const star=field.endsWith('tars'),destination=out.migrated&&field==='best'?'legacyBest':field;for(const [id,v] of Object.entries(obj(p[field]))){const key=mapId(id);if(!ids.has(key))continue;const n=integer(v,1,star?3:1e6,0);if(n)q[destination][key]=star?Math.max(q[destination][key]||0,n):Math.min(q[destination][key]??Infinity,n);}
+ }
+ // 2.1 rebalances some existing route IDs. Retain earned stars/unlocks,
+ // but do not compare a move record on the previous board with the new par.
+ const revision21=x.v===3&&(!(Number.isInteger(x.revision))||x.revision<21);
+ if(revision21)for(const level of campaign)if(level.revisedIn21)for(const [field,archive] of [['best','previousV2Best'],['assistedBest','previousV2AssistedBest'],['challengeBest','previousV2ChallengeBest'],['challengeAssistedBest','previousV2ChallengeAssistedBest']]){
+  if(q[field][level.id]){q[archive][level.id]=Math.min(q[archive][level.id]??Infinity,q[field][level.id]);delete q[field][level.id];}
  }
  for(const field of ['dailyBest','dailyAssistedBest'])for(const [k,v] of Object.entries(obj(p[field])))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&integer(v,1,1e6,0))q[field][k]=v;
  for(const field of ['endlessBest','endlessHighScore','endlessAssistedHighScore','totalDelivered'])q[field]=integer(p[field],0,1e9,0);
@@ -58,7 +64,9 @@ export function decodeSave(raw,campaign,legacyRouteIds,defaults){
    else if(v.levelId&&ids.has(v.levelId))index=ids.get(v.levelId);
    if(index>=campaign.length)continue;
   }else if(out.migrated){path=[];if(!v.done)out.migrationNotice=true;}
-  out.slots[name]={index,levelId:campaign[index]?.id,seed:v.seed,path,done:v.done===true,assisted:v.assisted===true,runAssisted:v.runAssisted===true,startRunAssisted:v.startRunAssisted===true,spent:integer(v.spent,0,1e6,path.length),skin:integer(v.skin,0,7,null),energy:integer(v.energy,0,100,22),startEnergy:integer(v.startEnergy,0,100,22),score:integer(v.score,0,1e9,0),startScore:integer(v.startScore,0,1e9,0),failed:v.failed===true};
+  const revised=revision21&&['campaign','replay','challenge'].includes(name)&&campaign[index]?.revisedIn21&&!v.done;
+  if(revised){path=[];out.migrationNotice=true;}
+  out.slots[name]={index,levelId:campaign[index]?.id,seed:v.seed,path,routeUpdated:!!(revised||v.routeUpdated),done:v.done===true,assisted:!revised&&v.assisted===true,runAssisted:v.runAssisted===true,startRunAssisted:v.startRunAssisted===true,spent:revised?0:integer(v.spent,0,1e6,path.length),skin:integer(v.skin,0,7,null),energy:integer(v.energy,0,100,22),startEnergy:integer(v.startEnergy,0,100,22),score:integer(v.score,0,1e9,0),startScore:integer(v.startScore,0,1e9,0),failed:!revised&&v.failed===true};
  }
  }catch{return {...out,valid:false,progress:emptyProgress(),settings:{...defaults},slots:{}};}
  return out;

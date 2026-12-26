@@ -1,0 +1,412 @@
+{
+  "date": "2026-12-26T06:35:25.786Z",
+  "chromium": "158.0.8127.0",
+  "fixture": "extracted delivery archives",
+  "warning": "Real Chromium, local vendor API doubles or deliberately blocked URLs. No live SDK, ads, portal account, uploads or physical device.",
+  "testedFiles": {
+    "crazygames-basic": {
+      "game.js": "5422024c3ca2a3999ffa4820025de34431163ab917e4f459f7e63fb93539eef7",
+      "index.html": "e8ee4b3c04c701139bcd0d589ddebf305bb34ab768676ae3cf2d4bf29a4307a2",
+      "sdk-init.js": "f0e2250e402c9b5ec2ee3e46dc7833641a6369d5c2b806c49de8140c847d1875",
+      "style.css": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
+    },
+    "crazygames-full": {
+      "game.js": "474361e74f4cd5bfaeb90d37aecd9f4c3aaf65413ef3b8c905da4f522744054f",
+      "index.html": "e7fe52d441478929656e091290ed5320cc124c10730daa7cfcd9932f98785b5d",
+      "sdk-init.js": "f0e2250e402c9b5ec2ee3e46dc7833641a6369d5c2b806c49de8140c847d1875",
+      "style.css": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
+    },
+    "gamedistribution-test-only": {
+      "game.js": "f21cf32911febaa3b37ad29c3a15491bb11cc5e71fcb11f129b6813c31f18dc4",
+      "index.html": "bba27caebfdb54b5621c96a70993612e74241d244debea0d3270a56d7b02b6df",
+      "sdk-init.js": "cb4b3a935345ad4ca5231420392317914d642372c0f842aed1523b376f299c94",
+      "style.css": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
+    },
+    "itch": {
+      "game.js": "7f86a1c1866fc2782d0ec2cfe80e4a7b4b4231420297e192d66e774afc16b0ac",
+      "index.html": "0edd729cf05ae92b7fa5ecd4546cc797a5f03897f5c8a5af6c6aa2b6c2223d8e",
+      "style.css": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
+    },
+    "poki": {
+      "game.js": "ce11e1758f2cb82500d3286d9d72374975927ff68da75fc94e02fa966b391dd9",
+      "index.html": "e1eb35757b49e02b0ed4bf4f990ec06d209b93206d6d01fef5349358ffcfac77",
+      "sdk-init.js": "934de4022f10b64e2efad557bf47616f23ca528c0455806e879325b6782d9740",
+      "style.css": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
+    },
+    "standalone": {
+      "Roofstep.html": "4aea8e67895ca0b7c49f614921745a92f4d9cb447e4a518143b9be53cf4e9941"
+    },
+    "web": {
+      "game.js": "7f86a1c1866fc2782d0ec2cfe80e4a7b4b4231420297e192d66e774afc16b0ac",
+      "index.html": "809253636e00c5dedfae76a15615d9d4cfaa6484cb524a85bcd502578fec1d2d",
+      "style.css": "7aa4a47c0e42da817bec3b3ae04c1f00513ddfb62472255e4fc9d2dd1c5b23a2"
+    }
+  },
+  "runs": [
+    {
+      "dir": "standalone",
+      "variant": "reward-path",
+      "celebrationTest": "explicit skip",
+      "celebrationWaitMs": null,
+      "failedSDK": false,
+      "inIframe": false,
+      "observedStage": "none",
+      "sdkInterceptions": 0,
+      "optionalReward": "absent",
+      "calls": []
+    },
+    {
+      "dir": "web",
+      "variant": "reward-path",
+      "celebrationTest": "natural 1350ms celebration",
+      "celebrationWaitMs": 1362,
+      "failedSDK": false,
+      "inIframe": true,
+      "observedStage": "none",
+      "sdkInterceptions": 0,
+      "optionalReward": "absent",
+      "calls": []
+    },
+    {
+      "dir": "itch",
+      "variant": "reward-path",
+      "celebrationTest": "natural 1350ms celebration",
+      "celebrationWaitMs": 1354,
+      "failedSDK": false,
+      "inIframe": true,
+      "observedStage": "none",
+      "sdkInterceptions": 0,
+      "optionalReward": "absent",
+      "calls": []
+    },
+    {
+      "dir": "poki",
+      "variant": "reward-path",
+      "celebrationTest": "explicit skip",
+      "celebrationWaitMs": null,
+      "failedSDK": false,
+      "inIframe": true,
+      "observedStage": "none",
+      "sdkInterceptions": 1,
+      "optionalReward": "confirmed+no input leakage",
+      "calls": [
+        [
+          "init"
+        ],
+        [
+          "loaded"
+        ],
+        [
+          "measure",
+          "level",
+          "route-01",
+          "start"
+        ],
+        [
+          "measure",
+          "dispatch",
+          "first-action",
+          "interact"
+        ],
+        [
+          "play"
+        ],
+        [
+          "measure",
+          "level",
+          "route-01",
+          "complete"
+        ],
+        [
+          "stop"
+        ],
+        [
+          "measure",
+          "dispatch",
+          "first-delivery",
+          "interact"
+        ],
+        [
+          "reward"
+        ],
+        [
+          "measure",
+          "dispatch",
+          "continue",
+          "interact"
+        ]
+      ]
+    },
+    {
+      "dir": "crazygames-basic",
+      "variant": "reward-path",
+      "celebrationTest": "natural 1350ms celebration",
+      "celebrationWaitMs": 1332,
+      "failedSDK": false,
+      "inIframe": true,
+      "observedStage": "basic",
+      "sdkInterceptions": 1,
+      "optionalReward": "absent",
+      "calls": [
+        [
+          "init"
+        ],
+        [
+          "loading"
+        ],
+        [
+          "read",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "read",
+          "roofstep.dispatch.v2"
+        ],
+        [
+          "loaded"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "play"
+        ],
+        [
+          "percent",
+          0
+        ],
+        [
+          "stop"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ]
+      ]
+    },
+    {
+      "dir": "crazygames-full",
+      "variant": "reward-path",
+      "celebrationTest": "explicit skip",
+      "celebrationWaitMs": null,
+      "failedSDK": false,
+      "inIframe": true,
+      "observedStage": "full",
+      "sdkInterceptions": 1,
+      "optionalReward": "confirmed+no input leakage",
+      "calls": [
+        [
+          "init"
+        ],
+        [
+          "loading"
+        ],
+        [
+          "read",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "read",
+          "roofstep.dispatch.v2"
+        ],
+        [
+          "loaded"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "play"
+        ],
+        [
+          "percent",
+          0
+        ],
+        [
+          "stop"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "rewarded"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ]
+      ]
+    },
+    {
+      "dir": "gamedistribution-test-only",
+      "variant": "reward-path",
+      "celebrationTest": "natural 1350ms celebration",
+      "celebrationWaitMs": 1315,
+      "failedSDK": false,
+      "inIframe": true,
+      "observedStage": "TEST-ONLY",
+      "sdkInterceptions": 0,
+      "optionalReward": "TEST-ONLY explicit complete relay",
+      "calls": []
+    },
+    {
+      "dir": "poki",
+      "variant": "reward-path",
+      "celebrationTest": "natural 1350ms celebration",
+      "celebrationWaitMs": 1331,
+      "failedSDK": true,
+      "inIframe": true,
+      "observedStage": "none",
+      "sdkInterceptions": 1,
+      "optionalReward": "absent",
+      "calls": []
+    },
+    {
+      "dir": "crazygames-full",
+      "variant": "reward-path",
+      "celebrationTest": "natural 1350ms celebration",
+      "celebrationWaitMs": 1295,
+      "failedSDK": true,
+      "inIframe": true,
+      "observedStage": "full",
+      "sdkInterceptions": 1,
+      "optionalReward": "absent",
+      "calls": []
+    },
+    {
+      "dir": "poki",
+      "variant": "plain-next",
+      "celebrationTest": "next while celebrating; duplicated action while ad pending suppressed, 1450ms freeze",
+      "celebrationWaitMs": null,
+      "failedSDK": false,
+      "inIframe": true,
+      "observedStage": "none",
+      "sdkInterceptions": 1,
+      "optionalReward": "absent",
+      "calls": [
+        [
+          "init"
+        ],
+        [
+          "loaded"
+        ],
+        [
+          "measure",
+          "level",
+          "route-01",
+          "start"
+        ],
+        [
+          "measure",
+          "dispatch",
+          "first-action",
+          "interact"
+        ],
+        [
+          "play"
+        ],
+        [
+          "measure",
+          "level",
+          "route-01",
+          "complete"
+        ],
+        [
+          "stop"
+        ],
+        [
+          "measure",
+          "dispatch",
+          "first-delivery",
+          "interact"
+        ],
+        [
+          "commercial"
+        ],
+        [
+          "measure",
+          "dispatch",
+          "continue",
+          "interact"
+        ]
+      ]
+    },
+    {
+      "dir": "crazygames-full",
+      "variant": "plain-next",
+      "celebrationTest": "explicit next during celebration",
+      "celebrationWaitMs": null,
+      "failedSDK": false,
+      "inIframe": true,
+      "observedStage": "full",
+      "sdkInterceptions": 1,
+      "optionalReward": "absent",
+      "calls": [
+        [
+          "init"
+        ],
+        [
+          "loading"
+        ],
+        [
+          "read",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "read",
+          "roofstep.dispatch.v2"
+        ],
+        [
+          "loaded"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "play"
+        ],
+        [
+          "percent",
+          0
+        ],
+        [
+          "stop"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ],
+        [
+          "write",
+          "roofstep.dispatch.v3"
+        ]
+      ]
+    }
+  ],
+  "jsErrors": [],
+  "unapprovedRemoteRequests": []
+}

@@ -9,3 +9,17 @@ test('malformed saves load safe defaults',()=>{for(const bad of ['{broken',JSON.
 test('rating cap and challenge budget',()=>{assert.equal(ratingFor(4,4,false),3);assert.equal(ratingFor(4,4,true),2);assert.equal(ratingFor(100,4,true),1);assert.equal(challengeBudget(4),6)});
 
 test('legacy completion remains a legacy achievement, not a new city completion',()=>{const p=decodeSave({v:2,p:{stars:Object.fromEntries(Array.from({length:60},(_,i)=>['route-'+String(i+1).padStart(2,'0'),3])),achievements:['master','perfect'],unlocked:59}},campaign,mapping,d);assert.equal(Object.keys(p.progress.stars).length,60);assert.ok(p.progress.achievements.includes('legacy-master'));assert.ok(!p.progress.achievements.includes('master'));assert.ok(p.progress.unlocked>=mapping.indexOf(mapping[59]));});
+
+test('2.1 revised routes retain stars and archive each old move record, safely restart only changed slots',()=>{
+ const routes=campaign.map((l,i)=>({...l,revisedIn21:i===7}));
+ const previous={v:3,p:{stars:{'new-7':3,'new-8':2},best:{'new-7':4,'new-8':5},assistedBest:{'new-7':6},challengeBest:{'new-7':7},challengeAssistedBest:{'new-7':8},unlocked:9},slots:{campaign:{index:7,levelId:'new-7',seed:'',path:[[1,0,2]],assisted:true,spent:3},replay:{index:8,levelId:'new-8',seed:'',path:[[1,1,2]],assisted:true,spent:1}}};
+ const upgraded=decodeSave(previous,routes,mapping,d),p=upgraded.progress;
+ assert.equal(p.stars['new-7'],3);assert.equal(p.unlocked,9);
+ assert.equal(p.best['new-7'],undefined);assert.equal(p.best['new-8'],5);
+ assert.equal(p.previousV2Best['new-7'],4);assert.equal(p.previousV2AssistedBest['new-7'],6);assert.equal(p.previousV2ChallengeBest['new-7'],7);assert.equal(p.previousV2ChallengeAssistedBest['new-7'],8);
+ assert.deepEqual(upgraded.slots.campaign.path,[]);assert.equal(upgraded.slots.campaign.spent,0);assert.equal(upgraded.slots.campaign.assisted,false);assert.equal(upgraded.slots.campaign.routeUpdated,true);
+ assert.equal(upgraded.migrationNotice,true);assert.deepEqual(upgraded.slots.replay.path,[[1,1,2]]);assert.equal(upgraded.slots.replay.assisted,true);
+ p.best['new-7']=11;
+ const again=decodeSave({v:3,revision:21,p,slots:upgraded.slots},routes,mapping,d);
+ assert.deepEqual(again.progress,p);assert.equal(again.migrationNotice,false);assert.equal(again.slots.campaign.routeUpdated,true);
+});

@@ -44,6 +44,63 @@
  .settings-panel .volume-row{gap:4px}.settings-panel .volume-row input{width:clamp(54px,9vw,95px);flex-shrink:1}.settings-panel .volume-row>span{max-width:38%}
  .settings-panel .btn.wide{margin:4px 0}.settings-panel .save-note+.btn.wide{grid-column:1/-1}
 }
+
+/* V2.1: triumphant scene first, details alongside. Neither panel covers playable art.
+   The short win banner occupies existing HUD space; its controls always take a new gesture. */
+.roof-app{--result-dock:min(40%,430px);--result-row:clamp(235px,48vh,342px)}
+.roof-app[data-screen=result][data-celebrating=true] .canvas-station{bottom:calc(var(--mh) + var(--fh) + var(--sb))}
+.roof-app[data-screen=result][data-celebrating=false] .canvas-station{right:calc(var(--result-dock) + var(--sr));bottom:var(--sb)}
+.roof-app[data-screen=result] .result-routebar{z-index:2;gap:8px;padding-inline:max(12px,var(--sl)) max(12px,var(--sr))}
+.result-routebar .win-ribbon{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:clamp(14px,2.1vw,20px);font-weight:850;color:#24574c}.result-routebar .win-ribbon .ico{border-radius:50%;background:#286c59;color:#fff4d7;padding:3px}
+.celebration-summary,.celebration-foot{position:absolute;bottom:0;height:calc(var(--fh) + var(--sb));padding-bottom:var(--sb);display:flex;align-items:center;background:#284f50;color:#fff1cf}
+.celebration-summary{left:0;right:50%;gap:8px;padding-inline:max(9px,var(--sl)) 6px;justify-content:center;flex-wrap:wrap;align-content:center;column-gap:8px;row-gap:2px;box-shadow:0 -1px 0 #173f42}
+.celebration-summary h1{font-size:clamp(14px,2.25vw,25px);line-height:1.04;margin:0;font-weight:900;color:#fff4d8;white-space:normal}
+.celebration-summary small{font-size:11px;color:#dce7b9}
+.celebration-summary .stars svg{width:clamp(15px,2.5vw,25px);height:clamp(15px,2.5vw,25px)}.celebration-summary .stars i:not(.dim){color:#ffc450;animation:win-star-pop .4s cubic-bezier(.16,.78,.26,1.3) both}.celebration-summary .stars i:nth-child(2){animation-delay:.11s}.celebration-summary .stars i:nth-child(3){animation-delay:.22s}.celebration-summary .stars i.dim{color:#7b9184}
+@keyframes win-star-pop{0%{transform:translateY(7px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.celebration-foot{right:0;left:50%;padding-inline:6px max(9px,var(--sr));gap:7px;justify-content:flex-end;box-shadow:0 -1px 0 #173f42}
+.celebration-foot .btn{min-height:44px;font-size:clamp(12px,1.6vw,16px);padding:4px 10px;justify-content:center}
+.celebration-foot .primary{flex:1}
+.celebration-foot .celebrate-skip{border:1px solid #90ab91;background:#3c6462;color:#fff4d8}
+.celebration-foot .btn svg{width:19px;height:19px}
+.roof-app[data-screen=result][data-celebrating=false] .result-wrap{position:absolute;inset:calc(var(--hh) + var(--st)) var(--sr) var(--sb) auto;width:var(--result-dock);height:auto;padding:6px;overflow:hidden;align-items:stretch;justify-content:stretch;background:#d7cba8;border-left:1px solid #a29775;pointer-events:auto}
+.roof-app[data-screen=result] .receipt{width:100%;height:100%;max-height:100%;padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:6px;animation:receipt-ready .23s ease-out both}
+@keyframes receipt-ready{from{opacity:.45}to{opacity:1}}
+.receipt-main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 9px 5px}
+.receipt-main .receipt-stripe{margin-bottom:5px;height:4px}
+.receipt-main .receipt-head h1{font-size:clamp(17px,2.2vw,29px);line-height:1.05;margin:3px 0}
+.receipt-main .receipt-head .eyebrow{font-size:11px}
+.receipt-main .receipt-sigil{width:35px;height:35px}.receipt-main .receipt-sigil .seal{width:28px;height:28px}
+.receipt-main .award-line{margin:5px 0;padding:4px 0}
+.receipt-main .award-line .stars svg{width:23px;height:23px}
+.receipt-main .result-numbers strong{font-size:20px}
+.receipt-main .unlock-ribbon{margin-top:7px;padding:4px 6px}
+.receipt-main .unlock-ribbon b{font-size:12px}
+.receipt-main .prize-track{margin:7px 0 2px;padding:4px 5px 7px}
+.receipt-main .prize-track strong{font-size:12px}
+.receipt-controls{flex:none;padding:4px 6px 0;background:#f9ecd0;border-top:1px solid #bba97e;display:flex;flex-direction:column;justify-content:center}
+.receipt-controls .result-actions{margin-top:0;gap:5px}
+.receipt-controls .result-actions .btn{min-height:44px;font-size:13px;padding:4px 8px;white-space:normal}
+.receipt-controls .result-actions .btn svg,.receipt-controls .receipt-links .btn svg{width:18px;height:18px}
+.receipt-controls .receipt-links .btn{font-size:12px;min-height:44px;padding:3px 6px}
+.receipt-controls .reward-ad{margin-top:4px;font-size:11px}
+.receipt-controls .receipt-links{gap:2px}
+@media(min-aspect-ratio:4/5) and (max-width:680px){
+ .celebration-foot,.celebration-summary{padding-inline:6px}
+ .celebration-summary small,.celebration-foot .btn .ico{display:none}
+ .celebration-foot .btn{padding-inline:7px}
+ .roof-app{--result-dock:43%}
+ .receipt-controls .result-actions .secondary svg{display:none}
+}
+@media(max-aspect-ratio:4/5){
+ .roof-app[data-screen=result][data-celebrating=false] .canvas-station{right:var(--sr);bottom:calc(var(--result-row) + var(--sb))}
+ .roof-app[data-screen=result][data-celebrating=false] .result-wrap{inset:auto var(--sr) var(--sb) var(--sl);width:auto;height:var(--result-row);padding:4px 6px;border-left:0;border-top:1px solid #988b69}
+ .celebration-summary{left:0;right:0;bottom:calc(var(--fh) + var(--sb));height:var(--mh);padding:5px 8px;border-bottom:1px solid #426563;justify-content:center;flex-wrap:nowrap}
+ .celebration-summary h1{font-size:clamp(15px,4.2vw,23px)}
+ .celebration-summary .stars svg{width:22px;height:22px}
+ .celebration-summary small{display:none}
+ .celebration-foot{left:0;right:0;justify-content:center;padding-inline:max(8px,var(--sl)) max(8px,var(--sr))}
+}
 </style></head>
 <body><main id="app"></main><noscript>Roofstep needs JavaScript to run.</noscript><script>(()=>{"use strict";const M={
 "src/engine.mjs":function(__load) {
@@ -278,10 +335,33 @@ const atlasRows=[
 
 return {atlasRows:atlasRows};
 },
+"src/sunpier-v21.mjs":function(__load) {
+// Curated, fixed Sunpier balance revision. Each row is a stable route ID,
+// strategic focus, EN/CS brief, literal roofprint, initial ends, rider tickets
+// and an exact shortest landing sequence in base-36 cells. The old atlas
+// stays frozen for deterministic side-mode relief & historical save migration.
+const sunpierRevisions=[
+["route-06","fork","Pick up the second fare before dropping off the first.","Než vysadíte prvního kurýra, naberte druhého.","###./####/#.##/..##","b7","b6,f0","afa6510"],
+["route-07","queue","Three tickets, two seats. Consider which courier should wait.","Tři jízdenky, dvě místa. Zvažte, který kurýr má počkat.","####/####/##../##..","12","1c,34,58","63615498c"],
+["atlas-1-09","relay","Bring another courier along before the first drop-off.","Před prvním výstupem přiberte dalšího kurýra.","####/####/.##./.#..","12","16,0d,a7","5056a7a9d"],
+["route-08","queue","A nearby drop-off might be the wrong first job.","Blízký výstup nemusí být nejlepší první úkol.","###./####/##.#/##..","26","25,1b,9c","167b62598c"],
+["atlas-1-12","queue","Use the jetty to combine two trips between its wings.","Spojte dvě jízdy mezi křídly dlouhého mola.","##../##../####/..##/..##","fe","49,1b,50","a95405149aeb"],
+["atlas-1-13","relay","Line up the two arch deliveries and the crossing fare.","Slaďte dvě doručení u oblouku a jízdu skrz něj.","####/####/####/##..","ba","46,c3,19","651498c95623"],
+["route-09","split","Serve the coastal stop, then collect the two upstairs fares.","Obslužte pobřežní zastávku, potom vyzvedněte dva kurýry nahoře.",".###/####/###./.##.","95","64,3e,2d","61496236598de"],
+["atlas-1-15","queue","Choose the far-wing pickup before crossing the narrow waist.","Před průchodem úžinou vyberte nástup ve vzdáleném křídle.","##../####/.###/..##","95","9b,6e,0f","41056ab69ef"],
+["route-10","relay","Plan the two marina pickups before the short trip ashore.","Naplánujte dvojici nástupů v marině před krátkou jízdou na břeh.","..##/.###/####/###./##..","c8","ad,2g,39","95623659adcg"],
+["atlas-1-17","queue","Leave a seat free while serving the far courtyard.","Při obsluze vzdáleného nádvoří nechte jedno místo volné.","###./####/####/.###","84","b1,75,f0","59a6725abfa6510"],
+["atlas-1-18","queue","Four deliveries, two seats. Group the beacon jobs in pairs.","Čtyři zásilky, dvě místa. Spojte úkoly u majáku do dvojic.","####/####/##.#/####/.##.","c8","c9,id,50,hb","dheifbeid98450"]
+];
+
+return {sunpierRevisions:sunpierRevisions};
+},
 "src/levels.mjs":function(__load) {
 const {solve} = __load("src/engine.mjs");
 
 const {atlasRows} = __load("src/atlas-v2.mjs");
+
+const {sunpierRevisions} = __load("src/sunpier-v21.mjs");
 
 /** Fixed, bilingual contract atlas. The manuscript stores target sequences
  * in base 36 (largest grid <36 cells); the moving pin follows cell parity.
@@ -302,7 +382,15 @@ const unpackV2=(row,i)=>{
  const brief={en:idea,cs:ukol};
  return {id,district,number:i+1,worldNumber:atlasRows.slice(0,i+1).filter(r=>r[0]===district).length,title:{en,cs},brief,designProblem:brief,focus,originalRoute,w,h,anchors,start:[...start].map(xy),riders:tickets.split(',').map((t,j)=>({id:'r'+j,symbol:j,from:xy(t[0]),to:xy(t[1])})),par:solution.length,parType:'optimal',solution};
 };
-const campaign=atlasRows.map(unpackV2);
+// Do not change the rs2 procedural pool: even a revised campaign geometry
+// must not change an existing Daily/Endless relief seed or saved journal.
+const campaignV20=atlasRows.map(unpackV2);
+const sunpierById=new Map(sunpierRevisions.map(revision=>[revision[0],revision]));
+const campaign=atlasRows.map((row,i)=>{
+ const r=sunpierById.get(row[1]);if(!r)return campaignV20[i];
+ const [,focus,en,cs,shape,start,tickets,path]=r;
+ return {...unpackV2([row[0],row[1],row[2],row[3],en,cs,focus,shape,start,tickets,{},path,null],i),revisedIn21:true};
+});
 const campaignMeta=Object.freeze({
  version:2,routeCount:campaign.length,maxStars:campaign.length*3,worldCount:districts.length,
  worlds:districts.map(d=>{const levels=campaign.filter(l=>l.district===d.id),start=campaign.indexOf(levels[0]);return Object.freeze({id:d.id,start,count:levels.length,last:start+levels.length-1,levels:levels.map(l=>l.id)});})
@@ -356,7 +444,7 @@ function fitter(tier,district,rng){
  return {...level,par:proof.moves.length,parType:'optimal',solution:proof.moves,recipe:'courtyards'};
 }
 function fallback(district,tier,rng){
- const variants=campaign.filter(l=>l.district===district&&l.par>=Math.min(6,2+tier)),l=variants[Math.floor(rng()*variants.length)];
+ const variants=campaignV20.filter(l=>l.district===district&&l.par>=Math.min(6,2+tier)),l=variants[Math.floor(rng()*variants.length)];
  const mx=rng()>.5,my=rng()>.5,ax=rng()>.5;
  const pos=p=>{const x=mx?l.w-1-p[0]:p[0],y=my?l.h-1-p[1]:p[1];return ax?[y,x]:[x,y]};
  const dir={N:[0,-1],S:[0,1],W:[-1,0],E:[1,0]};
@@ -421,7 +509,7 @@ function rr(c,x,y,w,h,r,fill,stroke,lw=1){
 }
 function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function grad(c,x,y,xx,yy,stops){const g=c.createLinearGradient(x,y,xx,yy);for(let i=0;i<stops.length;i++)g.addColorStop(i/(stops.length-1),stops[i]);return g}
-function glow(c,x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#00000000');rect(c,x-r,y-r,2*r,2*r,g)}
+function glow(c,x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');rect(c,x-r,y-r,2*r,2*r,g)}
 function bolt(c,x,y,r=1.5){circ(c,x,y+.55,r+.45,'#344442');circ(c,x,y,r,'#c89d60');circ(c,x-r*.28,y-r*.31,r*.37,'#ffdea0')}
 function metal(c,x,y,w,h){rr(c,x,y+1,w,h,1.3,'#334449');rr(c,x,y,w,h,1.3,grad(c,x,y,x,y+h,['#ddbc86','#7e7159','#a58c64']))}
 function finial(c,x,y,h,s=1){line(c,x,y,x,y-h,'#333f49',2*s);line(c,x-1*s,y-1*s,x-1*s,y-h+1*s,'#ceb584',.8*s);circ(c,x,y-h,1.4*s,'#e3c484')}
@@ -731,34 +819,82 @@ function socket(c,x,y,s,iso,active,hint,hover,tm,locked,occupied){
  }
  c.restore()
 }
-// The ticket itself is a die-cut enamel pennant on a separate short pole.
-// Side cut and inner outline keep it legible with or without color.
-function marker(c,x,y,s,syms,done,tm){
- if(!syms.length)return;
- c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';
- const n=syms.length,ww=n*14+4, yy=-18;
- ell(c,2,1.2,4.8,1.65,'#30434c70');metal(c,-2,-1,4,2);
- line(c,0,-1,0,yy-5,'#293c43',2.4);line(c,-.55,-1,-.55,yy-5,'#e9c99a',.85);
- c.save();c.translate(-ww*.5,yy);path(c,[0,-6,ww-2,-6,ww,-3,ww,6,ww-2,7,0,7,-2,4,-2,-3],done?'#5c7975':'#243b43','#f1d3a0',1.15);
- for(let i=0;i<n;i++)ticketMark(c,6+i*14,.35,4.6,syms[i],done?'#acc6ad':ticket[syms[i]%6]);c.restore();
- circ(c,0,yy-7.7,1.4,done?'#cdf1ae':'#ffce87');
- c.restore()
+// Reserve two separated rows of every roof's square interaction cell. At normal
+// mobile spacing the plates are >=22 CSS px wide; on the rarer compound roofs
+// they share the lower band without approaching the neighbouring grid point.
+// This layout is also the source of truth for marker hit testing.
+function roofSignLayout(x,y,s,destinationCount,ruleCount){
+ const edge=s*.455, gap=Math.min(3,s*.045), available=2*edge;
+ const markerH=Math.min(s*.34,clamp(s*.25,21,34));
+ const markerW=Math.min(available,markerH*(.4+.84*destinationCount));
+ const destination=destinationCount>0?{x:x+edge-markerW/2,y:y-edge+markerH/2,w:markerW,h:markerH}:null;
+ const w=ruleCount?Math.min(clamp(s*.335,24,36),(available-gap*(ruleCount-1))/ruleCount):0;
+ const h=Math.min(s*.34,w*.88), start=x-(ruleCount*(w+gap)-gap)/2+w/2;
+ const rules=Array.from({length:ruleCount},(_,i)=>({x:start+i*(w+gap),y:y+edge-h/2,w,h}));
+ return {destination,rules};
 }
-// Mechanical signs use pictograms only. Channel identifiers are encoded with the
-// number of slots and alternator polarity rather than microscopic canvas text.
-function ruleBadge(c,x,y,unit,a,state,blocked,d){
+function contains(box,x,y){return Math.abs(x-box.x)<=box.w*.5&&Math.abs(y-box.y)<=box.h*.5}
+function overlap(a,b,padding=1){return Math.max(0,(a.w+b.w)*.5+padding-Math.abs(a.x-b.x))*Math.max(0,(a.h+b.h)*.5+padding-Math.abs(a.y-b.y))}
+// Dark enamel, ivory rim and a die-cut matching emblem. Aboard flags get a
+// double frame and a little pointer within their own box, not over another roof.
+function marker(c,box,syms,done,aboard){
+ if(!syms.length)return;
+ const {x,y,w,h}=box,u=h/20,n=syms.length;
+ c.save();c.translate(x,y);c.lineJoin='round';
+ const rim=aboard?'#fff5b0':'#eed6b0',fill=done?'#476969':'#203943',k=Math.max(1.3,1.35*u);
+ path(c,[-w/2,-h/2+k,w/2-k*1.6,-h/2,w/2,-h/2+k*1.6,w/2,h/2-k*1.6,w/2-k*1.6,h/2,-w/2,h/2],fill,'#263b42',3*k);
+ path(c,[-w/2+k*.5,-h/2+k*.5,w/2-k*1.6,-h/2+k*.5,w/2-k*.5,-h/2+k*1.6,w/2-k*.5,h/2-k*1.6,w/2-k*1.6,h/2-k*.5,-w/2+k*.5,h/2-k*.5],null,rim,1.25*k);
+ let radius=Math.min(.33*h,(w-5)/(2*n));
+ for(let i=0;i<n;i++)ticketMark(c,(i-(n-1)/2)*(w-4)/n,0,radius,syms[i],done?'#c3d6c6':ticket[syms[i]%6]);
+ if(aboard){const dx=w*.5-k*3;path(c,[dx-k*1.9,-h*.5+k,dx+k*1.9,-h*.5+k,dx,-h*.5+k*3.4],'#ffec9c');}
+ if(done){let dx=w*.5-k*2.7,dy=h*.5-k*2.7;path(c,[dx-k,dy,dx-k*.3,dy+k*.72,dx+k*1.1,dy-k*.75],null,'#f3ffe5',k,false)}
+ c.restore();
+}
+// The metal plates keep the same icon vocabulary, now with full silhouettes,
+// heavy rounded strokes and a second signal independent of color (open shackle,
+// closed shackle, filled gate teeth, directional arrow and split phase clock).
+function ruleBadge(c,box,a,state,blocked){
  const typ=a.gate!=null?'gate':a.oneWay?'one':a.phase!=null?'phase':a.toggle?'toggle':a.unless?'unless':a.switch?'switch':a.needs?'needs':null;
- if(!typ)return; c.save();c.translate(x,y);c.scale(unit,unit);const ink=blocked?'#ffc0a3':'#d7f0cc';
- rr(c,-8,-7.3,16,14.6,2.4,'#293f48','#f1d8a2',1.05); c.lineJoin='round';c.lineCap='round';
- if(typ==='one'){c.rotate(({E:0,S:1,W:2,N:3})[a.oneWay]*PI/2);path(c,[-5,-1.7,.3,-1.7,.3,-4.7,5.25,0,.3,4.7,.3,1.7,-5,1.7],ink)}
- else if(typ==='phase'){circ(c,0,0,4.9,null,ink,1.15);c.beginPath();c.moveTo(0,0);c.arc(0,0,3.8,a.phase===0?-PI/2:PI/2,a.phase===0?PI/2:PI*1.5);c.closePath();c.fillStyle=ink;c.fill();line(c,0,-4,0,4,ink,.7)}
- else if(typ==='switch'||typ==='toggle'){let active=state.switches.includes(a.switch||a.toggle);line(c,-5,3.8,5,3.8,ink,2);line(c,-1,2.9,active?3.5:-3.8,-3.3,ink,2);circ(c,active?3.5:-3.8,-3.3,1.9,ink);
- if(typ==='toggle'){circ(c,-5,-4,1.15,active?'#6c827e':'#f8bc6d');circ(c,5,-4,1.15,active?'#9df3cf':'#647879')}else{const k=a.switch==='B'?2:1;for(let i=0;i<k;i++)line(c,3+i*2,-4,3+i*2,-1,ink,1)}}
- else if(typ==='needs'||typ==='unless'){let open=!blocked;c.beginPath();c.arc(open?2.4:0,-1.9,3.1,PI,TAU);c.strokeStyle=ink;c.lineWidth=1.6;c.stroke(); rr(c,-4.6,-1.7,9.2,6.8,1.3,ink);const id=a.needs||a.unless;
- if(id==='T'){if(typ==='unless')line(c,-2,1.7,2,1.7,'#33444a',1.2);else{line(c,0,.25,0,3.2,'#33444a',1.2);line(c,-2,1.7,2,1.7,'#33444a',1.2)}}
- else for(let j=0;j<(id==='B'?2:1);j++)line(c,(id==='B'?-1.4:0)+j*2.7,.3,(id==='B'?-1.4:0)+j*2.7,3.3,'#33444a',1.4)}
- else {const open=!blocked;rr(c,-5,-1.4,10,6.8,1.4,ink);c.beginPath();c.arc(open?2.3:0,-1.7,3.15,PI,TAU);c.strokeStyle=ink;c.lineWidth=1.65;c.stroke(); const n=clamp(a.gate||1,1,4);for(let i=0;i<n;i++)circ(c,(i-(n-1)/2)*2.3,1.9,1.03,'#374c4a')}
- c.restore()
+ if(!typ)return; const {x,y,w,h}=box;
+ c.save();c.translate(x,y);c.scale(w/24,h/21.12);c.lineJoin='round';c.lineCap='round';
+ const ink=blocked?'#ffc6ad':'#f1ffdf',inset='#263b43';
+ rr(c,-12,-10.56,24,21.12,3.8,'#293f48','#263941',1.8);rr(c,-11,-9.6,22,19.2,3.1,null,blocked?'#f0ab88':'#d7eac3',1.25);
+ if(typ==='one'){
+ c.rotate(({E:0,S:1,W:2,N:3})[a.oneWay]*PI/2);path(c,[-7.5,-2.7,0,-2.7,0,-6.9,8.2,0,0,6.9,0,2.7,-7.5,2.7],ink);
+ }else if(typ==='phase'){
+ circ(c,0,0,7.15,null,ink,1.7);c.beginPath();c.moveTo(0,0);c.arc(0,0,5.25,a.phase===0?-PI/2:PI/2,a.phase===0?PI/2:PI*1.5);c.closePath();c.fillStyle=ink;c.fill();line(c,0,-5,0,5,ink,1.25);
+ }else if(typ==='switch'||typ==='toggle'){
+ let active=state.switches.includes(a.switch||a.toggle);line(c,-7,5.1,7,5.1,ink,2.5);line(c,-1.3,3.9,active?5.2:-5.2,-4.7,ink,2.5);circ(c,active?5.2:-5.2,-4.7,2.1,ink);
+ if(typ==='toggle'){circ(c,-7,-5.7,1.7,active?'#738783':'#ffc080');circ(c,7,-5.7,1.7,active?'#aff7db':'#738783')}
+ else{const k=a.switch==='B'?2:1;for(let i=0;i<k;i++)line(c,4.4+i*2.3,-4.7,4.4+i*2.3,-1.1,ink,1.65)}
+ }else{
+ // Enlarge the lock body and use the gap in the shackle to signal open/closed.
+ const open=!blocked;c.beginPath();c.arc(open?2.75:0,-2.5,4.7,PI,TAU);c.strokeStyle=ink;c.lineWidth=2.1;c.stroke();
+ if(!open)line(c,-4.7,-2.5,-4.7,.1,ink,2.1);else line(c,7.45,-2.5,7.45,-.95,ink,2.1);
+ rr(c,-7,-1.65,14,9,1.45,ink);
+ if(typ==='gate'){
+ const n=clamp(a.gate||1,1,6),sp=Math.min(3.5,12/n);for(let i=0;i<n;i++)circ(c,(i-(n-1)/2)*sp,2.85,Math.min(1.3,sp*.36),inset);
+ }else{const id=a.needs||a.unless;
+ if(id==='T'){line(c,-3,2.7,3,2.7,inset,2);if(typ!=='unless')line(c,0,.4,0,5,inset,2)}
+ else for(let j=0;j<(id==='B'?2:1);j++)line(c,(id==='B'?-1.8:0)+j*3.6,.6,(id==='B'?-1.8:0)+j*3.6,5,inset,2.05)}
+ }
+ c.restore();
+}
+// Separate the courier's identity stamp from its body. The stable pose prefers
+// overhead; other nearby positions keep a ticket clear of mechanical plates.
+// A short tether preserves the association if a busy roof needs a side stamp.
+function courierStamp(c,q,s,size,busy,W,H){
+ const edge=clamp(size*18,16,30),head={x:q.x,y:q.y-size*19};
+ const cand=[[q.x,q.y-size*27],[q.x-edge*.68,q.y-size*22],[q.x+edge*.68,q.y-size*22],[q.x-edge*.8,q.y-size*10.4],[q.x+edge*.8,q.y-size*10.4],[q.x,q.y+edge*.87]];
+ for(const r of [edge*.96,edge*1.35])for(let i=0;i<8;i++){const a=i*TAU/8-PI/2;cand.push([head.x+Math.cos(a)*r,head.y+Math.sin(a)*r])}
+ let best=null,score=Infinity;
+ for(const [x,y] of cand){const box={x,y,w:edge,h:edge*.88};if(x-edge*.5<1||x+edge*.5>W-1||y-box.h*.5<1||y+box.h*.5>H-1)continue;
+ const cl=busy.reduce((a,b)=>a+overlap(box,b,1.1),0)+Math.hypot(x-head.x,y-head.y)*.035;
+ if(cl<score){score=cl;best=box}}
+ if(!best)best={x:clamp(head.x,edge/2,W-edge/2),y:clamp(head.y-edge,edge/2,H-edge/2),w:edge,h:edge*.88};
+ if(Math.hypot(best.x-head.x,best.y-head.y)>size*11){line(c,head.x,head.y,best.x,best.y,'#294247',2);line(c,head.x,head.y,best.x,best.y,'#ffe5ae',.75)}
+ rr(c,best.x-best.w*.5,best.y-best.h*.5,best.w,best.h,Math.max(2,edge*.18),'#20343d','#fff0c7',1.2);
+ ticketMark(c,best.x,best.y,edge*.325,q.sym,ticket[q.sym%6]);busy.push(best);
 }
 function courier(c,x,y,size,symbol,tm,walk,variant,dir=1){
  c.save();c.translate(x,y);c.scale(size,size);c.lineJoin='round';c.lineCap='round';
@@ -783,8 +919,6 @@ function courier(c,x,y,size,symbol,tm,walk,variant,dir=1){
   else {path(c,[-3.9,-16,-4.2,-19.8,-1.8,-18.2,-.2,-21.2,1.5,-18.4,3.9,-19.9,3.2,-15.9],'#efc85f','#826940',.65);circ(c,0,-17.6,.65,'#d87763')}
  }else if(variant%4===2){ell(c,-.2,-16.3,3.55,2.25,'#b67e68');rr(c,-3.7,-16,7.3,1.15,.55,'#e0c3a3');circ(c,-1,-18.7,1.1,'#d7be95')}
  else{ell(c,-.5,-16.4,3.8,1.9,variant%4===3?'#293949':'#637579','#374b51',.65);path(c,[-3.8,-16.2,3.3,-16.1,5.1,-15.5,4.8,-15.1,-3.7,-15.3],variant%4===3?'#e4be66':'#4c575c');if(variant%4===1){circ(c,-.4,-15.9,1.23,'#c7ab73');circ(c,2,-15.9,1.05,'#b6d2c8')}else{circ(c,1.8,-16.7,.6,'#edc081')}}
- // Hand-stamped dispatch tag: the matching geometric emblem is readable without scarf color.
- rr(c,-5.7,-31.0,11.4,10.2,2.2,'#20343d','#fff0c7',.85);ticketMark(c,0,-25.9,3.9,symbol,col);
  c.restore()
 }
 function drawBridge(c,p0,p1,s,theme,progress,moving){
@@ -860,7 +994,7 @@ function createRenderer(canvas){
  }
  function draw(state,opts={}){
  if(!state||!state.level){lastMoves=[];return} if(W===1||H===1)resize();
- const level=state.level;if(cacheLevel!==level||cacheKey!==level.id){setup(level);previousState=null;lastWon=false;victoryStart=-1;deliveryStart=-1;lastMoveKey=''}
+ const level=state.level;if(cacheLevel!==level||cacheKey!==level.id){const newLevel=cacheKey!==level.id||previousState?.level!==level;setup(level);if(newLevel){previousState=null;lastWon=false;victoryStart=-1;deliveryStart=-1;lastMoveKey=''}}
  const {s,iso,xy,d,seed,p,centers}=layout;const t=Number.isFinite(opts.time)?opts.time:performance.now(),tm=opts.reducedMotion?0:t;runtime=t;
  const anim=opts.anim, raw=anim?clamp(anim.progress,0,1):1, pp=raw*raw*(3-2*raw);
  let drawR=opts.reducedMotion||!anim?state.riders:anim.from.riders;
@@ -876,7 +1010,7 @@ function createRenderer(canvas){
  }
  const currentMove=level.id+'#'+state.moves+'#'+state.delivered;
  if(previousState&&state.moves<previousState.moves){deliveryStart=-1;victoryStart=-1;lastMoveKey=''}
- if(previousState&&state.delivered>previousState.delivered){deliveryPoints=state.riders.filter(r=>r.status==='done'&&previousState.riders.find(o=>o.id===r.id)?.status!=='done').map(r=>({...xy(...r.to),symbol:r.symbol}));deliveryStart=t+(anim&&!opts.reducedMotion?Math.max(0,1-raw)*245:0);lastMoveKey=currentMove}
+ if(previousState&&state.delivered>previousState.delivered){deliveryPoints=state.riders.filter(r=>r.status==='done'&&previousState.riders.find(o=>o.id===r.id)?.status!=='done').map(r=>({to:r.to,symbol:r.symbol}));deliveryStart=t+(anim&&!opts.reducedMotion?Math.max(0,1-raw)*245:0);lastMoveKey=currentMove}
  if(state.won&&!lastWon)victoryStart=t+(anim&&!opts.reducedMotion?Math.max(0,1-raw)*250:0);lastWon=state.won;previousState=state;
  c.setTransform(1,0,0,1,0,0);c.drawImage(cached,0,0);c.setTransform(dpr,0,0,dpr,0,0);
  if(!opts.reducedMotion){
@@ -885,7 +1019,7 @@ function createRenderer(canvas){
  }
  ambientCity(c,W,H,d,tm,!!opts.reducedMotion);
  const restoration=clamp(Number(opts.restoration)||0,0,1);if(restoration>0){for(let j=0;j<centers.length;j++){if((j+.15)/centers.length>restoration)break;const q=centers[j],z=hash(q.a.x+','+q.a.y),yy=q.y+s*(.392+(z%3)*.008);rr(c,q.x-s*.055,yy,Math.max(1.7,s*.027),Math.max(2.6,s*.036),.6,'#ffe1a0');rr(c,q.x+s*.065,yy,Math.max(1.7,s*.027),Math.max(2.6,s*.036),.6,'#ffe1a0')}}
- lastSignBoxes=[];const visibleLegal=anim&&raw<.95?[]:legal;
+ lastSignBoxes=[];const signals=[];const visibleLegal=anim&&raw<.95?[]:legal;
  const hover=opts.hover,hint=opts.hint;
  for(const m of visibleLegal){const marked=same(hint?.target,m.target)||same(hover?.target,m.target);projectedArc(c,visualState,m,xy,s,iso,tm,marked,opts.reducedMotion);if(marked){const pv=xy(...m.pivot),to=xy(...m.target);c.save();c.strokeStyle='#664b27';c.lineWidth=3.0;c.setLineDash([4,4]);line(c,pv.x,pv.y,to.x,to.y,'#6d572b9c',2);c.restore();circ(c,pv.x,pv.y,Math.max(7,s*.114),null,'#fff2b7',2)}}
  for(const {x,y,a,i} of centers){
@@ -894,11 +1028,10 @@ function createRenderer(canvas){
  socket(c,x,y,s,iso,active,same(hint?.target,pos),same(hover?.target,pos),tm,blocked,occupied);
  const signR=visualState.riders.filter(r=>same(r.to,pos)),undel=signR.filter(r=>r.status!=='done');
  if(signR.some(r=>r.status==='done')){const rrng=rng(hash(d+'/'+a.x+'/'+a.y)^seed);rrng();const hh=lerp(26.5,33.6,rrng());glow(c,x,y+(hh+11)*.01*s*iso,s*.21,'#ffcf6d4d');for(let j=-1;j<2;j++){const wx=x+s*j*.072,wy=y+(hh+7)*.01*s*iso;ell(c,wx,wy,s*.012,s*.017,'#ffe9a7')}}
- if(signR.length){const vs=clamp(s/78,.94,1.79), sign=undel.length?undel:signR;
- const sx=x+s*.225,sy=y-s*.09;marker(c,sx,sy,vs,sign.map(r=>r.symbol),!undel.length,tm);if(sign.some(r=>r.status==='aboard')){const rr=7*vs,py=sy-28*vs;path(c,[sx-rr*.53,py-2.8*vs,sx,py+.7*vs,sx+rr*.53,py-2.8*vs],null,'#253f41',3.3,false);path(c,[sx-rr*.53,py-2.8*vs,sx,py+.7*vs,sx+rr*.53,py-2.8*vs],null,'#fff1b1',1.65,false)}
- if(active){const m=visibleLegal.find(q=>same(q.target,pos));lastSignBoxes.push({m,x:sx,y:sy-18*vs,w:(sign.length*7+5)*vs+2,h:9*vs+2})}}
  const badges=[];if(a.gate!=null)badges.push({gate:a.gate});if(a.oneWay)badges.push({oneWay:a.oneWay});if(a.phase!=null)badges.push({phase:a.phase});if(a.switch)badges.push({switch:a.switch});if(a.needs)badges.push({needs:a.needs});if(a.toggle)badges.push({toggle:a.toggle});if(a.unless)badges.push({unless:a.unless});
- for(let j=0;j<badges.length;j++){let v=badges[j];ruleBadge(c,x+(-.245*s+j*clamp(s/80,.94,1.62)*17),y+s*.184,clamp(s/80,.94,1.62),v,visualState,(v.phase!=null&&visualState.moves%2!==v.phase)||(v.needs&&!visualState.switches.includes(v.needs))||(v.gate!=null&&visualState.delivered<v.gate)||(v.unless&&visualState.switches.includes(v.unless)),d)}
+ const sign=undel.length?undel:signR,placement=roofSignLayout(x,y,s,sign.length,badges.length),m=active?visibleLegal.find(q=>same(q.target,pos)):null;
+ if(placement.destination){const box=placement.destination;signals.push({box,syms:sign.map(r=>r.symbol),done:!undel.length,aboard:sign.some(r=>r.status==='aboard')});lastSignBoxes.push({...box,m})}
+ for(let j=0;j<badges.length;j++){let v=badges[j],box=placement.rules[j];signals.push({box,rule:v,blocked:(v.phase!=null&&visualState.moves%2!==v.phase)||(v.needs&&!visualState.switches.includes(v.needs))||(v.gate!=null&&visualState.delivered<v.gate)||(v.unless&&visualState.switches.includes(v.unless))});lastSignBoxes.push({...box,m})}
  // Wisps from actual vents. Fully disabled by reduced-motion setting.
  if(!opts.reducedMotion&&(d===0||d===2)){
  const z=hash(d+'/'+a.x+'/'+a.y)^seed, rrng=rng(z), hw=lerp(32.4,39.6,rrng()),hh=lerp(26.5,33.6,rrng()),typ=(z>>>8)%31;
@@ -924,22 +1057,29 @@ function createRenderer(canvas){
  crew.push({x,y,sym,walk})
  }
  crew.sort((a,b)=>a.y-b.y);for(const q of crew)courier(c,q.x,q.y,actorScale,q.sym,tm,q.walk,opts.character||0,1);
+ // Paint all information last, above bridge metal, architecture and smoke so
+ // locks and flags stay readable under every bridge rotation.
+ for(const a of signals){if(a.rule)ruleBadge(c,a.box,a.rule,visualState,a.blocked);else marker(c,a.box,a.syms,a.done,a.aboard)}
+ const busy=signals.map(a=>a.box);for(const m of visibleLegal){const q=xy(...m.target);busy.push({...q,w:s*.25,h:s*.25})}for(const q of crew)courierStamp(c,q,s,actorScale,busy,W,H);
  // A ring of brass filings only on lock, ticket-shaped sparkle on each successful delivery.
  if(anim&&raw>.70&&!opts.reducedMotion){const f=(raw-.70)/.30,pt=pts[anim.move.end];c.globalAlpha=(1-f)*.85;for(let j=0;j<9;j++){let a=j*TAU/9+.31;line(c,pt.x+Math.cos(a)*s*(.10+f*.08),pt.y+Math.sin(a)*s*(.07+f*.05),pt.x+Math.cos(a)*s*(.12+f*.14),pt.y+Math.sin(a)*s*(.085+f*.10),'#ffdf90',.9+1.2*(1-f))}c.globalAlpha=1}
- if(deliveryStart>=0&&!opts.reducedMotion){const f=(t-deliveryStart)/1150;if(f>=0&&f<1){for(const pt of deliveryPoints){c.globalAlpha=(1-f)*.80;for(let j=0;j<8;j++){const a=j*TAU/8,xx=pt.x+Math.cos(a)*s*(.09+.25*f),yy=pt.y+Math.sin(a)*s*(.05+.19*f)-s*.19*f;ticketMark(c,xx,yy,Math.max(1.3,s*.032*(1-.5*f)),pt.symbol,ticket[pt.symbol%6])}}c.globalAlpha=1}}
+ if(deliveryStart>=0&&!opts.reducedMotion){const f=(t-deliveryStart)/1150;if(f>=0&&f<1){for(const delivery of deliveryPoints){const pt={...xy(...delivery.to),symbol:delivery.symbol};c.globalAlpha=(1-f)*.80;for(let j=0;j<8;j++){const a=j*TAU/8,xx=pt.x+Math.cos(a)*s*(.09+.25*f),yy=pt.y+Math.sin(a)*s*(.05+.19*f)-s*.19*f;ticketMark(c,xx,yy,Math.max(1.3,s*.032*(1-.5*f)),pt.symbol,ticket[pt.symbol%6])}}c.globalAlpha=1}}
  if(state.won&&!opts.reducedMotion&&victoryStart>=0){const f=clamp((t-victoryStart)/1300,0,1);if(f>0&&f<1){for(let j=0;j<28;j++){const vx=((j*.618033)%1-.5)*W*.72,yy=H*(.28+((j*.3467)%1)*.31)+H*(f*f*.27-f*.46),xx=W*.5+vx*(.6+f);c.save();c.globalAlpha=Math.sin(f*PI)*.92;c.translate(xx,yy);c.rotate(j+f*4);rect(c,-1.2,-2.6,2.4,5.2,[p[8],ticket[0],'#f4da93','#c5fbea'][j%4]);c.restore()}}}
  c.globalAlpha=1;
  }
  function hitTest(clientX,clientY){if(!layout||!lastMoves.length)return null;
  const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return null;
  const x=(clientX-b.left)*W/b.width,y=(clientY-b.top)*H/b.height;if(x<0||y<0||x>W||y>H)return null;
+ // Exact sign rectangles win over the nearest-circle fallback. An inactive
+ // sign never silently acts on a different neighbouring legal roof.
+ for(const b of lastSignBoxes)if(contains(b,x,y))return b.m||null;
  let best=null,dd=Infinity;const reach=Math.max(22,layout.s*.425);
- for(const m of lastMoves){const q=layout.xy(...m.target),dist=Math.hypot(x-q.x,y-q.y);if(dist<dd&&dist<=reach){dd=dist;best=m}}if(best)return best;for(const b of lastSignBoxes)if(Math.abs(x-b.x)<=b.w&&Math.abs(y-b.y)<=b.h)return b.m;return null
+ for(const m of lastMoves){const q=layout.xy(...m.target),dist=Math.hypot(x-q.x,y-q.y);if(dist<dd&&dist<=reach){dd=dist;best=m}}return best
  }
  return {resize,draw,hitTest,project(x,y){return layout?.xy(x,y)||null},destroy(){cached=null;layout=null;cacheLevel=null;lastMoves=[]}}
 }
 
-return {boardGeometry:boardGeometry,createRenderer:createRenderer};
+return {roofSignLayout:roofSignLayout,boardGeometry:boardGeometry,createRenderer:createRenderer};
 },
 "src/ui.mjs":function(__load) {
 /** Roofstep's switchboard. The persistent canvas is never replaced by a DOM redraw. */
@@ -1069,7 +1209,7 @@ function landmarkText(m,d){return name(m.districts?.[d]?.landmark,m.lang)||landm
 function eyebrow(txt){return `<p class="eyebrow"><i></i>${esc(txt)}</p>`}
 const safeText=x=>typeof x==='string'||typeof x==='number'?esc(x):'';
 function wordmark(){return '<span aria-label="Roofstep" class="wordmark">ROOF<span>STEP</span></span>'}
-function header(title,kicker,t,back='home'){return `<header class="page-head">${iconButton(back,t('Back to depot','Zpět do depa'),'back')}<div><small>${esc(kicker)}</small><h1>${esc(title)}</h1></div><div class="mast-actions">${iconButton('settings',t('Settings','Nastavení'),'gear')}</div></header>`}
+function header(title,kicker,t,back='home'){return `<header class="page-head">${iconButton(back,t('Back to menu','Zpět do menu'),'back')}<div><small>${esc(kicker)}</small><h1>${esc(title)}</h1></div><div class="mast-actions">${iconButton('settings',t('Settings','Nastavení'),'gear')}</div></header>`}
 const totals=(m,d)=>{const a=(m.campaign||[]).filter(l=>l.district===d),marks=m.screen==='challengeMap'||m.challengeMap===true?m.progress?.challengeStars:m.progress?.stars;return {a,n:a.length,c:a.filter(l=>marks?.[l.id]>0).length}};
 function nextPrize(m,t){
  const p=m.progress||{}, first=themes.findIndex((a,i)=>!(p.unlockedThemes||[0]).includes(i)),who=chars.findIndex((a,i)=>!(p.unlockedCharacters||[0]).includes(i));
@@ -1077,41 +1217,45 @@ function nextPrize(m,t){
  const q=(!a?b:!b?a:Math.max(0,b.item[2]-b.qual)*2<Math.max(0,a.item[2]-a.qual)?b:a);if(!q)return '';
  return `<div class="prize-track"><span class="prize-insignia">${ico(q.kind==='stars'?'bridge':'person',22)}</span><div><small>${t('Next unlock','Další odměna')}</small><strong>${esc(q.item[m.lang==='cs'?1:0])}</strong></div><span class="prize-counter">${Math.min(q.qual,q.item[2])}/${q.item[2]} ${q.kind==='stars'?ico('star',14):ico('map',14)}</span><i style="--pct:${Math.min(100,q.qual/q.item[2]*100)}%"></i></div>`
 }
-function home(m,t){const p=m.progress||{},route=idxFor(m),d=worldOf(m),ds=m.districts||[];return `<article class="home page"><div class="poster" aria-hidden="true">${restoredPoster(m,d)}<div class="poster-film"></div></div><header class="mast"><div class="mast-id">${ico('bridge',24)}<span>${t('CITY OF MOVING ROOFS','MĚSTO KRÁČEJÍCÍCH STŘECH')}</span></div><div class="mast-actions">${iconButton('stats',t('Achievements','Úspěchy'),'stats')}${iconButton('rewards',t('Workshop','Dílna'),'badge')}${iconButton('settings',t('Settings','Nastavení'),'gear')}</div></header><div class="hero"><div class="hero-type">${eyebrow(t('A rooftop travelogue','Cestopis města na střechách'))}<h1>${wordmark()}</h1><h2>${t('THE WALKING BRIDGE','KRÁČEJÍCÍ MOST')}</h2><p>${t('Every roof is a stop. Every courier has a home.','Každá střecha je zastávka. Každý kurýr má domov.')}</p>${button('play',completed(p)?t('Continue route','Pokračovat v jízdě'):t('First departure','První jízda'),'play','primary hero-play')}<small class="hero-caption">${esc(name(ds[d]?.name,m.lang))} · ${t('Route','Trasa')} ${num(route+1)}</small></div></div><section class="dispatch"><div class="dispatch-label"><b>${t('Choose your journey','Vyber svou jízdu')}</b><i></i><span>${completed(p)} / ${m.campaign?.length??0}</span></div><div class="mode-grid">${[['campaign','map',t('Classic','Klasika'),t('Restore the districts','Obnov celé město')],['challenge','star',t('Challenge','Výzva'),t('Beat the move limit','Nepřekroč limit tahů')],['daily','sun',t('Daily','Denní výzva'),m.date||t('Today’s route','Dnešní trasa')],['endless','endless',t('Endless','Směna'),t('One tank of energy','Jedna zásoba energie')]].map(([a,i,l,sm],j)=>`<button class="mode-ticket mode-${a}" ${attr(a)}><i class="mode-icon">${ico(i,27)}</i><span><b>${l}</b><small>${sm}</small></span><i class="mode-next">${ico('next',16)}</i></button>`).join('')}</div></section></article>`}
+function home(m,t){const p=m.progress||{},route=idxFor(m),d=worldOf(m),ds=m.districts||[];return `<article class="home page"><div class="poster" aria-hidden="true">${restoredPoster(m,d)}<div class="poster-film"></div></div><header class="mast"><div class="mast-id">${ico('bridge',24)}<span>${t('CITY OF MOVING ROOFS','MĚSTO KRÁČEJÍCÍCH STŘECH')}</span></div><div class="mast-actions">${iconButton('stats',t('Achievements','Úspěchy'),'stats')}${iconButton('rewards',t('Workshop','Dílna'),'badge')}${iconButton('settings',t('Settings','Nastavení'),'gear')}</div></header><div class="hero"><div class="hero-type">${eyebrow(t('A rooftop adventure','Dobrodružství na střechách'))}<h1>${wordmark()}</h1><h2>${t('THE WALKING BRIDGE','KRÁČEJÍCÍ MOST')}</h2><p>${t('Every roof is a stop. Every courier has a home.','Každá střecha je zastávka. Každý kurýr má domov.')}</p>${button('play',completed(p)?t('Continue playing','Pokračovat'):t('Play now','Hrát'),'play','primary hero-play')}<small class="hero-caption">${esc(name(ds[d]?.name,m.lang))} · ${t('Route','Trasa')} ${num(route+1)}</small></div></div><section class="dispatch"><div class="dispatch-label"><b>${t('Choose your journey','Vyber svou jízdu')}</b><i></i><span>${completed(p)} / ${m.campaign?.length??0}</span></div><div class="mode-grid">${[['campaign','map',t('Classic','Klasika'),t('Restore the districts','Obnov celé město')],['challenge','star',t('Challenge','Výzva'),t('Beat the move limit','Nepřekroč limit tahů')],['daily','sun',t('Daily','Denní výzva'),m.date||t('Today’s route','Dnešní trasa')],['endless','endless',t('Endless','Směna'),t('One tank of energy','Jedna zásoba energie')]].map(([a,i,l,sm],j)=>`<button class="mode-ticket mode-${a}" ${attr(a)}><i class="mode-icon">${ico(i,27)}</i><span><b>${l}</b><small>${sm}</small></span><i class="mode-next">${ico('next',16)}</i></button>`).join('')}</div></section></article>`}
 function mapScreen(m,t,d){
  let p=m.progress||{},ds=m.districts||[],all=m.campaign||[],{a:levels,n,c}=totals(m,d),challenge=m.screen==='challengeMap'||m.challengeMap===true,D=ds[d]||{},frontier=challenge?Math.max(p.unlocked||0,p.challengeUnlocked||0):p.unlocked||0,marks=challenge?p.challengeStars:p.stars,dStars=levels.reduce((s,l)=>s+(marks?.[l.id]||0),0),first=all.indexOf(levels[0]);
- return `<article class="page map-page">${header(challenge?t('Challenge atlas','Atlas výzev'):t('City atlas','Atlas města'),t('THE WALKING BRIDGE','KRÁČEJÍCÍ MOST'),t)}<div class="atlas"><nav class="districts" aria-label="${t('Districts','Čtvrti')}">${ds.map((x,i)=>{const c=totals(m,i);return `<button class="dist ${d===i?'sel':''} ${c.c?'lit':''}" ${attr('district',i)} aria-pressed="${d===i}" aria-label="${esc(name(x.name,m.lang))}"><i>${seal(i,30)}</i><span class="dist-name">${esc(name(x.name,m.lang))}</span><small>${num(i+1)}</small></button>`}).join('')}</nav><section class="atlas-panel"><div class="atlas-banner"><div class="atlas-picture">${restoredPoster(m,d)}</div><div class="atlas-titles">${eyebrow(t('DISTRICT','ČTVRŤ')+' '+num(d+1))}<h2>${esc(name(D.name,m.lang))}</h2><p>${esc(name(D.description,m.lang))}</p></div><div class="landmark-stamp ${c===n?'complete':''}" title="${landmarkText(m,d)}">${seal(d,40)}<b>${c}/${n}</b></div></div><div class="route-label"><b>${challenge?t('Challenge routes','Výzvy s limitem'):t('Rooftop line','Linka přes střechy')}</b><span>${ico('star',13)} ${dStars}/${3*n} · ${frontier<first?t('Area locked','Čtvrť zamčená'):t('Choose a stop','Vyber zastávku')}</span></div><div class="stations">${levels.map(l=>{const idx=all.indexOf(l),locked=idx>frontier,record=marks?.[l.id]||0,lbl=name(l.title,m.lang),best=(challenge?p.challengeBest:p.best)?.[l.id],ass=(challenge?p.challengeAssistedBest:p.assistedBest)?.[l.id],legacy=challenge?null:p.legacyBest?.[l.id],recLabel=[best? t('Solo','Samostatně')+': '+best:'',ass?t('Assisted','S nápovědou')+': '+ass:'',legacy?t('Old edition','Původní verze')+': '+legacy:''].filter(Boolean).join(' · ');return `<button class="station ${locked?'locked':record?'done':'available'}" ${attr(challenge?'challengeLevel':'level',idx)} ${locked?'disabled':''} aria-label="${esc(t('Route','Trasa')+' '+(idx+1)+': '+lbl+(locked?' ('+t('locked','zamčeno')+')':''))}" title="${esc(lbl+' · '+t('Par','Optimum')+' '+l.par+(recLabel?' · '+recLabel:''))}"><span class="station-pad">${locked?ico('lock',13):record?ico('check',13):ico('bridge',15)}<b>${num(idx+1)}</b></span><span class="st-name">${esc(lbl)}</span>${stars(record,11)}${recLabel?`<small class="route-record">${esc(recLabel)}</small>`:''}</button>`}).join('')}</div><div class="restore-label">${seal(d,27)}<span>${esc(landmarkText(m,d))}<small>${c===n?(challenge?t('Challenge line complete','Všechny výzvy splněny'):t('Restored','Obnoveno')):(challenge?t('Challenge routes','Dokončené výzvy'):t('Restored routes','Obnovené trasy'))+' '+c+'/'+n}</small></span><progress max="${n}" value="${c}"></progress></div></section></div></article>`
+ return `<article class="page map-page">${header(challenge?t('Challenges','Výzvy'):t('City map','Mapa města'),t('THE WALKING BRIDGE','KRÁČEJÍCÍ MOST'),t)}<div class="atlas"><nav class="districts" aria-label="${t('Districts','Čtvrti')}">${ds.map((x,i)=>{const c=totals(m,i);return `<button class="dist ${d===i?'sel':''} ${c.c?'lit':''}" ${attr('district',i)} aria-pressed="${d===i}" aria-label="${esc(name(x.name,m.lang))}"><i>${seal(i,30)}</i><span class="dist-name">${esc(name(x.name,m.lang))}</span><small>${num(i+1)}</small></button>`}).join('')}</nav><section class="atlas-panel"><div class="atlas-banner"><div class="atlas-picture">${restoredPoster(m,d)}</div><div class="atlas-titles">${eyebrow(t('DISTRICT','ČTVRŤ')+' '+num(d+1))}<h2>${esc(name(D.name,m.lang))}</h2><p>${esc(name(D.description,m.lang))}</p></div><div class="landmark-stamp ${c===n?'complete':''}" title="${landmarkText(m,d)}">${seal(d,40)}<b>${c}/${n}</b></div></div><div class="route-label"><b>${challenge?t('Challenge routes','Výzvy s limitem'):t('Levels','Úrovně')}</b><span>${ico('star',13)} ${dStars}/${3*n} · ${frontier<first?t('Area locked','Čtvrť zamčená'):t('Choose a level','Vyber úroveň')}</span></div><div class="stations">${levels.map(l=>{const idx=all.indexOf(l),locked=idx>frontier,record=marks?.[l.id]||0,lbl=name(l.title,m.lang),best=(challenge?p.challengeBest:p.best)?.[l.id],ass=(challenge?p.challengeAssistedBest:p.assistedBest)?.[l.id],legacy=challenge?null:p.legacyBest?.[l.id],prev=(challenge?p.previousV2ChallengeBest:p.previousV2Best)?.[l.id],prevAss=(challenge?p.previousV2ChallengeAssistedBest:p.previousV2AssistedBest)?.[l.id],recLabel=[best? t('No hints','Bez nápovědy')+': '+best:'',ass?t('With hints','S nápovědou')+': '+ass:'',legacy?t('Old edition','Původní verze')+': '+legacy:'',prev?t('Previous route','Předchozí trasa')+' ('+t('No hints','Bez nápovědy')+'): '+prev:'',prevAss?t('Previous route','Předchozí trasa')+' ('+t('With hints','S nápovědou')+'): '+prevAss:''].filter(Boolean).join(' · ');return `<button class="station ${locked?'locked':record?'done':'available'}" ${attr(challenge?'challengeLevel':'level',idx)} ${locked?'disabled':''} aria-label="${esc(t('Route','Trasa')+' '+(idx+1)+': '+lbl+(locked?' ('+t('locked','zamčeno')+')':''))}" title="${esc(lbl+' · '+t('Target','Cíl')+' '+l.par+(recLabel?' · '+recLabel:''))}"><span class="station-pad">${locked?ico('lock',13):record?ico('check',13):ico('bridge',15)}<b>${num(idx+1)}</b></span><span class="st-name">${esc(lbl)}</span>${stars(record,11)}${recLabel?`<small class="route-record">${esc(recLabel)}</small>`:''}</button>`}).join('')}</div><div class="restore-label">${seal(d,27)}<span>${esc(landmarkText(m,d))}<small>${c===n?(challenge?t('Challenge line complete','Všechny výzvy splněny'):t('Restored','Obnoveno')):(challenge?t('Challenge routes','Dokončené výzvy'):t('Restored routes','Obnovené trasy'))+' '+c+'/'+n}</small></span><progress max="${n}" value="${c}"></progress></div></section></div></article>`
 }
-function hintText(m,t){const s=m.state||{},l=m.level||{},i=m.levelIndex??0;if(m.settings?.tutorialSkipped||m.mode!=='campaign'||s.moves>0)return '';if(i===0)return t('Tap the glowing roof to deliver your courier.','Klepni na svítící střechu a dovez kurýra.');if(i===1)return t('One pin holds. The other end swings a quarter turn.','Jeden čep drží, druhý se otáčí o čtvrt kruhu.');if(i===2)return t('Pick a landing. Which pin needs to move next?','Vyber dopad. Který čep pak potřebuješ otočit?');if(i===3)return t('Two seats. Match each scarf to its destination.','Dvě sedadla. Spoj značku kurýra se značkou cíle.');const first=m.campaign?.findIndex(x=>x.district===l.district);if(i===first)return name(m.districts?.[l.district]?.description,m.lang);return '';}
+function hintText(m,t){const s=m.state||{},l=m.level||{},i=m.levelIndex??0;if(m.settings?.tutorialSkipped||m.mode!=='campaign'||s.moves>0)return '';if(i===0)return t('Tap the glowing roof to deliver your courier.','Klepni na svítící střechu a dovez kurýra.');if(i===1)return t('One pin holds. The other end swings a quarter turn.','Jeden čep drží, druhý se otáčí o čtvrt kruhu.');if(i===2)return t('Pick a landing. Which pin needs to move next?','Vyber dopad. Který čep pak potřebuješ otočit?');if(i===3)return t('Two seats. Match each scarf to its destination.','Dvě místa. Spoj značku kurýra se značkou cíle.');if(i===7&&l.riders?.length>2)return t('Three couriers, two seats. Filling the last seat too early can cost a detour.','Tři kurýři, dvě místa. Když poslední místo obsadíš brzy, může tě čekat zajížďka.');const first=m.campaign?.findIndex(x=>x.district===l.district);if(i===first)return name(m.districts?.[l.district]?.description,m.lang);return '';}
 function gameHud(m,t){
  const s=m.state||{},l=m.level||s.level||{},riders=s.riders||[],aboard=riders.filter(r=>r.status==='aboard'),d=m.districts?.[l.district??0],n=(m.levelIndex??0)+1;
  const mode=m.mode==='daily'?t('Daily','Denní výzva'):m.mode==='endless'?t('Endless','Směna'):m.mode==='challenge'?t('Challenge','Výzva'):name(d?.name,m.lang);
  const pos=v=>Array.isArray(v)?String(v[0]+1)+', '+String(v[1]+1):'–';
  const readerGuide=riders.map(r=>symbolName(r,m.lang)+': '+(r.status==='done'?t('delivered','doručeno'):r.status==='aboard'?t('on bridge at ','na mostě na ')+pos(s.ends?.[r.end]):t('waiting at ','čeká na ')+pos(r.from))+'; '+t('destination ','cíl ')+pos(r.to)).join('. ');
  const tip=hintText(m,t),notice=m.message||tip,cap=m.mode==='challenge'?m.budget:m.mode==='endless'?m.energy:null,liveCount=cap!=null?(m.mode==='challenge'?Math.max(0,cap-(m.spent??s.moves??0)):cap):l.par??'–';
- return `<span id="board-instructions" class="sr-only">${esc(readerGuide)}</span><header class="play-head"><div class="line-emblem">${seal(l.district||0,34)}</div><div class="play-id"><small>${esc(mode)} <i> / </i> ${m.mode==='daily'?esc(m.date||''):num(n)}</small><h1>${esc(name(l.title,m.lang))}</h1></div><div class="meter"><b>${(m.mode==='challenge'||m.mode==='endless')?(m.spent??s.moves??0):(s.moves||0)}</b><small>${t('MOVES','TAHY')}</small></div><div class="meter alt"><b>${liveCount}</b><small>${m.mode==='challenge'?t('LEFT','ZBÝVÁ'):m.mode==='endless'?t('ENERGY','ENERGIE'):t('PAR','OPTIMUM')}</small></div>${iconButton('pause',t('Pause','Pauza'),'pause')}</header><div class="manifest"><div class="manifest-mark">${ico('ticket',23)}<div><b>${t('Courier manifest','Jízdenky kurýrů')}</b><small>${s.delivered||0} / ${riders.length} ${t('delivered','doručeno')}</small></div></div><div class="passengers">${riders.map(r=>`<span class="passenger ${r.status}" title="${r.status==='aboard'?t('On board','Na mostě'):r.status==='done'?t('Delivered','Doručeno'):t('Waiting','Čeká')}">${stamp(r.symbol,21)}${r.status==='done'?ico('check',12):r.status==='aboard'?ico('seat',13):ico('person',13)}</span>`).join('')}</div></div><footer class="play-foot"><div class="hud-tools">${iconButton('undo',t('Undo last move','Vrátit poslední tah'),'undo',!m.canUndo)}${iconButton('restart',t('Restart route','Opakovat trasu'),'restart')}${iconButton('hint',t('Show a hint · max 2 stars','Nápověda · nejvýše 2 hvězdy'),'light',!m.hintAvailable)}</div><div class="foot-status"><span>${ico('seat',18)} ${aboard.length}/2</span><small>${m.assisted?t('ASSISTED','S NÁPOVĚDOU'):t('ON BOARD','NA MOSTĚ')}</small></div><div class="ticket-count"><span>${ico('ticket',19)} <b>${s.delivered||0}<em>/${riders.length}</em></b></span><small>${t('DELIVERED','DORUČENO')}</small></div></footer>${notice||m.deadEnd?`<aside class="play-tip ${tip&&!m.message?'teaching':''}" aria-live="polite">${ico(m.deadEnd?'undo':'light',18)}<span>${esc(m.deadEnd?t('No route home from here. Return to your last safe stop.','Odtud už nejde dojet do cíle. Vrať se na poslední bezpečnou střechu.'):notice)}</span>${m.deadEnd?button('recover',t('Go back','Vrátit'),'undo','tiny'):tip&&!m.message?`<button class="skip-tut" ${attr('skipTutorial')}>${t('Skip tips','Skrýt tipy')}</button>`:''}</aside>`:''}`
+ return `<span id="board-instructions" class="sr-only">${esc(readerGuide)}</span><header class="play-head"><div class="line-emblem">${seal(l.district||0,34)}</div><div class="play-id"><small>${esc(mode)} <i> / </i> ${m.mode==='daily'?esc(m.date||''):num(n)}</small><h1>${esc(name(l.title,m.lang))}</h1></div><div class="meter"><b>${(m.mode==='challenge'||m.mode==='endless')?(m.spent??s.moves??0):(s.moves||0)}</b><small>${t('MOVES','TAHY')}</small></div><div class="meter alt"><b>${liveCount}</b><small>${m.mode==='challenge'?t('LEFT','ZBÝVÁ'):m.mode==='endless'?t('ENERGY','ENERGIE'):t('TARGET','CÍL')}</small></div>${iconButton('pause',t('Pause','Pauza'),'pause')}</header><div class="manifest"><div class="manifest-mark">${ico('ticket',23)}<div><b>${t('Couriers','Kurýři')}</b><small>${s.delivered||0} / ${riders.length} ${t('delivered','doručeno')}</small></div></div><div class="passengers">${riders.map(r=>`<span class="passenger ${r.status}" title="${r.status==='aboard'?t('On board','Na mostě'):r.status==='done'?t('Delivered','Doručeno'):t('Waiting','Čeká')}">${stamp(r.symbol,21)}${r.status==='done'?ico('check',12):r.status==='aboard'?ico('seat',13):ico('person',13)}</span>`).join('')}</div></div><footer class="play-foot"><div class="hud-tools">${iconButton('undo',t('Undo last move','Vrátit poslední tah'),'undo',!m.canUndo)}${iconButton('restart',t('Restart route','Opakovat trasu'),'restart')}${iconButton('hint',t('Show a hint · max 2 stars','Nápověda · nejvýše 2 hvězdy'),'light',!m.hintAvailable)}</div><div class="foot-status"><span>${ico('seat',18)} ${aboard.length}/2</span><small>${m.assisted?t('ASSISTED','S NÁPOVĚDOU'):t('ON BOARD','NA MOSTĚ')}</small></div><div class="ticket-count"><span>${ico('ticket',19)} <b>${s.delivered||0}<em>/${riders.length}</em></b></span><small>${t('HOME','DOMA')}</small></div></footer>${notice||m.deadEnd?`<aside class="play-tip ${tip&&!m.message?'teaching':''}" aria-live="polite">${ico(m.deadEnd?'undo':'light',18)}<span>${esc(m.deadEnd?t('No route home from here. Return to your last safe stop.','Odtud už nejde dojet do cíle. Vrať se na poslední bezpečnou střechu.'):notice)}</span>${m.deadEnd?button('recover',t('Go back','Vrátit'),'undo','tiny'):tip&&!m.message?`<button class="skip-tut" ${attr('skipTutorial')}>${t('Skip tips','Skrýt tipy')}</button>`:''}</aside>`:''}`
 }
 function result(m,t){
  const v=m.result||{},l=m.level||m.state?.level||{},d=l.district||0,last=m.levelIndex===m.campaign?.length-1,failed=!!v.failed,assisted=v.assisted??m.assisted;
- let over=v.campaignComplete?t('THE CITY IS AWAKE','MĚSTO JE VZHŮRU'):v.worldComplete?t('LANDMARK RESTORED','DOMINANTA OBNOVENA'):m.mode==='endless'?t('SHIFT LOG','DENÍK SMĚNY'):m.mode==='challenge'?t('CHALLENGE TICKET','VÝZVOVÁ JÍZDENKA'):t('DELIVERY POSTCARD','POHLEDNICE Z TRASY');
  const foil=m.progress?.achievements?.includes('challenge')&&m.settings?.signalFoil!==false;
- const title=failed?(m.mode==='endless'?t('Shift complete','Konec směny'):t('Out of moves','Tahový limit vyčerpán')):v.campaignComplete?t('Every light is on!','Celé město svítí!'):v.worldComplete?esc(landmarkText(m,d)):t('All couriers home!','Všichni jsou doma!');
+ const title=failed?(m.mode==='endless'?t('Shift complete','Konec směny'):t('Out of moves','Došly tahy')):v.campaignComplete?t('Every light is on!','Celé město svítí!'):v.worldComplete?esc(landmarkText(m,d)):t('All couriers home!','Všichni jsou doma!');
+ const over=v.campaignComplete?t('CITY RESTORED','MĚSTO OBNOVENO'):v.worldComplete?t('DISTRICT COMPLETE','ČTVRŤ DOKONČENA'):m.mode==='endless'?t('ENDLESS','NEKONEČNÁ SMĚNA'):m.mode==='challenge'?t('CHALLENGE','VÝZVA'):m.mode==='daily'?t('DAILY CHALLENGE','DENNÍ VÝZVA'):t('LEVEL COMPLETE','HOTOVO!');
  const unlocked=[...(v.unlocks?.themes||[]).map(i=>themes[i]),...(v.unlocks?.characters||[]).map(i=>chars[i])].filter(Boolean).map(x=>x[m.lang==='cs'?1:0]);
- if(v.firstChallengePrize)unlocked.push(t('Signal foil','Signální ražba'));
+ if(v.firstChallengePrize)unlocked.push(t('Signal foil','Zlatá pečeť'));
  const next=failed?(m.mode==='endless'?'new-shift':'replay'):'next';
- const nextLbl=failed?(m.mode==='endless'?t('New shift','Nová směna'):t('Try again','Zkusit znovu')):(m.mode==='daily'||last&&['campaign','challenge'].includes(m.mode)?t('City atlas','Atlas města'):t('Next route','Další trasa'));
- return `<div class="result-routebar" aria-hidden="true">${seal(d,32)}<div><small>${t('ROOFSTEP / CITY DISPATCH','ROOFSTEP / MĚSTSKÁ POŠTA')}</small><b>${esc(name(m.districts?.[d]?.name,m.lang))}</b></div><i></i><strong>${m.mode==='daily'?esc(m.date||'UTC'):num((m.levelIndex||0)+1)}</strong></div><div class="trip-foot" aria-hidden="true"><i></i>${ico(failed?'restart':'check',17)} ${failed?t('Dispatch returned','Zásilka vrácena'):t('Manifest stamped','Jízdenky potvrzeny')}<i></i></div><div class="result-wrap"><section class="receipt ${m.rewardAvailable?'with-ad':''} ${v.worldComplete||v.campaignComplete?'grand':''}" aria-label="${t('Route result','Výsledek trasy')}"><div class="receipt-stripe"></div><div class="receipt-head"><div>${eyebrow(over)}<h1>${title}</h1><p class="receipt-title">${esc(name(l.title,m.lang))}</p></div><div class="receipt-sigil ${foil?'sigil-foil':''}" title="${foil?t('Signal foil','Signální ražba'):''}">${foil?ico('foil',35):seal(d,45)}</div></div><div class="award-line">${failed?'':stars(v.stars||1,30)}<small>${failed?t('Start a fresh attempt.','Zkus novou jízdu.'):assisted?t('Assisted run · up to 2 stars','S nápovědou · nejvýše 2 hvězdy'):t('Independent run','Samostatná jízda')}</small></div><div class="result-numbers">${[[t('MOVES','TAHY'),v.moves],[t('PAR','OPTIMUM'),v.par],[m.mode==='endless'?t('SCORE','SKÓRE'):t('BEST','REKORD'),m.mode==='endless'?(v.score??m.score):v.best]].map(([k,a])=>`<div><strong>${safeText(a??'–')}</strong><small>${k}</small></div>`).join('')}</div>${unlocked.length?`<div class="unlock-ribbon">${ico('badge',18)}<div><small>${t('Unlocked','Odemčeno')}</small> <b>${esc(unlocked.join(' · '))}</b></div></div>`:m.mode==='campaign'&&!failed?nextPrize(m,t):''}${m.message?`<p class="receipt-status" role="status">${esc(m.message)}</p>`:''}<div class="result-actions">${button(next,nextLbl,'next','primary',undefined,m.adBusy)}${!failed&&!m.rewardAvailable?button('replay',t('Replay','Znovu'),'restart','secondary',undefined,m.adBusy):''}</div>${m.rewardAvailable?button('reward',t('Watch ad: preview ','Reklama: vyzkoušej ')+(themes[m.rewardTheme??1]?.[m.lang==='cs'?1:0]||''),'video','reward-ad',undefined,m.adBusy):''}<div class="receipt-links">${m.rewardAvailable?button('replay',t('Replay','Znovu'),'restart','text-btn',undefined,m.adBusy):''}${button(m.mode==='challenge'?'challenge':'campaign',t('Atlas','Atlas'),'map','text-btn')}${button('home',t('Depot','Depo'),'home','text-btn')}</div></section></div>`
+ const nextLbl=failed?(m.mode==='endless'?t('New shift','Nová směna'):t('Try again','Zkusit znovu')):(m.mode==='daily'||last&&['campaign','challenge'].includes(m.mode)?t('City map','Mapa města'):t('Next level','Další úroveň'));
+ const mast=`<div class="result-routebar" aria-hidden="true">${seal(d,32)}<div><small>${esc(name(m.districts?.[d]?.name,m.lang))} · ${m.mode==='daily'?esc(m.date||'UTC'):t('LEVEL','ÚROVEŇ')+' '+num((m.levelIndex||0)+1)}</small><b>${esc(name(l.title,m.lang))}</b></div><i></i>${m.celebrating?`<span class="win-ribbon">${ico('check',22)} ${t('Delivered!','Doručeno!')}</span>`:`${failed?'':stars(v.stars||1,24)}`}</div>`;
+ if(m.celebrating&&!failed){
+  return mast+`<div class="celebration-summary"><h1 role="status">${title}</h1>${stars(v.stars||1,25)}<small>${unlocked.length?t('New reward!','Nová odměna!'):assisted?t('With hints','S nápovědou'):t('Great job!','Skvělá práce!')}</small></div><div class="celebration-foot">${button('skipCelebration',t('See results','Výsledek'),'stats','celebrate-skip')}${button('next',nextLbl,'next','primary celebration-next',undefined,m.adBusy)}</div>`;
+ }
+ return mast+`<div class="result-wrap"><section class="receipt ${m.rewardAvailable?'with-ad':''} ${v.worldComplete||v.campaignComplete?'grand':''}" aria-label="${t('Results','Výsledek')}"><div class="receipt-main" tabindex="0"><div class="receipt-stripe"></div><div class="receipt-head"><div>${eyebrow(over)}<h1>${title}</h1></div><div class="receipt-sigil ${foil?'sigil-foil':''}" title="${foil?t('Signal foil','Zlatá pečeť'):''}">${foil?ico('foil',35):seal(d,40)}</div></div><div class="award-line">${failed?'':stars(v.stars||1,28)}<small>${failed?t('Give it another go!','Zkus to znovu!'):assisted?t('With hints · up to 2 stars','S nápovědou · nejvýše 2 hvězdy'):t('No hints used','Bez nápovědy')}</small></div><div class="result-numbers">${[[t('MOVES','TAHY'),v.moves],[t('TARGET','CÍL'),v.par],[m.mode==='endless'?t('SCORE','SKÓRE'):t('BEST','REKORD'),m.mode==='endless'?(v.score??m.score):v.best]].map(([k,a])=>`<div><strong>${safeText(a??'–')}</strong><small>${k}</small></div>`).join('')}</div>${unlocked.length?`<div class="unlock-ribbon">${ico('badge',18)}<div><small>${t('Unlocked','Odemčeno')}</small> <b>${esc(unlocked.join(' · '))}</b></div></div>`:m.mode==='campaign'&&!failed?nextPrize(m,t):''}${m.message?`<p class="receipt-status" role="status">${esc(m.message)}</p>`:''}</div><div class="receipt-controls"><div class="result-actions">${button(next,nextLbl,'next','primary',undefined,m.adBusy)}${!failed&&!m.rewardAvailable?button('replay',t('Replay','Znovu'),'restart','secondary',undefined,m.adBusy):''}</div>${m.rewardAvailable?button('reward',t('Watch ad: preview ','Reklama: vyzkoušej ')+(themes[m.rewardTheme??1]?.[m.lang==='cs'?1:0]||''),'video','reward-ad',undefined,m.adBusy):''}<div class="receipt-links">${m.rewardAvailable?button('replay',t('Replay','Znovu'),'restart','text-btn',undefined,m.adBusy):''}${button(m.mode==='challenge'?'challenge':'campaign',t('Map','Mapa'),'map','text-btn')}${button('home',t('Menu','Menu'),'home','text-btn')}</div></div></section></div>`;
 }
 function statsPage(m,t){
  const p=m.progress||{},earned=(p.achievements||[]).filter(k=>k!=='master'||(m.campaign?.length&&m.campaign.every(l=>p.stars?.[l.id]>0))),daily=Object.entries(p.dailyBest||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7);
- return `<article class="page scroll-page">${header(t('Travel journal','Cestovní deník'),t('TICKETS & MILESTONES','JÍZDENKY A MILNÍKY'),t)}<div class="ledger"><div class="metric-row">${[[starTotal(p),t('Stars','Hvězdy'),'star'],[completed(p)+'/'+(m.campaign?.length??0),t('Classic routes','Klasické trasy'),'map'],[p.totalDelivered||0,t('Couriers home','Doručení kurýři'),'ticket'],[p.endlessHighScore||0,t('Best shift score','Rekord směny'),'endless']].map(([n,k,i])=>`<div>${ico(i,20)}<strong>${n}</strong><small>${k}</small></div>`).join('')}</div><div class="section-title">${eyebrow(t('Passport stamps','Razítka v pasu'))}<b>${ach.filter(x=>earned.includes(x[0])).length} / ${ach.length}</b></div><div class="award-grid">${ach.map(([id,n,c,tx,tc,ic])=>`<div class="award ${earned.includes(id)?'earned':''}"><i>${ico(ic,24)}</i><div><h3>${esc(t(n,c))}</h3><p>${esc(t(tx,tc))}</p></div><span>${ico(earned.includes(id)?'check':'lock',13)}</span></div>`).join('')}</div>${earned.includes('legacy-master')?`<section class="daily-ledger"><b>${t('Heritage stamp · original city restored','Pamětní razítko · původní město obnoveno')}</b></section>`:''}${daily.length?`<section class="daily-ledger">${eyebrow(t('Recent daily routes · UTC','Poslední denní trasy · UTC'))}<div>${daily.map(([day,n])=>`<span>${ico('sun',14)} ${esc(day)} · ${safeText(n)} ${t('moves','tahů')}</span>`).join('')}</div></section>`:''}</div></article>`
+ return `<article class="page scroll-page">${header(t('Your stats','Tvé statistiky'),t('YOUR PROGRESS','TVŮJ POSTUP'),t)}<div class="ledger"><div class="metric-row">${[[starTotal(p),t('Stars','Hvězdy'),'star'],[completed(p)+'/'+(m.campaign?.length??0),t('Classic routes','Klasické trasy'),'map'],[p.totalDelivered||0,t('Couriers home','Doručení kurýři'),'ticket'],[p.endlessHighScore||0,t('Best shift score','Rekord směny'),'endless']].map(([n,k,i])=>`<div>${ico(i,20)}<strong>${n}</strong><small>${k}</small></div>`).join('')}</div><div class="section-title">${eyebrow(t('Achievements','Úspěchy'))}<b>${ach.filter(x=>earned.includes(x[0])).length} / ${ach.length}</b></div><div class="award-grid">${ach.map(([id,n,c,tx,tc,ic])=>`<div class="award ${earned.includes(id)?'earned':''}"><i>${ico(ic,24)}</i><div><h3>${esc(t(n,c))}</h3><p>${esc(t(tx,tc))}</p></div><span>${ico(earned.includes(id)?'check':'lock',13)}</span></div>`).join('')}</div>${earned.includes('legacy-master')?`<section class="daily-ledger"><b>${t('Heritage stamp · original city restored','Pamětní razítko · původní město obnoveno')}</b></section>`:''}${daily.length?`<section class="daily-ledger">${eyebrow(t('Recent daily routes · UTC','Poslední denní trasy · UTC'))}<div>${daily.map(([day,n])=>`<span>${ico('sun',14)} ${esc(day)} · ${safeText(n)} ${t('moves','tahů')}</span>`).join('')}</div></section>`:''}</div></article>`
 }
 function crewMark(i){const hats=['M4 10Q5 3 12 3q5 0 7 6l3 1-3 2H4z','M3 9Q5 3 12 3t9 7l-4 3h-3l-2-2-2 2H7z','M3 11q0-9 9-9t9 9v2H3z','M2 7l11-5 10 5-6 4-5 2-7-2z','M2 11Q12 2 21 9l2 2-2 1H3z','M3 8l5-4 11 1 4 5-5 3H4z','M4 12Q4 1 12 5q8-1 8 8z','M3 7l6-3h10l3 3-4 4-10 1z'];return `<svg width="32" height="32" viewBox="0 0 24 26" fill="none" aria-hidden="true"><path d="M5 25q0-8 7-8t7 8" fill="#52717a"/><path d="M7 10q0-4 5-4t5 4v3q-1 5-5 5t-5-5z" fill="#dfb785"/><path d="${hats[i]}" fill="currentColor"/><path d="M6 17l8 3 5-2-4 5-10-4z" fill="#d8795b"/></svg>`}
 function rewards(m,t){
  const p=m.progress||{},st=m.settings||{},li=m.lang==='cs'?1:0;
  const foilEarned=(p.achievements||[]).includes('challenge'),foilActive=foilEarned&&st.signalFoil!==false;
- const foilItem=`<section class="foil-collection"><div class="section-title">${eyebrow(t('Dispatch finishes','Ražby na jízdenkách'))}</div><button class="reward-item foil-item ${foilActive?'equipped':''}" ${attr('signalFoil',!foilActive)} ${foilEarned?'':'disabled'} aria-pressed="${foilActive}"><i class="sample">${ico('foil',30)}</i><strong>${t('Signal foil','Signální ražba')}</strong><small>${foilActive?t('Equipped · remove','Vybráno · odebrat'):foilEarned?t('Equip','Vybrat'):t('Win a Challenge route','Dokonči trasu v režimu Výzva')}</small></button></section>`;
- return `<article class="page scroll-page">${header(t('The workshop','Městská dílna'),t('CUSTOM CARRIAGES & CREW','VYBAVENÍ MOSTU A POSÁDKY'),t)}<div class="ledger rewards-list">${nextPrize(m,t)}${[['theme',themes,p.unlockedThemes||[0],st.theme||0],['character',chars,p.unlockedCharacters||[0],st.character||0]].map(([type,list,open,sel])=>`<section><div class="section-title">${eyebrow(type==='theme'?t('Bridge collection','Kolekce mostů'):t('Courier crew','Posádka kurýrů'))}<b>${open.length} / ${list.length}</b></div><div class="reward-grid">${list.map((n,i)=>{const ok=open.includes(i),active=i===sel;return `<button class="reward-item ${active?'equipped':''}" ${attr(type,i)} ${ok?'':'disabled'} style="--tone:${themes[i][3]}" aria-pressed="${active}"><i class="sample">${type==='theme'?ico('bridge',30):crewMark(i)}</i><strong>${esc(n[li])}</strong><small>${active?t('Equipped','Vybráno'):ok?t('Equip','Vybrat'):ico('lock',12)+' '+n[2]+' '+(type==='theme'?t('stars','hvězd'):t('routes','tras'))}</small></button>`}).join('')}</div></section>`).join('')}${foilItem}</div></article>`
+ const foilItem=`<section class="foil-collection"><div class="section-title">${eyebrow(t('Special rewards','Speciální odměny'))}</div><button class="reward-item foil-item ${foilActive?'equipped':''}" ${attr('signalFoil',!foilActive)} ${foilEarned?'':'disabled'} aria-pressed="${foilActive}"><i class="sample">${ico('foil',30)}</i><strong>${t('Signal foil','Zlatá pečeť')}</strong><small>${foilActive?t('Equipped · remove','Vybráno · odebrat'):foilEarned?t('Equip','Vybrat'):t('Win a Challenge route','Dokonči trasu v režimu Výzva')}</small></button></section>`;
+ return `<article class="page scroll-page">${header(t('Workshop','Dílna'),t('MAKE IT YOURS','UPRAV SI HO'),t)}<div class="ledger rewards-list">${nextPrize(m,t)}${[['theme',themes,p.unlockedThemes||[0],st.theme||0],['character',chars,p.unlockedCharacters||[0],st.character||0]].map(([type,list,open,sel])=>`<section><div class="section-title">${eyebrow(type==='theme'?t('Bridge collection','Kolekce mostů'):t('Courier crew','Posádka kurýrů'))}<b>${open.length} / ${list.length}</b></div><div class="reward-grid">${list.map((n,i)=>{const ok=open.includes(i),active=i===sel;return `<button class="reward-item ${active?'equipped':''}" ${attr(type,i)} ${ok?'':'disabled'} style="--tone:${themes[i][3]}" aria-pressed="${active}"><i class="sample">${type==='theme'?ico('bridge',30):crewMark(i)}</i><strong>${esc(n[li])}</strong><small>${active?t('Equipped','Vybráno'):ok?t('Equip','Vybrat'):ico('lock',12)+' '+n[2]+' '+(type==='theme'?t('stars','hvězd'):t('routes','tras'))}</small></button>`}).join('')}</div></section>`).join('')}${foilItem}</div></article>`
 }
 function routeGuide(m,t){
  const l=m.level||m.state?.level||{}, aa=l.anchors||[], rs=m.state?.riders||[];
@@ -1128,19 +1272,19 @@ function modal(m,t){
  const settings=m.modal==='settings',hint=m.modal==='hint';
  const toggle=(a,v,en,cs)=>`<button class="setting-row" ${attr(a,!v)} role="switch" aria-checked="${!!v}"><span>${t(en,cs)}</span><i class="toggle ${v?'on':''}"></i></button>`;
  const volume=(a,def,label)=>{const val=m.settings?.[a]??def;return `<label class="volume-row"><span>${label}</span><input type="range" min="0" max="100" step="5" data-volume="${a}" value="${val}" aria-label="${label}"><output>${val}%</output></label>`};
- return `<section class="veil"><div class="dialog ${settings?'settings-panel':''}" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div class="dialog-top">${eyebrow(t('ON THE ROOFTOPS','NA STŘECHÁCH'))}${iconButton(settings||hint?'close':'resume',t('Close','Zavřít'),'close')}</div><h2 id="modal-heading">${settings?t('Settings','Nastavení'):hint?t('Show the next move?','Ukázat příští tah?'):t('Taking a break','Přestávka')}</h2>${hint?`<p class="hint-explainer">${t('A route hint marks one correct landing. This attempt can earn at most two stars, even after undo or reload. Restart for a fresh, independent run. The route guide is always free.','Nápověda označí jeden správný dopad. V této jízdě získáš nejvýše dvě hvězdy, i po vrácení tahu nebo znovuotevření hry. Restart zahájí nový samostatný pokus. Průvodce pravidly je vždy bez omezení.')}</p>${button('close',t('Keep playing','Hrát bez nápovědy'),'play','primary wide')}${button('hint-confirm',t('Show one move','Ukázat jeden tah'),'light','wide')}`:settings?`<div class="setting-row locale"><span>${t('Language','Jazyk')}</span><div>${['en','cs'].map((l,i)=>`<button class="${l===m.lang?'selected':''}" ${attr('language',l)} lang="${l}" aria-pressed="${l===m.lang}">${['English','Čeština'][i]}</button>`).join('')}</div></div>${toggle('music',m.settings?.music,'Music','Hudba')}${volume('musicVolume',70,t('Music volume','Hlasitost hudby'))}${toggle('sfx',m.settings?.sfx,'City sounds & effects','Městské zvuky a efekty')}${volume('sfxVolume',80,t('Effects volume','Hlasitost efektů'))}${toggle('motion',m.settings?.reducedMotion,'Reduced motion','Omezit animace')}${m.sessionSaveOnly?'<p class="save-note">'+t('Progress lasts only for this session.','Postup se uchová jen pro toto hraní.')+'</p>':''}${button('close',t('Done','Hotovo'),'check','primary wide')}`:`<div class="pause-menu">${button('resume',t('Resume route','Pokračovat v jízdě'),'play','primary')}${button('guide',t('Route guide','Průvodce trasou'),'ticket')}${button('restart',t('Restart route','Opakovat trasu'),'restart')}${button('settings',t('Settings','Nastavení'),'gear')}${button('campaign',t('City atlas','Atlas města'),'map')}${button('home',t('Return to depot','Vrátit se do depa'),'home')}</div>`}</div></section>`
+ return `<section class="veil"><div class="dialog ${settings?'settings-panel':''}" role="dialog" aria-modal="true" aria-labelledby="modal-heading"><div class="dialog-top">${eyebrow(t('ON THE ROOFTOPS','NA STŘECHÁCH'))}${iconButton(settings||hint?'close':'resume',t('Close','Zavřít'),'close')}</div><h2 id="modal-heading">${settings?t('Settings','Nastavení'):hint?t('Show the next move?','Ukázat příští tah?'):t('Paused','Pauza')}</h2>${hint?`<p class="hint-explainer">${t('A route hint marks one correct landing. This attempt can earn at most two stars, even after undo or reload. Restart for a fresh, independent run. The route guide is always free.','Nápověda označí jeden správný dopad. V této jízdě získáš nejvýše dvě hvězdy, i po vrácení tahu nebo znovuotevření hry. Restart zahájí nový samostatný pokus. Průvodce pravidly je vždy bez omezení.')}</p>${button('close',t('Keep playing','Hrát bez nápovědy'),'play','primary wide')}${button('hint-confirm',t('Show one move','Ukázat jeden tah'),'light','wide')}`:settings?`<div class="setting-row locale"><span>${t('Language','Jazyk')}</span><div>${['en','cs'].map((l,i)=>`<button class="${l===m.lang?'selected':''}" ${attr('language',l)} lang="${l}" aria-pressed="${l===m.lang}">${['English','Čeština'][i]}</button>`).join('')}</div></div>${toggle('music',m.settings?.music,'Music','Hudba')}${volume('musicVolume',70,t('Music volume','Hlasitost hudby'))}${toggle('sfx',m.settings?.sfx,'City sounds & effects','Městské zvuky a efekty')}${volume('sfxVolume',80,t('Effects volume','Hlasitost efektů'))}${toggle('motion',m.settings?.reducedMotion,'Reduced motion','Omezit animace')}${m.sessionSaveOnly?'<p class="save-note">'+t('Progress lasts only for this session.','Postup se uchová jen pro toto hraní.')+'</p>':''}${button('close',t('Done','Hotovo'),'check','primary wide')}`:`<div class="pause-menu">${button('resume',t('Resume','Pokračovat'),'play','primary')}${button('guide',t('Route guide','Průvodce trasou'),'ticket')}${button('restart',t('Restart route','Opakovat trasu'),'restart')}${button('settings',t('Settings','Nastavení'),'gear')}${button('campaign',t('City map','Mapa města'),'map')}${button('home',t('Main menu','Hlavní menu'),'home')}</div>`}</div></section>`
 }
 function createUI(root,onAction){
  root.classList.add('roof-app');root.innerHTML='<div class="app-shell"><div class="canvas-station"><canvas id="board" tabindex="0" role="application"></canvas></div><div class="screen-layer"></div></div><div class="modal-layer"></div><div class="sr-only announcer" role="status" aria-live="polite"></div>';
  const shell=root.querySelector('.app-shell'),station=root.querySelector('.canvas-station'),canvas=root.querySelector('canvas'),layer=root.querySelector('.screen-layer'),dlg=root.querySelector('.modal-layer'),live=root.querySelector('.announcer');
- let m=null,d=0,last='',lastLanguage=null,lastModal=null,priorFocus=null,guide=false;
+ let m=null,d=0,last='',lastLanguage=null,lastModal=null,priorFocus=null,guide=false,resultPress=null;
  function update(model){
   if(!model)return;const openModal=!!model.modal&&!lastModal,closeModal=!!lastModal&&!model.modal,changedScreen=last!==model.screen;
   const focused=root.contains(document.activeElement)?document.activeElement:null,fa=focused?.getAttribute('data-action'),fv=focused?.getAttribute('data-value'),fr=focused?.getAttribute('data-volume'),priorScroll=layer.querySelector('.page')?.scrollTop||0,dlgScroll=dlg.querySelector('.dialog')?.scrollTop||0;
   if(openModal)priorFocus=fa;
   if((model.screen==='map'||model.screen==='challengeMap')&&changedScreen)d=worldOf(model);
   if(changedScreen||model.lang!==lastLanguage)live.textContent='';lastLanguage=model.lang;m=model;if(m.modal!=='pause')guide=false;last=m.screen;lastModal=m.modal;const t=tOf(m.lang);
-  document.documentElement.lang=m.lang==='cs'?'cs':'en';root.dataset.screen=m.screen;root.classList.toggle('reduced',!!m.settings?.reducedMotion);root.classList.toggle('signal-foil',!!m.progress?.achievements?.includes('challenge')&&m.settings?.signalFoil!==false);root.classList.toggle('has-tip',!!m.message||!!m.deadEnd||!!hintText(m,t));
+  document.documentElement.lang=m.lang==='cs'?'cs':'en';root.dataset.screen=m.screen;root.dataset.celebrating=m.celebrating?'true':'false';root.classList.toggle('reduced',!!m.settings?.reducedMotion);root.classList.toggle('signal-foil',!!m.progress?.achievements?.includes('challenge')&&m.settings?.signalFoil!==false);root.classList.toggle('has-tip',!!m.message||!!m.deadEnd||!!hintText(m,t));
   shell.inert=!!m.modal;station.hidden=!['play','result'].includes(m.screen);canvas.tabIndex=m.screen==='play'?0:-1;if(m.screen==='play')canvas.setAttribute('aria-describedby','board-instructions');else canvas.removeAttribute('aria-describedby');canvas.setAttribute('aria-label',t('Roofstep board. Tap a glowing socket. Use arrows to choose and Enter to swing.','Herní plocha. Klepni na svítící čep. Šipkami vyber a Enterem otoč most.'));
   layer.innerHTML=m.screen==='play'?gameHud(m,t):m.screen==='map'||m.screen==='challengeMap'?mapScreen(m,t,d):m.screen==='result'?result(m,t):m.screen==='stats'?statsPage(m,t):m.screen==='rewards'?rewards(m,t):home(m,t);
   dlg.innerHTML=m.modal?(guide?routeGuide(m,t):modal(m,t)):'';
@@ -1151,7 +1295,9 @@ function createUI(root,onAction){
   else if(fr&&m.modal)dlg.querySelector('[data-volume="'+fr+'"]')?.focus({preventScroll:true});
   else if(fa&&!changedScreen){(m.modal?dlg:layer).querySelector('[data-action="'+fa+'"]'+(fv==null?'':'[data-value="'+fv+'"]'))?.focus({preventScroll:true})}
  }
- function click(e){const btn=e.target.closest?.('[data-action]');if(!btn||!root.contains(btn)||btn.disabled)return;let a=btn.dataset.action,v=btn.dataset.value;
+ function down(e){resultPress=m?.screen==='result'&&e.isPrimary&&e.button===0?e.target.closest?.('[data-action]')||null:null;}
+ function cancel(){resultPress=null;}
+ function click(e){const btn=e.target.closest?.('[data-action]');if(!btn||!root.contains(btn)||btn.disabled)return;if(m?.screen==='result'&&e.detail>0&&resultPress!==btn){e.preventDefault();return;}resultPress=null;let a=btn.dataset.action,v=btn.dataset.value;
   if(a==='district'){d=Number(v);update(m);return}if(a==='guide'||a==='guide-back'){guide=a==='guide';update(m);dlg.querySelector(guide?'[data-action=guide-back]':'[data-action=guide]')?.focus({preventScroll:true});return}
   if(v!=null){if(v==='true'||v==='false')v=v==='true';else if(['level','challengeLevel','theme','character'].includes(a))v=Number(v)}
   onAction(a,v);
@@ -1159,8 +1305,8 @@ function createUI(root,onAction){
  function slide(e){const sl=e.target.closest?.('input[data-volume]');if(!sl)return;sl.nextElementSibling.textContent=sl.value+'%';if(e.type==='change')onAction(sl.dataset.volume,Number(sl.value))}
  function keyboard(e){if(guide&&e.key==='Escape'){e.preventDefault();e.stopPropagation();guide=false;update(m);dlg.querySelector('[data-action=guide]')?.focus();return}if(!m?.modal||e.key!=='Tab')return;const b=[...dlg.querySelectorAll('button:not(:disabled),input:not(:disabled)')];if(!b.length)return;
  if(e.shiftKey&&document.activeElement===b[0]){e.preventDefault();b[b.length-1].focus()}else if(!e.shiftKey&&document.activeElement===b[b.length-1]){e.preventDefault();b[0].focus()}}
- root.addEventListener('click',click);root.addEventListener('input',slide);root.addEventListener('change',slide);root.addEventListener('keydown',keyboard);
- return {canvas,update,announce(label){live.textContent='';queueMicrotask(()=>{live.textContent=label||''})},destroy(){root.removeEventListener('click',click);root.removeEventListener('keydown',keyboard);root.removeEventListener('input',slide);root.removeEventListener('change',slide)}};
+ root.addEventListener('pointerdown',down,{capture:true});root.addEventListener('pointercancel',cancel);root.addEventListener('click',click);root.addEventListener('input',slide);root.addEventListener('change',slide);root.addEventListener('keydown',keyboard);
+ return {canvas,update,announce(label){live.textContent='';queueMicrotask(()=>{live.textContent=label||''})},destroy(){root.removeEventListener('pointerdown',down,{capture:true});root.removeEventListener('pointercancel',cancel);root.removeEventListener('click',click);root.removeEventListener('keydown',keyboard);root.removeEventListener('input',slide);root.removeEventListener('change',slide)}};
 }
 
 return {rewardCatalog:rewardCatalog,createUI:createUI};
@@ -1326,7 +1472,7 @@ const CREW_ROUTES=[0,2,7,18,36,54,72,90];
 const utcDate=()=>new Date().toISOString().slice(0,10);
 const integer=(v,lo,hi,d=lo)=>Number.isSafeInteger(v)&&v>=lo&&v<=hi?v:d;
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-const emptyProgress=()=>({stars:{},best:{},legacyBest:{},assistedBest:{},challengeStars:{},challengeBest:{},challengeAssistedBest:{},dailyBest:{},dailyAssistedBest:{},endlessBest:0,endlessHighScore:0,endlessAssistedHighScore:0,totalDelivered:0,unlocked:0,challengeUnlocked:0,legacyFloor:0,unlockedThemes:[0],unlockedCharacters:[0],achievements:[]});
+const emptyProgress=()=>({stars:{},best:{},legacyBest:{},previousV2Best:{},previousV2AssistedBest:{},previousV2ChallengeBest:{},previousV2ChallengeAssistedBest:{},assistedBest:{},challengeStars:{},challengeBest:{},challengeAssistedBest:{},dailyBest:{},dailyAssistedBest:{},endlessBest:0,endlessHighScore:0,endlessAssistedHighScore:0,totalDelivered:0,unlocked:0,challengeUnlocked:0,legacyFloor:0,unlockedThemes:[0],unlockedCharacters:[0],achievements:[]});
 const settingsDefaults=(reducedMotion=false)=>({music:true,sfx:true,musicVolume:70,sfxVolume:80,reducedMotion,theme:0,character:0,tutorialSkipped:false,signalFoil:true});
 function updateRewards(p,campaign){
  const total=Object.values(p.stars).reduce((a,b)=>a+b,0),wins=Object.keys(p.stars).length;
@@ -1352,8 +1498,14 @@ function decodeSave(raw,campaign,legacyRouteIds,defaults){
  const ids=new Map(campaign.map((l,i)=>[l.id,i]));
  const fromLegacy=id=>{const m=/^route-(\d+)$/.exec(id);return m?legacyRouteIds[Number(m[1])-1]??id:id;};
  const mapId=id=>out.migrated?fromLegacy(id):id;
- for(const field of ['stars','challengeStars','best','legacyBest','assistedBest','challengeBest','challengeAssistedBest']){
+ for(const field of ['stars','challengeStars','best','legacyBest','assistedBest','challengeBest','challengeAssistedBest','previousV2Best','previousV2AssistedBest','previousV2ChallengeBest','previousV2ChallengeAssistedBest']){
   const star=field.endsWith('tars'),destination=out.migrated&&field==='best'?'legacyBest':field;for(const [id,v] of Object.entries(obj(p[field]))){const key=mapId(id);if(!ids.has(key))continue;const n=integer(v,1,star?3:1e6,0);if(n)q[destination][key]=star?Math.max(q[destination][key]||0,n):Math.min(q[destination][key]??Infinity,n);}
+ }
+ // 2.1 rebalances some existing route IDs. Retain earned stars/unlocks,
+ // but do not compare a move record on the previous board with the new par.
+ const revision21=x.v===3&&(!(Number.isInteger(x.revision))||x.revision<21);
+ if(revision21)for(const level of campaign)if(level.revisedIn21)for(const [field,archive] of [['best','previousV2Best'],['assistedBest','previousV2AssistedBest'],['challengeBest','previousV2ChallengeBest'],['challengeAssistedBest','previousV2ChallengeAssistedBest']]){
+  if(q[field][level.id]){q[archive][level.id]=Math.min(q[archive][level.id]??Infinity,q[field][level.id]);delete q[field][level.id];}
  }
  for(const field of ['dailyBest','dailyAssistedBest'])for(const [k,v] of Object.entries(obj(p[field])))if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&integer(v,1,1e6,0))q[field][k]=v;
  for(const field of ['endlessBest','endlessHighScore','endlessAssistedHighScore','totalDelivered'])q[field]=integer(p[field],0,1e9,0);
@@ -1378,7 +1530,9 @@ function decodeSave(raw,campaign,legacyRouteIds,defaults){
    else if(v.levelId&&ids.has(v.levelId))index=ids.get(v.levelId);
    if(index>=campaign.length)continue;
   }else if(out.migrated){path=[];if(!v.done)out.migrationNotice=true;}
-  out.slots[name]={index,levelId:campaign[index]?.id,seed:v.seed,path,done:v.done===true,assisted:v.assisted===true,runAssisted:v.runAssisted===true,startRunAssisted:v.startRunAssisted===true,spent:integer(v.spent,0,1e6,path.length),skin:integer(v.skin,0,7,null),energy:integer(v.energy,0,100,22),startEnergy:integer(v.startEnergy,0,100,22),score:integer(v.score,0,1e9,0),startScore:integer(v.startScore,0,1e9,0),failed:v.failed===true};
+  const revised=revision21&&['campaign','replay','challenge'].includes(name)&&campaign[index]?.revisedIn21&&!v.done;
+  if(revised){path=[];out.migrationNotice=true;}
+  out.slots[name]={index,levelId:campaign[index]?.id,seed:v.seed,path,routeUpdated:!!(revised||v.routeUpdated),done:v.done===true,assisted:!revised&&v.assisted===true,runAssisted:v.runAssisted===true,startRunAssisted:v.startRunAssisted===true,spent:revised?0:integer(v.spent,0,1e6,path.length),skin:integer(v.skin,0,7,null),energy:integer(v.energy,0,100,22),startEnergy:integer(v.startEnergy,0,100,22),score:integer(v.score,0,1e9,0),startScore:integer(v.startScore,0,1e9,0),failed:!revised&&v.failed===true};
  }
  }catch{return {...out,valid:false,progress:emptyProgress(),settings:{...defaults},slots:{}};}
  return out;
@@ -1410,7 +1564,7 @@ const {SAVE_KEY,LEGACY_KEY,utcDate,integer,emptyProgress,settingsDefaults,decode
 // are validated against the current level before they can alter an active run.
 const today=utcDate;
 const defaults=()=>settingsDefaults(!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
-const model={screen:'home',modal:null,lang:'en',mode:'campaign',levelIndex:0,level:null,state:null,districts,campaign,campaignMeta,progress:emptyProgress(),settings:defaults(),result:null,canUndo:false,hintAvailable:false,message:'',date:today(),rewardAvailable:false,rewardTheme:null,assisted:false,deadEnd:false,budget:null,energy:null,score:0,spent:0,challengeMap:false,tutorialSkipped:false};
+const model={screen:'home',celebrating:false,modal:null,lang:'en',mode:'campaign',levelIndex:0,level:null,state:null,districts,campaign,campaignMeta,progress:emptyProgress(),settings:defaults(),result:null,canUndo:false,hintAvailable:false,message:'',date:today(),rewardAvailable:false,rewardTheme:null,assisted:false,deadEnd:false,budget:null,energy:null,score:0,spent:0,challengeMap:false,tutorialSkipped:false};
 const audio=createAudio(),platform=createPlatform(),ui=createUI(document.querySelector('#app'),dispatch),renderer=createRenderer(ui.canvas);
 const canvas=ui.canvas;
 if(!canvas.hasAttribute('tabindex'))canvas.tabIndex=0;
@@ -1418,10 +1572,11 @@ canvas.style.touchAction='none';
 let ready=false,deferred=null,priorModal=null,slots={},history=[],journal=[],runSeed='',dateKey=today(),slotKey='campaign';
 let legal=[],hover=null,hint=null,hintBusy=false,hintEpoch=0,hintPath=[],positionEpoch=0,knownGoodDepth=0,anim=null,wonDelay=-1,raf=0,last=0,clock=0;
 let starting=false,adLocks=0,nativePause=false,focusPaused=false,muted=false,gameplay=false,audioUnlocked=false,preview=null,nextPreview=null,adWatched=false,hasStarted=false,everStarted=false,firstDelivery=false,preRollDone=false;
-let restoration=0;
+let restoration=0,boardPressEpoch=-1,routeEpoch=0;
 let pendingSave=null,saving=false,runAssisted=false,startRunAssisted=false,startEnergy=endlessStartEnergy,startScore=0,migrationNotice=false,inputGuardUntil=0,actualAdAttempt=Date.now();
 const tr=(a,b)=>model.lang==='cs'?b:a;
 const same=(a,b)=>!!a&&!!b&&a.end===b.end&&a.target[0]===b.target[0]&&a.target[1]===b.target[1];
+const CELEBRATION_MS=1350;
 const isPlayScene=()=>model.screen==='play'||model.screen==='result';
 const isCampaign=()=>model.mode==='campaign'||model.mode==='challenge';
 const measure=(event,extra={})=>{try{platform.measure?.(event,{level:model.level?.id,mode:model.mode,...extra});}catch{}};
@@ -1429,7 +1584,7 @@ function onUserStart(){if(!hasStarted){hasStarted=true;measure('start');}if(!eve
 function restore(raw){const decoded=decodeSave(raw,campaign,legacyRouteIds,defaults());if(!decoded.valid)return false;model.progress=decoded.progress;model.settings=decoded.settings;slots=decoded.slots;nextPreview=decoded.nextPreview;migrationNotice=decoded.migrationNotice;if(decoded.lang)model.lang=decoded.lang;return true;}
 function persist(){
  if(!ready)return;
- pendingSave=JSON.stringify({v:3,lang:model.lang,s:model.settings,p:model.progress,slots,nextPreview});
+ pendingSave=JSON.stringify({v:3,revision:21,lang:model.lang,s:model.settings,p:model.progress,slots,nextPreview});
  if(saving)return;saving=true;
  void(async()=>{while(pendingSave!==null){const value=pendingSave;pendingSave=null;try{await platform.save(SAVE_KEY,value);}catch{}}saving=false;})();
 }
@@ -1455,7 +1610,7 @@ function updateUI(){
  model.hintAvailable=!!(model.screen==='play'&&model.state&&!model.state.won&&!hintBusy&&!anim&&!model.deadEnd);
  model.rewardTheme=Array.from({length:8},(_,i)=>i).find(v=>!model.progress.unlockedThemes.includes(v))??null;
  model.adBusy=adLocks>0||nativePause;
- model.rewardAvailable=!!(!model.adBusy&&model.screen==='result'&&!model.result?.failed&&(platform.canReward??platform.adsEnabled)&&!adWatched&&model.rewardTheme!==null&&model.mode!=='daily'&&(model.mode==='endless'||model.levelIndex<campaign.length-1));
+ model.rewardAvailable=!!(!model.adBusy&&model.screen==='result'&&!model.celebrating&&!model.result?.failed&&(platform.canReward??platform.adsEnabled)&&!adWatched&&model.rewardTheme!==null&&model.mode!=='daily'&&(model.mode==='endless'||model.levelIndex<campaign.length-1));
  model.date=model.mode==='daily'?dateKey:today();model.sessionSaveOnly=platform.sessionSaveOnly===true;model.tutorialSkipped=model.settings.tutorialSkipped;
  document.documentElement.lang=model.lang;ui.update(model);syncLifecycle();
 }
@@ -1467,14 +1622,15 @@ function finishAnimation(){
  if(now.riders.some((r,i)=>r.status==='aboard'&&old.riders[i].status==='waiting'))audio.play('board');
  if(now.switches.some(x=>!old.switches.includes(x)))audio.play('key');
  if(now.switches.length!==old.switches.length)audio.play('unseal');
- if(now.won){audio.play('win');audio.play('stars');if(model.result?.unlocks?.themes?.length||model.result?.unlocks?.characters?.length)audio.play('reward');if(model.result?.campaignComplete)audio.play('campaign');else if(model.result?.worldComplete)audio.play('world');model.screen='result';inputGuardUntil=performance.now()+150;updateUI();}
+ if(now.won){audio.play('win');audio.play('stars');if(model.result?.unlocks?.themes?.length||model.result?.unlocks?.characters?.length)audio.play('reward');if(model.result?.campaignComplete)audio.play('campaign');else if(model.result?.worldComplete)audio.play('world');model.screen='result';model.celebrating=true;wonDelay=clock+CELEBRATION_MS;updateUI();}
  else if(model.result?.failed){model.screen='result';inputGuardUntil=performance.now()+150;updateUI();}else updateUI();
 }
+function finishCelebration(){if(!model.celebrating)return;model.celebrating=false;wonDelay=-1;updateUI();}
 function frame(t){
  raf=0;if(blocked()||!isPlayScene()||model.modal){last=0;return;}
  const dt=last?Math.min(64,Math.max(0,t-last)):0;last=t;clock+=dt;
  if(anim){anim.progress=Math.min(1,anim.progress+dt/anim.duration);if(anim.progress>=1)finishAnimation();}
- draw();scheduleFrame();
+ draw();if(model.screen==='result'&&model.celebrating&&clock>=wonDelay)finishCelebration();scheduleFrame();
 }
 function resize(){if(!isPlayScene()||!model.state)return;renderer.resize();draw();scheduleFrame();}
 const observer=typeof ResizeObserver==='function'?new ResizeObserver(resize):null;observer?.observe(canvas);
@@ -1489,12 +1645,14 @@ platform.onResume?.(()=>{nativePause=false;last=0;syncLifecycle();});
 platform.onMute?.(v=>{muted=!!v;audioSync();});
 function openPage(screen){
  if(model.screen==='play'&&!model.state?.won&&!model.result?.failed){measure('leave');commitSlot();}
- clearAssist();invalidatePosition();model.screen=screen;model.modal=null;model.challengeMap=screen==='challengeMap';priorModal=null;anim=null;hasStarted=false;last=0;cancelAnimationFrame(raf);raf=0;updateUI();
+ clearAssist();invalidatePosition();model.celebrating=false;wonDelay=-1;model.screen=screen;model.modal=null;model.challengeMap=screen==='challengeMap';priorModal=null;anim=null;hasStarted=false;last=0;cancelAnimationFrame(raf);raf=0;updateUI();
 }
 function playSeed(){const v=new Uint32Array(2);if(globalThis.crypto?.getRandomValues){crypto.getRandomValues(v);return v[0].toString(36)+v[1].toString(36);}return Date.now().toString(36);}
 function updateRestoration(){const world=campaign.filter(x=>x.district===model.level?.district);restoration=world.filter(x=>model.progress.stars[x.id]).length/Math.max(1,world.length);}
 function begin(mode,index,seed,{restoreJournal=false,keepSkin=null,key=null,energy=null,score=null,assistedRun=false}={}){
+ const fromResult=model.screen==='result';routeEpoch++;
  clearAssist();invalidatePosition();knownGoodDepth=0;history=[];journal=[];anim=null;wonDelay=-1;last=0;clock=0;adWatched=false;hasStarted=false;
+ model.celebrating=false;if(fromResult)inputGuardUntil=performance.now()+240;
  model.mode=mode;model.levelIndex=index;model.screen='play';model.modal=null;model.challengeMap=false;priorModal=null;model.result=null;model.assisted=false;model.spent=0;
  runSeed=seed;dateKey=mode==='daily'?seed:today();slotKey=key??(mode==='campaign'&&model.progress.stars[campaign[index]?.id]?'replay':mode);
  const level=isCampaign()?campaign[index]:generateLevel(mode,seed,index);
@@ -1505,6 +1663,7 @@ function begin(mode,index,seed,{restoreJournal=false,keepSkin=null,key=null,ener
  preview=nextPreview??keepSkin;nextPreview=null;
  if(restoreJournal){
   const slot=slots[slotKey];if(slot&&!slot.done&&slot.index===index&&slot.seed===seed){
+   if(slot.routeUpdated)migrationNotice=true;
    preview??=integer(slot.skin,0,7,null);model.assisted=slot.assisted===true;runAssisted=slot.runAssisted===true;startRunAssisted=slot.startRunAssisted===true;model.spent=slot.spent??0;
    if(mode==='endless'){startEnergy=slot.startEnergy??startEnergy;model.energy=slot.energy??startEnergy;startScore=slot.startScore??0;model.score=slot.score??startScore;}
    for(const a of slot.path){if(!Array.isArray(a)||a.length!==3)break;const m=legalMoves(model.state).find(k=>k.end===a[0]&&k.target[0]===a[1]&&k.target[1]===a[2]);if(!m){migrationNotice=true;break;}const next=applyMove(model.state,m);if(next.won)break;history.push(model.state);journal.push(m);model.state=next;}
@@ -1544,11 +1703,11 @@ function completed(){
  model.result={stars,moves:count,par,best,first,assisted:model.assisted,worldComplete,campaignComplete,firstChallengePrize,unlocks,score:model.score};
  if(model.mode==='campaign')platform.reportProgress?.(100*Object.keys(p.stars).length/campaign.length);measure('finish',{moves:count,stars});commitSlot(true);
 }
-function exhausted(){const msg=model.mode==='challenge'?tr('Move budget spent. Try a new route.','Rozpočet tahů vyčerpán. Zkus jinou trasu.'):tr('Your shift is over. Start a fresh run.','Směna skončila. Začni novou.');model.result={failed:true,reason:msg,stars:0,moves:model.spent,par:model.level.par,best:model.mode==='endless'?model.progress.endlessHighScore:null,score:model.score,assisted:model.assisted};model.message=msg;measure('finish',{moves:model.spent,stars:0});commitSlot(true,true);}
+function exhausted(){const msg=model.mode==='challenge'?tr('Out of moves. Try again!','Došly tahy. Zkus to znovu!'):tr('Your shift is over. Ready for another?','Směna skončila. Zkusíš další?');model.result={failed:true,reason:msg,stars:0,moves:model.spent,par:model.level.par,best:model.mode==='endless'?model.progress.endlessHighScore:null,score:model.score,assisted:model.assisted};model.message=msg;measure('finish',{moves:model.spent,stars:0});commitSlot(true,true);}
 async function checkPosition(){
  const s=model.state,token=++positionEpoch,depth=history.length;if(!s||s.won||model.result?.failed)return;
  const result=await classifyPosition(s,{maxStates:140000,cancel:()=>token!==positionEpoch});if(token!==positionEpoch||model.state!==s)return;
- if(result==='dead'){model.deadEnd=true;message(tr('No delivery route remains. Return to the last safe position free.','Odtud už nejde všechny doručit. Vrať se zdarma na poslední řešitelnou pozici.'));audio.play('error');draw();}
+ if(result==='dead'){model.deadEnd=true;message(tr('You’re stuck. Go back to your last safe spot.','Tudy to dál nejde. Vrať se zpět na bezpečnou střechu.'));audio.play('error');draw();}
  else if(result==='winning'){knownGoodDepth=depth;model.deadEnd=false;}
 }
 async function recover(){
@@ -1600,7 +1759,7 @@ async function advance(){
 }
 async function reward(){
  if(starting||!model.rewardAvailable)return;starting=true;const theme=model.rewardTheme;
- try{const ok=await adBreak('reward');if(ok){nextPreview=theme;adWatched=true;persist();message(tr('Livery ready for your next route.','Nový nátěr je připravený na příští trasu.'));}else message(tr('No reward issued. You can continue playing.','Odměna nebyla vydána. Můžeš pokračovat ve hře.'));}finally{starting=false;updateUI();}
+ try{const ok=await adBreak('reward');if(ok){nextPreview=theme;adWatched=true;persist();message(tr('Your new bridge is ready to try!','Nový most je připravený k vyzkoušení!'));}else message(tr('No reward this time. Keep playing!','Tentokrát bez odměny. Hraj dál!'));}finally{starting=false;updateUI();}
 }
 function dispatch(action,payload){
  unlock();if(!ready){deferred=[action,payload];return;}
@@ -1623,6 +1782,7 @@ function dispatch(action,payload){
   case 'undo':if(!model.modal)undo();break;
   case 'recover':void recover();break;
   case 'next':void advance();break;
+  case 'skipCelebration':if(model.screen==='result')finishCelebration();break;
   case 'reward':void reward();break;
   case 'hint':if(model.screen==='play'&&!anim&&!model.deadEnd){if(model.assisted)void requestHint();else{model.modal='hint';updateUI();}}break;
   case 'hint-confirm':model.modal=null;updateUI();void requestHint();break;
@@ -1636,7 +1796,11 @@ function dispatch(action,payload){
  }
 }
 function pointer(e){if(focusPaused&&document.hasFocus?.()){focusPaused=false;last=0;syncLifecycle();}if(!e.isPrimary||e.button!==0||!canInput())return;unlock();const m=renderer.hitTest(e.clientX,e.clientY);if(!m)return;e.preventDefault();canvas.focus({preventScroll:true});move(m);}
-canvas.addEventListener(platform.target==='gamedistribution'?'pointerup':'pointerdown',pointer,{passive:false});canvas.addEventListener('pointermove',e=>{if(!canInput())return;hover=renderer.hitTest(e.clientX,e.clientY)||null;canvas.style.cursor=hover?'pointer':'default';});canvas.addEventListener('pointerleave',()=>{hover=null;canvas.style.cursor='default';});
+if(platform.target==='gamedistribution'){
+ canvas.addEventListener('pointerdown',e=>{boardPressEpoch=e.isPrimary&&e.button===0&&canInput()?routeEpoch:-1;},{passive:true});
+ canvas.addEventListener('pointercancel',()=>{boardPressEpoch=-1;});
+ canvas.addEventListener('pointerup',e=>{const accepted=boardPressEpoch===routeEpoch;boardPressEpoch=-1;if(accepted)pointer(e);},{passive:false});
+}else canvas.addEventListener('pointerdown',pointer,{passive:false});canvas.addEventListener('pointermove',e=>{if(!canInput())return;hover=renderer.hitTest(e.clientX,e.clientY)||null;canvas.style.cursor=hover?'pointer':'default';});canvas.addEventListener('pointerleave',()=>{hover=null;canvas.style.cursor='default';});
 window.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.repeat||!ready||blocked())return;
  const k=e.key.toLowerCase(),editable=e.target?.matches?.('input,textarea,select,[contenteditable=true]');if(editable)return;
@@ -1656,7 +1820,7 @@ async function boot(){
  persist();
  platform.onAccountChange?.(async()=>{
   // Stop old account activity without saving its scene under the new account.
-  pendingSave=null;ready=false;hasStarted=false;clearAssist();invalidatePosition();model.screen='home';model.state=null;model.level=null;model.modal=null;model.result=null;anim=null;cancelAnimationFrame(raf);raf=0;
+  pendingSave=null;ready=false;hasStarted=false;model.celebrating=false;wonDelay=-1;clearAssist();invalidatePosition();model.screen='home';model.state=null;model.level=null;model.modal=null;model.result=null;anim=null;cancelAnimationFrame(raf);raf=0;
   model.progress=emptyProgress();model.settings=defaults();slots={};history=[];journal=[];nextPreview=null;preview=null;updateUI();
   try{const raw=await platform.load(SAVE_KEY);if(!restore(raw))restore(await platform.load(LEGACY_KEY));}catch{}
   ready=true;audioSync();updateUI();
