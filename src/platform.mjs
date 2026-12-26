@@ -1,96 +1,121 @@
-// The target is a build-time HTML attribute, never a URL parameter.
-// Hosted SDKs are loaded by their respective portal HTML shells only.
-const value = (fn, fallback) => { try { return fn(); } catch { return fallback; } };
-const broadcast = (set, ...v) => { for (const f of set) value(() => f(...v)); };
-const subscribe = (set, cb) => { set.add(cb); return () => set.delete(cb); };
-function deadline(task, ms, fail) {
-  return new Promise((ok, no) => {
-    const id=setTimeout(() => no(new Error(fail)), ms);
-    Promise.resolve(task).then(result=>{clearTimeout(id); ok(result)},err=>{clearTimeout(id); no(err)});
-  });
-}
-// Keep SDK-specific behavior isolated; no advertising, tracker or network shim.
-const pokiDriver = sdk => ({
-  loading(){}, loaded(){sdk.gameLoadingFinished()}, playing(b){sdk[b?'gameplayStart':'gameplayStop']()},
-  get canAdvertise(){return typeof sdk.commercialBreak==='function' && typeof sdk.rewardedBreak==='function'},
-  async ad(kind, started){const result=await sdk[kind==='rewarded'?'rewardedBreak':'commercialBreak'](started);return kind==='rewarded'?result===true:true},
-  progress(){}, listen(){return ()=>{}}
-});
-const crazyDriver = sdk => ({
-  loading(){sdk.game.loadingStart()}, loaded(){sdk.game.loadingStop()}, playing(b){sdk.game[b?'gameplayStart':'gameplayStop']()},
-  get canAdvertise(){return typeof sdk.ad?.requestAd==='function'},
-  ad(kind, started){return new Promise((ok,no)=>{
-    try {const response=sdk.ad.requestAd(kind,{adStarted:started,adFinished:()=>ok(true),adError:()=>ok(false)}); response?.catch?.(no);}catch(e){no(e);}
-  })},
-  progress(n){sdk.game.reportGameCompletedPercentage?.(n)},
-  listen(fn){const cb=v=>fn(v?.muteAudio===true);cb(sdk.game.settings);sdk.game.addSettingsChangeListener?.(cb);return ()=>sdk.game.removeSettingsChangeListener?.(cb)}
-});
-
-/**
- * Platform lifecycle. App owns page visibility/modal state. Ad requests lock
- * input immediately; master audio mute begins only when an SDK says adStarted.
- * The application combines portal mute with user/visibility/pause settings.
- * @param {{target?:string,stage?:string}} options
- */
-export function createPlatform(options={}) {
-  const meta=globalThis.document?.documentElement?.dataset??{};
-  const target=['poki','crazygames'].includes(options.target??meta.portal)?(options.target??meta.portal):'standalone';
-  const stage=(options.stage??meta.stage??'basic');
-  const mem=new Map(), pauseSubs=new Set(), resumeSubs=new Set(), muteSubs=new Set();
-  let driver=null,sdk=null,boot=null,finishRequested=false,finished=false,wantsPlay=false,playing=false,disposed=false;
-  let locked=false,masterMuted=false,adMuted=false,unlisten=null,lastPct=-1,storageLimited=false;
-  const effectiveMute=()=>adMuted||masterMuted;
-  const setMaster=m=>{const before=effectiveMute();masterMuted=m;if(before!==effectiveMute())broadcast(muteSubs,effectiveMute())};
-  const setAdMute=m=>{const before=effectiveMute();adMuted=m;if(before!==effectiveMute())broadcast(muteSubs,effectiveMute())};
-  function reconcile(){
-    if(!driver||disposed)return;
-    if(finishRequested&&!finished){finished=true;value(()=>driver.loaded())}
-    const desired=finished&&wantsPlay&&!locked;
-    if(desired!==playing){playing=desired;value(()=>driver.playing(desired))}
-  }
-  async function start(){
-    if(target==='standalone')return;
-    try {
-      // Script loader and init are bounded independently. A timed-out late
-      // SDK is never adopted mid-session (avoids overwriting a cloud save).
-      if(globalThis.__roofSdkReady) await deadline(globalThis.__roofSdkReady,6500,'SDK loader timeout');
-      const instance=target==='poki'?globalThis.PokiSDK:globalThis.CrazyGames?.SDK;
-      if(!instance)return;
-      await deadline(instance.init(),10000,'SDK init timeout');
-      if(disposed||(target==='crazygames'&&!['local','crazygames'].includes(instance.environment)))return;
-      sdk=instance; driver=target==='poki'?pokiDriver(sdk):crazyDriver(sdk);
-      value(()=>driver.loading()); unlisten=value(()=>driver.listen(setMaster));
-      reconcile();
-    }catch{ /* no SDK: continue local play; no ads or third-party calls */ }
-  }
-  const init=()=>boot??=(start());
-  function storage(){
-    // CrazyGames reserves SDK.data for both guests and account holders. An
-    // unavailable/disabled SDK does not get a competing local cloud save.
-    return target==='crazygames'?sdk?.data:globalThis.localStorage;
-  }
-  function allowed(){return !disposed&&!!driver?.canAdvertise&&(target==='poki'||(target==='crazygames'&&stage==='full'))}
-  async function ad(kind){
-    if(locked||!allowed())return false;
-    locked=true; reconcile();broadcast(pauseSubs);
-    // Only the SDK may end an accepted ad. A speculative client timeout
-    // could restore audio/input while a delayed portal advertisement starts.
-    const active=driver;
-    let live=true;
-    try {return (await active.ad(kind,()=>{if(live&&!disposed)setAdMute(true)}))===true}
-    catch {return false}
-    finally {live=false;setAdMute(false);locked=false;if(!disposed){broadcast(resumeSubs);reconcile()}}
-  }
-  return {
-    target, init, get adsEnabled(){return allowed()}, get muted(){return effectiveMute()}, get inputBlocked(){return locked},
-    get sessionSaveOnly(){return storageLimited||(target==='crazygames'&&!sdk)},
-    loadingFinished(){finishRequested=true;reconcile()}, gameplayStart(){wantsPlay=true;reconcile()}, gameplayStop(){wantsPlay=false;reconcile()},
-    commercialBreak:()=>ad('midgame'),rewardedBreak:()=>ad('rewarded'),
-    onPause:fn=>subscribe(pauseSubs,fn),onResume:fn=>subscribe(resumeSubs,fn),
-    onMute(fn){const off=subscribe(muteSubs,fn);value(()=>fn(effectiveMute()));return off},
-    reportProgress(percent){const n=Math.max(0,Math.min(100,Math.floor(percent)));if(driver&&Number.isFinite(n)&&lastPct!==n){lastPct=n;value(()=>driver.progress(n))}},
-    async load(key){await init();if(mem.has(key))return mem.get(key);try{const store=storage();if(!store)throw 0;const text=store.getItem(key);if(text!=null){mem.set(key,text);return text}}catch{storageLimited=true}return mem.get(key)??null},
-    async save(key,data){await init();const str=String(data);mem.set(key,str);try{const store=storage();if(!store)throw 0;store.setItem(key,str)}catch{storageLimited=true}},
-    destroy(){wantsPlay=false;reconcile();disposed=true;value(()=>unlisten?.());pauseSubs.clear();resumeSubs.clear();muteSubs.clear()}
-  };
+// Port contract. Marked adapter blocks are physically stripped by the release packer.
+// Source/dev builds keep all adapters, but load none unless explicitly selected.
+const harmless=(fn,fallback)=>{try{return fn()}catch{return fallback}};
+const notify=(s,...a)=>{for(const f of s)harmless(()=>f(...a))};
+const listen=(s,f)=>{s.add(f);return ()=>s.delete(f)};
+const drivers={};
+function bounded(p,ms){return new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('SDK start timeout')),ms);Promise.resolve(p).then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})})}
+// <driver:poki>
+drivers.poki=async(h)=>{
+ const sdk=globalThis.PokiSDK;if(!sdk)return null;await bounded(sdk.init(),10000);
+ return {loaded:()=>sdk.gameLoadingFinished(),play:v=>sdk[v?'gameplayStart':'gameplayStop'](),
+  get ads(){return typeof sdk.commercialBreak==='function'&&typeof sdk.rewardedBreak==='function'},
+  get reward(){return typeof sdk.rewardedBreak==='function'},
+  ad:async(k,start)=>{const value=await sdk[k==='rewarded'?'rewardedBreak':'commercialBreak'](start);return k==='rewarded'?value===true:true},
+  measure:(cat,thing,event)=>sdk.measure?.(cat,thing,event),get store(){return globalThis.localStorage}};
+};
+// </driver:poki>
+// <driver:crazygames>
+drivers.crazygames=async(h,stage)=>{
+ const sdk=globalThis.CrazyGames?.SDK;if(!sdk)return null;await bounded(sdk.init(),10000);
+ if(!['local','crazygames'].includes(sdk.environment))return null;
+ const settings=v=>h.master(v?.muteAudio===true),auth=()=>h.swap();harmless(()=>settings(sdk.game.settings));
+ harmless(()=>sdk.game.addSettingsChangeListener(settings));harmless(()=>sdk.user?.addAuthListener(auth));
+ const base={load:()=>sdk.game.loadingStart(),loaded:()=>sdk.game.loadingStop(),play:v=>sdk.game[v?'gameplayStart':'gameplayStop'](),
+   progress:p=>sdk.game.reportGameCompletedPercentage?.(p),get locale(){return sdk.user?.systemInfo?.locale},
+   get store(){return sdk.data},dispose:()=>{sdk.game.removeSettingsChangeListener?.(settings);sdk.user?.removeAuthListener?.(auth)}};
+ // <driver:cgfull>
+ if(stage==='full')Object.assign(base,{ads:typeof sdk.ad?.requestAd==='function',reward:typeof sdk.ad?.requestAd==='function',
+  ad:(kind,start)=>new Promise((resolve,reject)=>{let terminal=false;const finish=v=>{if(!terminal){terminal=true;resolve(v)}};try{const p=sdk.ad.requestAd(kind,{adStarted:()=>{if(!terminal)start()},adFinished:()=>finish(true),adError:()=>finish(false)});p?.catch?.(()=>finish(false))}catch(e){reject(e)}})});
+ // </driver:cgfull>
+ return base;
+};
+// </driver:crazygames>
+// <driver:gamedistribution>
+drivers.gamedistribution=async(h)=>{
+ if(globalThis.__roofGDReady&&await bounded(globalThis.__roofGDReady,4800)===false)return null;
+ const sdk=globalThis.gdsdk;if(!sdk||typeof sdk.showAd!=='function')return null;
+ let pending=null,rewardReady=false,active=false;
+ const warm=()=>{rewardReady=false;if(sdk.preloadAd)Promise.resolve().then(()=>sdk.preloadAd('rewarded')).then(()=>rewardReady=true,()=>{})};warm();
+ const event=name=>{
+  if(name==='SDK_GAME_PAUSE'){active=true;h.vendorPause(true);pending?.started()}
+  if(name==='SDK_REWARDED_WATCH_COMPLETE'&&pending?.kind==='rewarded')pending.watched=true;
+  if(name==='SDK_GAME_START'){active=false;h.vendorPause(false);pending?.settle()}
+  if(name==='AD_ERROR'||name==='SDK_ERROR'){active=false;h.vendorPause(false);if(pending){pending.error=true;pending.promiseDone=true;pending.settle()}}
+ };
+ const listener=e=>event(e.detail);globalThis.__roofGDListening=true;globalThis.addEventListener?.('roofstep-gd-event',listener);
+ for(const name of (globalThis.__roofGDEarly||[]))event(name);
+ globalThis.__roofGDEarly=[];
+ return {get ads(){return true},get reward(){return rewardReady},
+   get store(){return globalThis.localStorage},dispose:()=>{globalThis.__roofGDListening=false;globalThis.removeEventListener?.('roofstep-gd-event',listener)},
+   ad:(kind,started)=>new Promise(resolve=>{
+    if(kind==='rewarded'&&!rewardReady){resolve(false);return}
+    const request={kind,started,watched:false,error:false,promiseDone:false,settle(){
+      if(active||!request.promiseDone||pending!==request)return;
+      pending=null;if(kind==='rewarded')warm();
+      resolve(!request.error&&(kind!=='rewarded'||request.watched))}};
+    pending=request;
+    try{const p=kind==='rewarded'?sdk.showAd('rewarded'):sdk.showAd();Promise.resolve(p).then(()=>{request.promiseDone=true;request.settle()},()=>{request.error=true;request.promiseDone=true;request.settle()})}
+    catch{request.error=true;request.promiseDone=true;request.settle()}
+   })};
+};
+// </driver:gamedistribution>
+export function createPlatform(options={}){
+ const meta=globalThis.document?.documentElement?.dataset??{},target=options.target??meta.portal??'standalone',stage=options.stage??meta.stage??'basic';
+ const mem=new Map(),reads=new Set(),pauses=new Set(),resumes=new Set(),mutes=new Set(),accounts=new Set();
+ let d=null,boot=null,finish=false,finished=false,want=false,playing=false,disposed=false,lock=false,vendorLock=false,adMuted=false,master=false,limited=false,readFailed=false,pct=-1,epoch=0,prerollDone=false;
+ const isCloud=target==='crazygames',blocked=()=>lock||vendorLock,muted=()=>master||adMuted||vendorLock;
+ const muteChange=fn=>{const before=muted();fn();if(muted()!==before)notify(mutes,muted())};
+ function reconcile(){
+  if(!d||disposed)return;
+  if(finish&&!finished){finished=true;harmless(()=>d.loaded?.())}
+  const desired=want&&finished&&!blocked();
+  if(playing!==desired){playing=desired;harmless(()=>d.play?.(desired))}
+ }
+ function switchLock(which,v){
+  const was=blocked();muteChange(()=>{if(which==='sdk')vendorLock=v;else lock=v});if(was===blocked())return;
+  if(blocked()){reconcile();notify(pauses)}else{notify(resumes);reconcile()}
+ }
+ const hooks={master:m=>muteChange(()=>{master=m}),vendorPause:v=>switchLock('sdk',v),swap:()=>{epoch++;reads.clear();mem.clear();readFailed=false;limited=false;pct=-1;notify(accounts)}};
+ const init=()=>boot??=(async()=>{
+  if(!drivers[target])return;
+  try{
+   if(globalThis.__roofSdkReady&&await bounded(globalThis.__roofSdkReady,6500)===false)return;
+   const candidate=await drivers[target](hooks,stage);if(!candidate)return;
+   if(disposed){candidate.dispose?.();return}d=candidate;harmless(()=>d.load?.());reconcile()
+  }catch{/* Offline/adblocked startup remains playable. No late cloud save adoption. */}
+ })();
+ const allowed=()=>!disposed&&d?.ads===true;
+ async function ad(kind){
+  if(blocked()||!allowed()||(kind==='rewarded'&&!d.reward))return false;
+  switchLock('app',true);let live=true;
+  try{return (await d.ad(kind,()=>{if(live&&!disposed)muteChange(()=>{adMuted=true})}))===true}
+  catch{return false}
+  finally{live=false;muteChange(()=>{adMuted=false});switchLock('app',false)}
+ }
+ const store=()=>isCloud?d?.store:globalThis.localStorage;
+ const metrics=new Set(['first-action','first-delivery','level-start','level-complete','exit','hint','retry','continue']);
+ return {target,stage,init,get adsEnabled(){return allowed()},get canReward(){return allowed()&&!!d?.reward},
+  get locale(){return harmless(()=>d?.locale)||'en'},get safeAreas(){return ['top','right','bottom','left'].map(k=>harmless(()=>getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-'+k).trim(),'')||'0px')},
+  get muted(){return muted()},get inputBlocked(){return blocked()},get sessionSaveOnly(){return limited||isCloud&&!d},
+  loadingFinished(){finish=true;reconcile()},gameplayStart(){want=true;reconcile()},gameplayStop(){want=false;reconcile()},
+  commercialBreak:()=>ad('midgame'),rewardedBreak:()=>ad('rewarded'),
+  preroll(){if(target!=='gamedistribution'||prerollDone)return Promise.resolve(false);prerollDone=true;return ad('midgame')},
+  onPause:f=>listen(pauses,f),onResume:f=>listen(resumes,f),onMute(f){const off=listen(mutes,f);harmless(()=>f(muted()));return off},onAccountChange:f=>listen(accounts,f),
+  reportProgress(p){const n=Math.max(0,Math.min(100,Math.floor(p)));if(d&&!blocked()&&Number.isFinite(n)&&n!==pct){pct=n;harmless(()=>d.progress?.(n))}},
+  measure(event,detail={}){
+    event=({start:'level-start',firstAction:'first-action',delivery:'first-delivery',leave:'exit',finish:'level-complete'})[event]||event;
+    if(!metrics.has(event)||blocked())return;
+    if(d?.measure){const route=String(detail.level??'route').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||'route';harmless(()=>d.measure(event.startsWith('level-')?'level':'dispatch',event.startsWith('level-')?route:event,event.startsWith('level-')?event.slice(6):'interact'))}
+    else if(target==='standalone'||target==='web')harmless(()=>{const s=globalThis.localStorage,k='roofstep.metrics.local.v1',m=JSON.parse(s.getItem(k)||'{}');m[event]=Math.min(9999999,Number(m[event]||0)+1);s.setItem(k,JSON.stringify(m))});
+  },
+  async load(key){await init();if(mem.has(key))return mem.get(key);try{const s=store();if(!s)throw 0;const t=s.getItem(key);reads.add(key);if(t!=null){mem.set(key,t);return t}}catch{limited=true;if(isCloud)readFailed=true}return null},
+  async save(key,data){const requestedEpoch=epoch;await init();if(requestedEpoch!==epoch)return;
+   const str=String(data);mem.set(key,str);
+   try{const s=store();if(!s||isCloud&&readFailed)throw 0;
+    if(isCloud&&!reads.has(key)){const existing=s.getItem(key);if(existing!=null){mem.set(key,existing);limited=true;return}reads.add(key)}
+    if(isCloud&&new TextEncoder().encode(str).length>=1048576)throw 0;s.setItem(key,str)
+   }catch{limited=true}},
+  destroy(){want=false;reconcile();disposed=true;harmless(()=>d?.dispose?.());for(const s of [pauses,resumes,mutes,accounts])s.clear()}
+ };
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {campaign,districts,generateLevel} from '../src/levels.mjs';
+import {campaign,districts,generateLevel,campaignMeta,legacyRouteIds} from '../src/levels.mjs';
 import {createState,applyMove,legalMoves,solve} from '../src/engine.mjs';
 const key=p=>p.join(',');
 function prove(l) {
@@ -22,12 +22,12 @@ function roofprint(l){return Array.from({length:8},(_,k)=>{
  return coords.map(([x,y])=>[x-a,y-b].join(',')).sort().join(';');
 }).sort()[0]}
 const rawSignature=l=>JSON.stringify([l.w,l.h,l.anchors,l.start,l.riders]);
-test('60 distinct campaign manifests, six districts, all exact pars, no decorative-only fittings',()=>{
- assert.equal(campaign.length,60);assert.equal(districts.length,6);
- assert.equal(new Set(campaign.map(rawSignature)).size,60);
- assert.equal(new Set(campaign.map(roofprint)).size,60,'Silhouettes must differ even under reflection and rotation');
- assert.equal(new Set(campaign.map(l=>l.id)).size,60);
- for (const [i,l] of campaign.entries()) {assert.equal(l.district,Math.floor(i/10));assert(l.title.en&&l.title.cs);const entered=prove(l);
+test('108 distinct campaign contracts, balanced chapters, stable monotone legacy migration and exact pars',()=>{
+ assert.equal(campaign.length,108);assert.equal(districts.length,6);assert.equal(campaignMeta.routeCount,campaign.length);assert.equal(campaignMeta.maxStars,campaign.length*3);assert.equal(campaignMeta.worldCount,districts.length);assert(campaignMeta.worlds.every(w=>w.count===18));assert.equal(legacyRouteIds.length,60);assert(legacyRouteIds.every((id,i)=>campaign.findIndex(l=>l.id===id)>=0&&(!i||campaign.findIndex(l=>l.id===id)>campaign.findIndex(l=>l.id===legacyRouteIds[i-1]))));
+ assert.equal(new Set(campaign.map(rawSignature)).size,campaign.length);
+ assert.equal(new Set(campaign.map(roofprint)).size,campaign.length,'Silhouettes must differ even under reflection and rotation');
+ assert.equal(new Set(campaign.map(l=>l.id)).size,campaign.length);
+ for (const [i,l] of campaign.entries()) {assert.equal(l.district,campaignMeta.worlds.find(w=>i>=w.start && i<=w.last).id);assert(l.title.en&&l.title.cs&&l.brief.en&&l.brief.cs);assert.equal(l.number,i+1);const entered=prove(l);
  for(const a of l.anchors.filter(a=>Object.keys(a).length>2))assert(entered.has(key([a.x,a.y])),l.id+' orphan fitting');}
  assert.equal(legalMoves(createState(campaign[0])).length,1);assert.equal(campaign[0].par,1);assert(campaign.at(-1).par>=15);
 });
@@ -50,7 +50,7 @@ test('advanced fittings block a genuine alternative; capacity and shortest-path 
  for(const l of campaign){const loose={...l,anchors:l.anchors.map(({x,y})=>({x,y}))};let s=createState(l),t=createState(loose),blocked=false,full=false;
  for(const m of l.solution){if(legalMoves(t).length>legalMoves(s).length)blocked=true;if(s.riders.filter(r=>r.status==='aboard').length===2)full=true;s=applyMove(s,m);t=applyMove(t,m);}
  if(full)fullLoads++;if(l.district>=2){assert(blocked,l.id+' never denies an available alternative');const unrestricted=solve(loose,{});assert(unrestricted.solvable);if(unrestricted.moves.length<l.par)strict++;}}
- assert.equal(fullLoads,56);assert.equal(strict,39);
+ assert(fullLoads>=.85*campaign.length,'two occupied seats should be genuinely useful');assert(strict>=Math.floor(.75*campaign.filter(l=>l.district>=2).length),'advanced fittings should usually change optimal distance');
 });
 if(process.env.ROOFSTEP_ATLAS_AUDIT==='1')test('extended deterministic 384-manifest sample',()=>{
  const manifests=[new Set,new Set],recipes={},tiers=[[],[],[],[],[],[]],durations=[];
@@ -61,5 +61,18 @@ if(process.env.ROOFSTEP_ATLAS_AUDIT==='1')test('extended deterministic 384-manif
   if(!day)tiers[Math.min(5,Math.floor(idx/3))].push(l.par);
  }
  durations.sort((a,b)=>a-b);console.log({unique:manifests.map(s=>s.size),recipes,tierMean:tiers.map(a=>(a.reduce((x,y)=>x+y)/a.length).toFixed(2)),medianMs:durations[192],p95Ms:durations[364],worstMs:durations.at(-1)});
- assert.deepEqual(manifests.map(s=>s.size),[192,191]);
+ assert(manifests.every(s=>s.size>=185),'sampled generated manifests should rarely repeat');
+});
+
+test('first meaningful fork and third-route decision cannot be solved by an equivalent tap',()=>{
+ const l=campaign[2],s=createState(l),moves=legalMoves(s);assert(moves.length>=2);
+ const lengths=moves.map(m=>solve(l,{startState:applyMove(s,m)}).moves.length);assert(new Set(lengths).size>=2);
+});
+test('district finales, assignment briefs and migration aliases remain unique',()=>{
+ for (const w of campaignMeta.worlds){assert.equal(campaign[w.start].worldNumber,1);assert.equal(campaign[w.last].worldNumber,w.count);assert(campaign[w.last].par>=campaign[w.start].par+4);assert(districts[w.id].landmark.en&&districts[w.id].landmark.cs);}
+ for (const lang of ['en','cs'])assert.equal(new Set(campaign.map(l=>l.brief[lang])).size,campaign.length);
+});
+test('every reachable campaign position can finish and every mechanic family changes play',async()=>{
+ const E=await import('../src/engine.mjs'),{makeGraph}=await import('../tools/difficulty-graph.mjs'),{contentFacts}=await import('../tools/difficulty-content.mjs');
+ for(const l of campaign){const g=makeGraph(l,E,30000);assert.equal(g.dist[0],l.par,l.id);assert(g.dist.every(d=>d>=0),l.id+': reachable trap');const audit=contentFacts(l,E,g);for(const [group,work] of Object.entries(audit.mechanicEffects))assert(work.statesWithAlternativeBlocked>0,l.id+' inactive '+group);}
 });

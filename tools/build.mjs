@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const build=path.join(root,'build');
+const build=process.env.ROOFSTEP_BUILD_DIR?path.resolve(process.env.ROOFSTEP_BUILD_DIR):path.join(root,'build');
 const read=f=>fs.readFile(path.join(root,f),'utf8');
 const specs=Object.freeze({
  poki:'https://game-cdn.poki.com/scripts/v2/poki-sdk.js',
@@ -43,8 +43,8 @@ async function collect(id){
  stack.delete(id);
 }
 await collect(entry);
-const js='(()=>{"use strict";const M={\n'+[...graph].map(([id,f])=>JSON.stringify(id)+':'+f).join(',\n')+'\n}; const cache=Object.create(null); function load(id){return cache[id]??=(M[id](load));} load('+JSON.stringify(entry)+');})();\n';
-new vm.Script(js,{filename:'Roofstep.bundle.js'});
+const uncut='(()=>{"use strict";const M={\n'+[...graph].map(([id,f])=>JSON.stringify(id)+':'+f).join(',\n')+'\n}; const cache=Object.create(null); function load(id){return cache[id]??=(M[id](load));} load('+JSON.stringify(entry)+');})();\n';
+
 const mime={'.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.woff':'font/woff','.avif':'image/avif','.ogg':'audio/ogg','.mp3':'audio/mpeg'};
 async function uri(url,dir){
  if(/^(?:data:|#)/.test(url))return url;
@@ -62,27 +62,58 @@ let template=await read('index.html');
 const styleReg=/<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["'][^"']*src\/style\.css["'])[^>]*>/i;
 const scriptReg=/<script\b(?=[^>]*\btype=["']module["'])(?=[^>]*\bsrc=["'][^"']*src\/app\.mjs["'])[^>]*>\s*<\/script>/i;
 if(!styleReg.test(template)||!scriptReg.test(template))throw Error('index.html must reference src/style.css and src/app.mjs');
-const full=process.argv.includes('--crazygames-full');const report={};
-for(const target of ['standalone','poki','crazygames']){
- const dir=path.join(build,target);
- await fs.mkdir(dir,{recursive:true});
- // Avoid stale files in the manifest used for packaging; clean only owned
- // leaf build outputs; never touch source/ or another agent's files.
- for(const n of ['sdk-init.js','game.js','style.css','index.html','Roofstep.html'])await fs.rm(path.join(dir,n),{force:true});
- const offline=target==='standalone',main=offline?'Roofstep.html':'index.html';
- let html=template.replace(/<html\b/i, '<html data-portal="'+target+'" data-stage="'+(target==='crazygames'&&full?'full':'basic')+'"');
- html=html.replace(styleReg,()=>offline?'<style>'+css.replace(/<\/style/ig,'<\\/style')+'</style>':'<link rel="stylesheet" href="./style.css">');
- html=html.replace(scriptReg,()=>offline?'<script>'+textEscape(js)+'</script>':'<script src="./game.js" defer></script>');
- if(!/rel=["'](?:shortcut )?icon["']/i.test(html))html=html.replace(/<\/head>/i,'<link rel="icon" href="data:,"></head>');
- if(!offline){
-   const sdkjs='"use strict";globalThis.__roofSdkReady=new Promise(done=>{const el=document.createElement("script");el.src='+JSON.stringify(specs[target])+';el.async=true;el.onload=()=>done(true);el.onerror=()=>done(false);document.head.appendChild(el)});\n';
-   html=html.replace(/<head\b[^>]*>/i,m=>m+'<script src="./sdk-init.js"></script>');
-   await Promise.all([['sdk-init.js',sdkjs],['game.js',js],['style.css',css]].map(([n,s])=>fs.writeFile(path.join(dir,n),s)));
+const configs=[
+ {dir:'standalone',target:'standalone',offline:true},{dir:'web',target:'web'},{dir:'itch',target:'itch'},
+ {dir:'poki',target:'poki',url:specs.poki},
+ {dir:'crazygames-basic',target:'crazygames',stage:'basic',url:specs.crazygames},
+ {dir:'crazygames-full',target:'crazygames',stage:'full',url:specs.crazygames},
+ {dir:'gamedistribution-test-only',target:'gamedistribution',stage:'TEST-ONLY'}
+];
+const gdId=process.env.GD_GAME_ID?.trim()||'';
+const gdProd=process.argv.includes('--gd-production');
+if(gdProd){
+ if(!/^[a-f0-9]{32}$/i.test(gdId)||/^([0-9a-f])\1+$/i.test(gdId))throw Error('Missing/invalid assigned GD_GAME_ID: production output not created.');
+ configs.push({dir:'gamedistribution',target:'gamedistribution',stage:'production',url:'https://html5.api.gamedistribution.com/main.min.js'})
+}
+const wanted=process.argv.find(s=>s.startsWith('--only='))?.slice(7)??(process.argv.includes('--crazygames-full')?'crazygames-full':null);
+if(wanted&&!configs.some(s=>s.dir===wanted))throw Error('Unknown target '+wanted);
+function stripped(target,stage){
+ const lines=[],active=[true];
+ for(const l of uncut.split('\n')){
+  const start=l.match(/^\s*\/\/ <driver:(\w+)>\s*$/);
+  if(start){active.push(active.at(-1)&&(start[1]===target||start[1]==='cgfull'&&target==='crazygames'&&stage==='full'));continue}
+  if(/^\s*\/\/ <\/driver:\w+>/.test(l)){active.pop();continue}
+  if(active.at(-1))lines.push(l)
  }
- await fs.writeFile(path.join(dir,main),html); const files=[];
+ if(active.length!==1)throw Error('Unclosed driver block');
+ const out=lines.join('\n');new vm.Script(out);return out;
+}
+const loadSDK=url=>'globalThis.__roofSdkReady=new Promise(done=>{const el=document.createElement("script");el.src='+JSON.stringify(url)+';el.async=true;el.onload=()=>done(true);el.onerror=()=>done(false);document.head.appendChild(el)});';
+function sdkScript(c){
+ if(c.target!=='gamedistribution')return '"use strict";'+loadSDK(c.url)+'\n';
+ const relay='globalThis.__roofGDEarly=[];let gdReady;globalThis.__roofGDReady=new Promise(r=>gdReady=r);const ev=name=>{if(name==="SDK_READY")gdReady(true);if(name==="SDK_ERROR")gdReady(false);if(!globalThis.__roofGDListening)globalThis.__roofGDEarly.push(name);globalThis.dispatchEvent(new CustomEvent("roofstep-gd-event",{detail:name}))};';
+ if(c.stage==='TEST-ONLY')return '"use strict";'+relay+'document.documentElement.dataset.testOnly="true";globalThis.gdsdk={preloadAd:async()=>{},showAd:async kind=>{ev("SDK_GAME_PAUSE");await new Promise(r=>setTimeout(r,60));if(kind==="rewarded")ev("SDK_REWARDED_WATCH_COMPLETE");ev("SDK_GAME_START")}};globalThis.__roofSdkReady=Promise.resolve(true);ev("SDK_READY");';
+ return '"use strict";'+relay+'globalThis.GD_OPTIONS={gameId:'+JSON.stringify(gdId)+',onEvent:e=>ev(e.name)};'+loadSDK(c.url)+'\n';
+}
+let report={};if(wanted){try{report=JSON.parse(await fs.readFile(path.join(build,'manifest.json'),'utf8'))}catch{}}
+for(const c of configs.filter(c=>!wanted||wanted===c.dir)){
+ const dir=path.join(build,c.dir),main=c.offline?'Roofstep.html':'index.html';
+ await fs.mkdir(dir,{recursive:true});
+ for(const n of ['sdk-init.js','game.js','style.css','index.html','Roofstep.html'])await fs.rm(path.join(dir,n),{force:true});
+ const js=stripped(c.target,c.stage),hasSDK=!!c.url||c.target==='gamedistribution';
+ let html=template.replace(/<html\b/i,'<html data-portal="'+c.target+'" data-stage="'+(c.stage||'none')+'"');
+ html=html.replace(styleReg,()=>c.offline?'<style>'+css.replace(/<\/style/ig,'<\\/style')+'</style>':'<link rel="stylesheet" href="./style.css">');
+ html=html.replace(scriptReg,()=>c.offline?'<script>'+textEscape(js)+'</script>':'<script src="./game.js" defer></script>');
+ if(!/rel=["'](?:shortcut )?icon["']/i.test(html))html=html.replace(/<\/head>/i,'<link rel="icon" href="data:,"></head>');
+ if(!c.offline){
+   if(hasSDK){const loader=sdkScript(c);new vm.Script(loader);await fs.writeFile(path.join(dir,'sdk-init.js'),loader);html=html.replace(/<head\b[^>]*>/i,m=>m+'<script src="./sdk-init.js"></script>')}
+   await fs.writeFile(path.join(dir,'game.js'),js);await fs.writeFile(path.join(dir,'style.css'),css)
+ }
+ await fs.writeFile(path.join(dir,main),html);const files=[];
  for(const n of (await fs.readdir(dir)).sort()){
-   const buf=await fs.readFile(path.join(dir,n));files.push({name:n,bytes:buf.length,gzipBytes:gzipSync(buf).length,sha256:createHash('sha256').update(buf).digest('hex')});
- } report[target]={entry:main,stage:target==='crazygames'?(full?'full':'basic'):null,files};
+   const buf=await fs.readFile(path.join(dir,n));files.push({name:n,bytes:buf.length,gzipBytes:gzipSync(buf).length,sha256:createHash('sha256').update(buf).digest('hex')})
+ }
+ report[c.dir]={entry:main,target:c.target,stage:c.stage||null,hasSDK,externalSDK:c.url||null,files};
 }
 await fs.writeFile(path.join(build,'manifest.json'),JSON.stringify(report,null,2)+'\n');
 for(const [t,d] of Object.entries(report))console.log(t+': '+d.files.length+' file(s), '+d.files.reduce((a,f)=>a+f.bytes,0)+' bytes');

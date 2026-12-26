@@ -30,7 +30,7 @@ export function legalMoves(s){
    const cur=s.ends[end], pivot=s.ends[1-end], dx=cur[0]-pivot[0],dy=cur[1]-pivot[1];
    for(const sign of [-1,1]){
      const vx=-dy*sign,vy=dx*sign,target=[pivot[0]+vx,pivot[1]+vy], a=b.at.get(pos(target));
-     if(!a || (a.gate!=null&&s.delivered<a.gate) || (a.phase!=null&&s.moves%2!==a.phase) || (a.needs&&!s.switches.includes(a.needs)))continue;
+     if(!a || (a.gate!=null&&s.delivered<a.gate) || (a.phase!=null&&s.moves%2!==a.phase) || (a.needs&&!s.switches.includes(a.needs)) || (a.unless&&s.switches.includes(a.unless)))continue;
      if(a.oneWay && a.oneWay !== (vx===1?'E':vx===-1?'W':vy===1?'S':'N'))continue;
      options.push({end,pivot,target});
    }
@@ -39,7 +39,10 @@ export function legalMoves(s){
 }
 function step(s,m){
  const ends=s.ends.slice();ends[m.end]=[...m.target];const a=board(s.level).at.get(pos(m.target));
- return service({...s,ends,moves:s.moves+1,switches:a.switch&&!s.switches.includes(a.switch)?[...s.switches,a.switch].sort():s.switches});
+ let switches=s.switches;
+ if(a.switch&&!switches.includes(a.switch))switches=[...switches,a.switch].sort();
+ if(a.toggle)switches=switches.includes(a.toggle)?switches.filter(k=>k!==a.toggle):[...switches,a.toggle].sort();
+ return service({...s,ends,moves:s.moves+1,switches});
 }
 export function applyMove(s,m){
  if(!m)return s; const found=legalMoves(s).find(t=>m.end===t.end&&eq(m.target,t.target)&&eq(m.pivot,t.pivot));return found?step(s,found):s;
@@ -81,4 +84,30 @@ export async function solveAsync(level,options={}){
    do{p=it.next();}while(!p.done&&globalThis.performance.now()<stop);
    if(!p.done)await new Promise(r=>setTimeout(r,0));
  }while(!p.done);return p.value;
+}
+
+// A limit or cancellation is never evidence of a trap. The memo stores only
+// completed proofs, not tasks: cancellation in one view cannot poison another.
+const verdicts=new WeakMap();
+function witness(s,path,memo){
+ memo.set(stateKey(s),'winning');
+ for(const m of path){const n=applyMove(s,m);if(n===s)return;s=n;memo.set(stateKey(s),'winning');}
+}
+export async function classifyPosition(s,options={}){
+ if(options.cancel?.())return 'unknown';
+ if(s.won)return 'winning';
+ let memo=verdicts.get(s.level);
+ if(!memo){memo=new Map;verdicts.set(s.level,memo);
+  // Only accept a data-file witness if it legally reaches a terminal win.
+  if(Array.isArray(s.level.solution)){
+   let n=createState(s.level);for(const m of s.level.solution)n=applyMove(n,m);
+   if(n.won)witness(createState(s.level),s.level.solution,memo);
+  }
+ }
+ const k=stateKey(s);
+ if(memo.has(k))return memo.get(k);
+ const r=await solveAsync(s.level,{...options,startState:s});
+ if(r.solvable){witness(s,r.moves,memo);return 'winning';}
+ if(r.reason==='unreachable'){memo.set(k,'dead');return 'dead';}
+ return 'unknown';
 }

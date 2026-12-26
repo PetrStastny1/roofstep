@@ -1,0 +1,9 @@
+# Marketing asset inventory and capture provenance
+
+`poki/`: two original illustrated square thumbnails (1080×1080, no text), three actual browser screenshots, one 5.000s 1080×1080 silent H.264 gameplay video (60 FPS, 300 genuine rendered Chromium frames, 298 distinct frame hashes). Fixed-step capture of the actual final game and pointer events preserves normal game-clock speed, not real-time device screen-recording or performance telemetry. No interpolated frames.
+
+`crazygames/`: original 1920×1080, 800×1200 and 800×800 covers, actual wall-time gameplay footage 17.93s 1920×1080 and 17.97s 1080×1620, with correct respective cover inserted for the opening 0.47s; both silent and under 50 MB. No acceleration, cursor compositing, ad text or pillar-/letterboxing. Recorded in Chromium from the visually identical atlas/renderer freeze immediately before the final focus-loss and CrazyGames first-ad timer fixes (no visual or content changes). Subsequent file-level video metadata and visual inspection checked opening, middle and end frames.
+
+`itch/`: original cover, metadata plus common screenshots. `gamedistribution/`: three exact-size thumbnails, metadata; no production gameId is inferred. `screenshots/`: eleven actual in-game and result screens from isolated desktop and mobile-emulated Chromium; later worlds accessed with a clearly staged local save, not fabricated rendering. Six-world screenshots capture original implemented environments; mobile snapshots not physical phones. Full-resolution assets have no montage borders.
+
+`art/`: original generative promotional art masters and provenance record plus processing manifests; larger source files not shipped inside production game builds. Vector logo/icon and source drawings are original game branding. See `STORE-COPY.md` and separate platform metadata files. Marketing use of AI must be declared honestly and rights/eligibility confirmed before submission.
